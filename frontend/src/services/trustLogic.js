@@ -10,7 +10,7 @@
  *  1. A trust score is never rendered without a confidence statement.
  *  2. A fallback score (fixed policy constant) always carries the
  *     zero-confidence badge.
- *  3. A Phase II risk-band relaxation below the support bar always carries the
+ *  3. A multi-signal risk-band relaxation below the support bar always carries the
  *     provisional badge.
  */
 
@@ -24,7 +24,7 @@ export const FALLBACK_STATUSES = [
 
 /**
  * True only when the score is a fixed safety constant with no supporting
- * evidence at all. A Phase I behavioural score has real evidence and a null
+ * evidence at all. A behavioural-only score has real evidence and a null
  * confidence, so it must NOT be reported as zero confidence.
  */
 export function isZeroConfidence(info) {
@@ -38,7 +38,7 @@ export function isZeroConfidence(info) {
 
 /**
  * A real, evidence-backed score whose confidence was simply not estimated
- * (the Phase I behavioural path). Rendered as "confidence not reported",
+ * (the behavioural-only path). Rendered as "confidence not reported",
  * never as zero confidence and never with an invented number.
  */
 export function isConfidenceUnavailable(info) {
@@ -53,7 +53,8 @@ export function isLowConfidence(info) {
 }
 
 /**
- * Phase II lowered this brand's risk band versus Phase I, and confidence is
+ * Multi-signal verification lowered this brand's risk band versus the
+ * behavioural-only model, and confidence is
  * below the support bar. Stage 9 finding: `oppo` and `lg` fall in this class.
  */
 export function isProvisionalRelaxation(info) {
@@ -80,6 +81,52 @@ export function confidenceBand(info) {
   if (c < CONFIDENCE_MIN) return 'low';
   if (c < RELAXATION_SUPPORT_MIN) return 'moderate';
   return 'strong';
+}
+
+/**
+ * Display labels for the backend's `trust_source` / `scoring_status` values.
+ * The response contract keeps its original machine values; only the wording
+ * shown to an operator is mapped here.
+ */
+const SOURCE_LABELS = {
+  phase2: 'Multi-signal verified',
+  phase1: 'Behavioural only',
+  fallback: 'Safety fallback',
+};
+
+const STATUS_LABELS = {
+  phase2_scored: 'multi-signal scored',
+  scored: 'behavioural only',
+  unbranded_fallback: 'unbranded fallback',
+  insufficient_evidence_fallback: 'insufficient-evidence fallback',
+};
+
+export function sourceLabel(info) {
+  const source = (info && (info.trust_source || info.scoring_status)) || 'unknown';
+  return SOURCE_LABELS[source] || String(source).replace(/_/g, ' ');
+}
+
+export function statusLabel(info) {
+  const status = info && info.scoring_status;
+  if (!status) return '—';
+  return STATUS_LABELS[status] || String(status).replace(/_/g, ' ');
+}
+
+/**
+ * Rewrites the backend's evidence sentences into operator-facing wording.
+ * The frozen sentence (e.g. "Phase II trust 0.911 …") is left untouched in the
+ * payload so it still matches the artifacts; only the rendered copy changes.
+ */
+export function humanizeTrustText(text) {
+  if (!text) return text;
+  return String(text)
+    .replace(/Phase I behavioural trust only/gi, 'Clickstream-behavioural trust only')
+    .replace(/no Phase I behavioral record/gi, 'no clickstream-behaviour record')
+    .replace(/^Phase II trust/gi, 'Multi-signal verified trust')
+    .replace(/Phase II and Phase I agree on the/gi, 'The multi-signal and behavioural-only models agree on the')
+    .replace(/vs Phase I/gi, 'vs behavioural-only')
+    .replace(/Phase II/gi, 'Multi-signal verification')
+    .replace(/Phase I/gi, 'behavioural-only');
 }
 
 export const TRUST_UI_THRESHOLDS = {

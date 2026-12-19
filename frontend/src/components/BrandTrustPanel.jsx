@@ -10,7 +10,7 @@
 import React from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { TrustScoreBlock, ConfidenceBadge } from './TrustBadges';
-import { isZeroConfidence, isProvisionalRelaxation } from '../services/trustLogic';
+import { isZeroConfidence, isProvisionalRelaxation, sourceLabel, humanizeTrustText } from '../services/trustLogic';
 
 function SourceChips({ info }) {
   if (!info || isZeroConfidence(info)) return null;
@@ -62,7 +62,7 @@ export function CurrentBrandCard({ info }) {
           fontSize: '0.62rem', fontWeight: 700, padding: '2px 6px', borderRadius: 4,
           background: 'rgba(99, 102, 241, 0.15)', color: '#a5b4fc'
         }}>
-          {(info.trust_source || 'unknown').toUpperCase()}
+          {(sourceLabel(info)).toUpperCase()}
         </span>
       </div>
       <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', textTransform: 'capitalize', marginBottom: 12 }}>
@@ -97,7 +97,7 @@ export function CurrentBrandCard({ info }) {
 
       {info.interpretation && (
         <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: 10, lineHeight: 1.6, borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 8 }}>
-          {info.interpretation}
+          {humanizeTrustText(info.interpretation)}
         </div>
       )}
     </div>

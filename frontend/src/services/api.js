@@ -284,7 +284,7 @@ export const SAMPLE_SESSIONS = [
 
 // ============================================================
 // MODEL 2 BRAND TRUST REGISTRY
-// GENERATED from the Phase II backend (brand-trust-fusion,
+// GENERATED from the multi-signal verification backend (brand-trust-fusion,
 // Stage 6 frozen table) via backend.service.DATA_STORE.get_brand_trust.
 // Do not hand-edit trusting values: regenerate instead.
 // Used ONLY as an offline fallback when the backend is unreachable.
@@ -928,7 +928,7 @@ export async function getAdminSessionState(sessionId) {
       trust_category: brandInfo.trust_category,
       penalty_multiplier: brandInfo.penalty_multiplier,
       interpretation: brandInfo.interpretation,
-      // --- Stage 9 additive Phase II fields ---
+      // --- Stage 9 additive multi-signal fields ---
       confidence: brandInfo.confidence,
       evidence_coverage: brandInfo.evidence_coverage,
       components: brandInfo.components,
@@ -945,7 +945,7 @@ export async function getAdminSessionState(sessionId) {
 }
 
 /**
- * Get a single brand's Phase II trust detail (admin).
+ * Get a single brand's multi-signal trust detail (admin).
  * Falls back to the embedded registry when the backend is unreachable.
  */
 export async function getBrandTrustDetail(brand) {

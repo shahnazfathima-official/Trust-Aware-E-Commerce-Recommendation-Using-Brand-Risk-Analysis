@@ -6,6 +6,7 @@ import {
   getProductReviews
 } from '../services/api';
 import { TrustScoreBlock } from '../components/TrustBadges';
+import { sourceLabel } from '../services/trustLogic';
 import { CurrentBrandCard, BrandTrustCards } from '../components/BrandTrustPanel';
 import EvidenceBreakdownPanel from '../components/EvidenceBreakdownPanel';
 import ReviewAuthenticityPanel from '../components/ReviewAuthenticityPanel';
@@ -371,7 +372,7 @@ export default function DashboardPage() {
               </div>
               {m2Current && (
                 <span className="badge badge-cyan" style={{ fontSize: '0.65rem' }}>
-                  {(m2Current.trust_source || 'unknown').toUpperCase()}
+                  {(sourceLabel(m2Current)).toUpperCase()}
                 </span>
               )}
             </div>
@@ -397,7 +398,7 @@ export default function DashboardPage() {
         </div>
 
         {/* ============================================================
-            SECTION 3b: TRUST EVIDENCE BREAKDOWN (Phase II, admin only)
+            SECTION 3b: TRUST EVIDENCE BREAKDOWN (multi-signal, admin only)
             ============================================================ */}
         {m2Current && (
           <EvidenceBreakdownPanel

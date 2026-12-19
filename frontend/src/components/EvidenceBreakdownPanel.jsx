@@ -1,6 +1,6 @@
 /**
  * EvidenceBreakdownPanel.jsx
- * Stage 10 - admin-only Model 1 (Phase II) evidence decomposition.
+ * Stage 10 - admin-only Model 1 evidence decomposition (multi-signal verification).
  *
  * Shows the four risk components, their reliability-proportional weights, the
  * evidence coverage, and which sources were actually available.
@@ -13,12 +13,12 @@
 import React from 'react';
 import { Layers, Info, CheckCircle2, MinusCircle } from 'lucide-react';
 import { ConfidenceBadge, ZeroConfidenceFallbackBadge } from './TrustBadges';
-import { isZeroConfidence } from '../services/trustLogic';
+import { isZeroConfidence, sourceLabel, statusLabel } from '../services/trustLogic';
 
 const SOURCE_META = [
   { key: 'review', label: 'Review authenticity', riskKey: 'review_risk', desc: 'Model 2 multimodal review risk' },
   { key: 'sentiment', label: 'Review sentiment', riskKey: 'sentiment_risk', desc: 'Sentiment polarity risk (1 − positivity)' },
-  { key: 'behavior', label: 'Clickstream behaviour', riskKey: 'behavior_risk', desc: 'Phase I behavioural anomaly risk' },
+  { key: 'behavior', label: 'Clickstream behaviour', riskKey: 'behavior_risk', desc: 'Clickstream behavioural anomaly risk' },
   { key: 'reputation', label: 'Brand reputation', riskKey: 'reputation_risk', desc: 'Prior trust prior / reputation risk' },
 ];
 
@@ -48,8 +48,8 @@ export default function EvidenceBreakdownPanel({ info, evidence }) {
   const counts = (evidence && evidence.counts) || null;
   const zero = isZeroConfidence(info);
   const coverage = info.evidence_coverage;
-  // Phase I reports a single behavioural component and no coverage figure, so
-  // derive the source count from the components themselves rather than
+  // A behavioural-only score reports a single component and no coverage figure,
+  // so derive the source count from the components themselves rather than
   // claiming "no evidence".
   const componentSources = [
     'review_risk', 'sentiment_risk', 'behavior_risk', 'reputation_risk'
@@ -77,8 +77,8 @@ export default function EvidenceBreakdownPanel({ info, evidence }) {
           background: 'rgba(148, 163, 184, 0.08)', border: '1px solid rgba(148, 163, 184, 0.3)',
           borderRadius: 8, padding: 12, marginBottom: 16, fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.55
         }}>
-          <strong>Phase I behavioural score only.</strong> This brand was scored by the Phase I
-          behavioural model; review and image evidence were not available, and Phase I does not
+          <strong>Behavioural score only.</strong> This brand was scored by the clickstream
+          behavioural model; review and image evidence were not available, and that model does not
           report a confidence estimate. The score below is real evidence, not a safety default, but it
           is uncalibrated — treat confidence as unknown rather than high.
         </div>
@@ -103,9 +103,9 @@ export default function EvidenceBreakdownPanel({ info, evidence }) {
         <div style={{ background: '#1e293b', padding: 12, borderRadius: 8 }}>
           <div style={{ fontSize: '0.7rem', color: '#9ca3af', textTransform: 'uppercase', fontWeight: 600 }}>Scoring Status</div>
           <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#e2e8f0', marginTop: 4, wordBreak: 'break-word' }}>
-            {info.scoring_status || '—'}
+            {statusLabel(info)}
           </div>
-          <div style={{ fontSize: '0.7rem', color: '#64748b' }}>source: {info.trust_source || '—'}</div>
+          <div style={{ fontSize: '0.7rem', color: '#64748b' }}>source: {sourceLabel(info)}</div>
         </div>
         <div style={{ background: '#1e293b', padding: 12, borderRadius: 8 }}>
           <div style={{ fontSize: '0.7rem', color: '#9ca3af', textTransform: 'uppercase', fontWeight: 600 }}>Penalty ψ</div>
@@ -185,8 +185,8 @@ export default function EvidenceBreakdownPanel({ info, evidence }) {
           background: 'rgba(168, 85, 247, 0.08)', border: '1px solid rgba(168, 85, 247, 0.35)',
           borderRadius: 8, padding: 12, marginTop: 16, fontSize: '0.78rem', color: '#d8b4fe', lineHeight: 1.55
         }}>
-          <strong>Provisional risk-band relaxation.</strong> Phase I classified this brand as{' '}
-          <strong>{info.phase1_risk_level}</strong> risk; Phase II lowers it to <strong>{info.risk_level}</strong>,
+          <strong>Provisional risk-band relaxation.</strong> The behavioural-only model classified this brand as{' '}
+          <strong>{info.phase1_risk_level}</strong> risk; multi-signal verification lowers it to <strong>{info.risk_level}</strong>,
           which raises the ranking penalty multiplier from 0.20 to 0.75. Confidence is{' '}
           {info.confidence != null ? Number(info.confidence).toFixed(4) : 'n/a'}, below the 0.60 support bar,
           so treat the lowered band as provisional and review the underlying reviews.

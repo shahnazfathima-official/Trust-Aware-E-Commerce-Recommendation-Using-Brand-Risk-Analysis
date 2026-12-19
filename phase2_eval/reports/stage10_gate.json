@@ -59,8 +59,8 @@
       "computing gzip size...",
       "dist/index.html                   0.78 kB \u2502 gzip:  0.43 kB",
       "dist/assets/index-VRukiDTR.css   14.48 kB \u2502 gzip:  3.55 kB",
-      "dist/assets/index-CGdCd_aj.js   296.95 kB \u2502 gzip: 85.76 kB",
-      "\u2713 built in 1.23s"
+      "dist/assets/index-B_F8Qtnx.js   298.13 kB \u2502 gzip: 86.05 kB",
+      "\u2713 built in 1.22s"
     ]
   },
   "ui_checks": {
@@ -270,7 +270,7 @@
         "remaining": []
       },
       "bundle_contains_badge_strings": {
-        "bundle_bytes": 296866,
+        "bundle_bytes": 298057,
         "missing": []
       }
     },

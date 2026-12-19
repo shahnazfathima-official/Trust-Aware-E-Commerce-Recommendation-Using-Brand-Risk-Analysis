@@ -6,8 +6,8 @@
  *  1. A trust score is NEVER rendered without its confidence beside it.
  *  2. A zero-confidence fallback (the standard 0.75 / 0.50 safety default)
  *     ALWAYS renders the zero-confidence badge.
- *  3. A provisional risk-band relaxation (Phase II moves a Phase I High brand
- *     down to Medium at low confidence) ALWAYS renders the provisional badge.
+ *  3. A provisional risk-band relaxation (multi-signal verification moves a
+ *     behavioural-only High brand down to Medium at low confidence) ALWAYS renders the provisional badge.
  *
  * Decision rules live in services/trustLogic.js so they are unit-testable.
  * All copy here is admin-facing. Never import this into storefront components.
@@ -117,8 +117,8 @@ export function ZeroConfidenceFallbackBadge({ info, compact = false }) {
 }
 
 /**
- * ProvisionalRelaxationBadge — Stage 9 finding: Phase II can relax a Phase I
- * High risk band (penalty 0.2 -> 0.75) on marginal confidence. Surface it.
+ * ProvisionalRelaxationBadge — Stage 9 finding: multi-signal verification can relax a
+ * behavioural-only High risk band (penalty 0.2 -> 0.75) on marginal confidence. Surface it.
  */
 export function ProvisionalRelaxationBadge({ info }) {
   if (!isProvisionalRelaxation(info)) return null;
@@ -128,7 +128,7 @@ export function ProvisionalRelaxationBadge({ info }) {
   return (
     <span
       className="badge badge-provisional"
-      title={`Phase II lowered this brand's risk band from ${from} to ${to} on confidence ${conf}, below the ${(RELAXATION_SUPPORT_MIN * 100).toFixed(0)}% support bar. Treat the lower band as provisional.`}
+      title={`Multi-signal verification lowered this brand's risk band from ${from} to ${to} on confidence ${conf}, below the ${(RELAXATION_SUPPORT_MIN * 100).toFixed(0)}% support bar. Treat the lower band as provisional.`}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 5,
         background: 'rgba(168, 85, 247, 0.18)', color: '#d8b4fe',
