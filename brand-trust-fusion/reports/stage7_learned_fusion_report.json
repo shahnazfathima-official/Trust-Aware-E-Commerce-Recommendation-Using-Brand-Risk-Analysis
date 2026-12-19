@@ -1,0 +1,191 @@
+{
+  "model_path": "D:\\clickstream\\phase 1\\modelsML\\brand-trust-fusion\\models\\brand_fusion_lgbm.pkl",
+  "target": "Phase I elevated behavioral risk (risk_level Medium/High; trust<=0.67)",
+  "target_type": "weakly supervised agreement proxy (not independent ground truth)",
+  "train_rows": 765,
+  "train_positives": 55,
+  "feature_columns": [
+    "review_risk",
+    "sentiment_risk",
+    "behavior_risk",
+    "reputation_risk",
+    "confidence",
+    "evidence_coverage",
+    "match_confidence",
+    "C_review",
+    "C_sentiment",
+    "C_behavior",
+    "C_reputation",
+    "N_review_log",
+    "N_sentiment_log",
+    "N_behavior_log",
+    "N_reputation_log",
+    "n_reviews_log",
+    "n_with_image_log",
+    "evidence_quality_q",
+    "data_completeness",
+    "pct_high_risk_reviews",
+    "has_review",
+    "has_sentiment",
+    "has_behavior",
+    "has_reputation"
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "n_val": 153,
+      "n_pos": 11,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "ece": 0.0072,
+      "brier": 0.0015
+    },
+    {
+      "fold": 2,
+      "n_val": 153,
+      "n_pos": 11,
+      "accuracy": 0.9935,
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "ece": 0.0084,
+      "brier": 0.0053
+    },
+    {
+      "fold": 3,
+      "n_val": 153,
+      "n_pos": 11,
+      "accuracy": 0.9935,
+      "precision": 0.9167,
+      "recall": 1.0,
+      "f1": 0.9565,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "ece": 0.0066,
+      "brier": 0.0041
+    },
+    {
+      "fold": 4,
+      "n_val": 153,
+      "n_pos": 11,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "ece": 0.0006,
+      "brier": 0.0
+    },
+    {
+      "fold": 5,
+      "n_val": 153,
+      "n_pos": 11,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "ece": 0.0003,
+      "brier": 0.0
+    }
+  ],
+  "oof_metrics": {
+    "accuracy": 0.9974,
+    "precision": 0.9818,
+    "recall": 0.9818,
+    "f1": 0.9818,
+    "pr_auc": 0.9993,
+    "roc_auc": 0.9999,
+    "ece": 0.0046,
+    "brier": 0.0022
+  },
+  "oof_spearman_vs_phase1_suspiciousness": 0.4702,
+  "learned_vs_formula_spearman": {
+    "all_765": 0.4673,
+    "behavior_and_review_66": 0.5439
+  },
+  "oof_degenerate_prediction_share": 0.9608,
+  "overlap_66_learned_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "ece": 0.0073,
+    "brier": 0.0018
+  },
+  "overlap_66_formula_metrics": {
+    "accuracy": 0.9848,
+    "precision": 1.0,
+    "recall": 0.8333,
+    "f1": 0.9091,
+    "pr_auc": 0.9167,
+    "roc_auc": 0.9833,
+    "ece": 0.1747,
+    "brier": 0.0624
+  },
+  "feature_importance": [
+    {
+      "feature": "confidence",
+      "gain_importance": 1045.6
+    },
+    {
+      "feature": "C_behavior",
+      "gain_importance": 1012.2
+    },
+    {
+      "feature": "behavior_risk",
+      "gain_importance": 597.4
+    },
+    {
+      "feature": "N_behavior_log",
+      "gain_importance": 294.8
+    },
+    {
+      "feature": "pct_high_risk_reviews",
+      "gain_importance": 19.2
+    },
+    {
+      "feature": "review_risk",
+      "gain_importance": 16.6
+    },
+    {
+      "feature": "sentiment_risk",
+      "gain_importance": 16.0
+    },
+    {
+      "feature": "reputation_risk",
+      "gain_importance": 11.4
+    },
+    {
+      "feature": "evidence_coverage",
+      "gain_importance": 10.6
+    },
+    {
+      "feature": "C_sentiment",
+      "gain_importance": 5.8
+    },
+    {
+      "feature": "n_with_image_log",
+      "gain_importance": 4.2
+    },
+    {
+      "feature": "evidence_quality_q",
+      "gain_importance": 4.2
+    }
+  ],
+  "calibration": "isotonic embedded in CalibratedClassifierCV(cv=5)",
+  "oof_path": "D:\\clickstream\\phase 1\\modelsML\\brand-trust-fusion\\data\\processed\\stage7_learned_oof.csv",
+  "scored_predictions_path": "D:\\clickstream\\phase 1\\modelsML\\brand-trust-fusion\\data\\processed\\stage7_learned_scored.csv",
+  "caveat": "Phase I suspiciousness is included as a required feature and the weak target is its thresholded risk band (Medium/High), so near-perfect OOF agreement is expected by construction and is NOT independent validation. Use for ablation/agreement comparison only; formula fusion remains the explainable, non-circular deployment candidate.",
+  "elapsed_s": 4.9
+}

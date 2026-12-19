@@ -1,0 +1,325 @@
+{
+  "ablation_rows": [
+    {
+      "ablation": "1. TF-IDF + SVM (best single-modality text baseline)",
+      "model": "TFIDF_Char_LinearSVC_Calibrated",
+      "dataset": "YelpCHI_labelled",
+      "split": "70/15/15 stratified",
+      "label_protocol": "ground truth (YelpCHI held-out test)",
+      "accuracy": 0.756,
+      "precision": 0.2846,
+      "recall": 0.5571,
+      "f1": 0.3768,
+      "pr_auc": 0.3419,
+      "roc_auc": 0.7518,
+      "ece": 0.0145,
+      "brier": 0.1024,
+      "notes": "TF-IDF char_wb(3,5) max_features=50k min_df=5 sublinear_tf; class_weight=balanced; sigmoid calibration cv=3; threshold tuned on val=0.17 (val F1=0.3812)"
+    },
+    {
+      "ablation": "2. BERT-only (MiniLM frozen embeddings)",
+      "model": "BERT_Only_MiniLM_Frozen",
+      "dataset": "YelpCHI_labelled",
+      "split": "70/15/15 stratified",
+      "label_protocol": "ground truth (YelpCHI held-out test)",
+      "accuracy": 0.6832,
+      "precision": 0.2285,
+      "recall": 0.5859,
+      "f1": 0.3287,
+      "pr_auc": 0.245,
+      "roc_auc": 0.6875,
+      "ece": 0.315,
+      "brier": 0.2197,
+      "notes": "sentence-transformers/all-MiniLM-L6-v2 frozen mean-pooled embeddings (384d, max_length=128) + StandardScaler + balanced LogisticRegression (logreg_C1); threshold tuned on val=0.52 (val F1=0.3281); BERT-family transformer only, no TF-IDF/structured features"
+    },
+    {
+      "ablation": "3. Image-only (EfficientNet-B0, weakly supervised)",
+      "model": "Image_Only_EfficientNet_B0_ProxyLabels",
+      "dataset": "Amazon_AllBeauty_image_sample_pseudo_labels",
+      "split": "5-fold stratified CV (3,000 reviews; proxy labels from char teacher top 13.23%)",
+      "label_protocol": "proxy pseudo-labels (Amazon 3k image sample)",
+      "accuracy": 0.4603,
+      "precision": 0.1513,
+      "recall": 0.6675,
+      "f1": 0.2466,
+      "pr_auc": 0.1512,
+      "roc_auc": 0.5543,
+      "ece": 0.0011,
+      "brier": 0.1145,
+      "notes": "EfficientNet-B0 PCA64 + image quality signals MLP, weakly supervised on text-teacher pseudo-labels; PROXY LABELS ONLY (text-teacher threshold at YelpCHI spam prevalence; no authenticity ground truth). Threshold tuned on OOF=0.13 (F1=0.2466). Text component for fusion rows uses word TF-IDF LogReg, not the char teacher."
+    },
+    {
+      "ablation": "4. Text + image fusion",
+      "model": "Text_Image_Fusion_ProxyLabels",
+      "dataset": "Amazon_AllBeauty_image_sample_pseudo_labels",
+      "split": "5-fold stratified CV (3,000 reviews; proxy labels from char teacher top 13.23%)",
+      "label_protocol": "proxy pseudo-labels (Amazon 3k image sample)",
+      "accuracy": 0.8323,
+      "precision": 0.404,
+      "recall": 0.5617,
+      "f1": 0.47,
+      "pr_auc": 0.4311,
+      "roc_auc": 0.809,
+      "ece": 0.2593,
+      "brier": 0.1772,
+      "notes": "Word TF-IDF LogReg text score + image branch (5-fold CV logistic combination) on same proxy labels; PROXY LABELS ONLY (text-teacher threshold at YelpCHI spam prevalence; no authenticity ground truth). Threshold tuned on OOF=0.65 (F1=0.47). Text component for fusion rows uses word TF-IDF LogReg, not the char teacher."
+    },
+    {
+      "ablation": "5. Text + image + rating/consistency",
+      "model": "Text_Image_Rating_Fusion_ProxyLabels",
+      "dataset": "Amazon_AllBeauty_image_sample_pseudo_labels",
+      "split": "5-fold stratified CV (3,000 reviews; proxy labels from char teacher top 13.23%)",
+      "label_protocol": "proxy pseudo-labels (Amazon 3k image sample)",
+      "accuracy": 0.8297,
+      "precision": 0.3964,
+      "recall": 0.5491,
+      "f1": 0.4604,
+      "pr_auc": 0.429,
+      "roc_auc": 0.8069,
+      "ece": 0.2585,
+      "brier": 0.1776,
+      "notes": "Word text + image branch + rating/c_rs/c_ti/c_ir (5-fold CV logistic combination) on same proxy labels; PROXY LABELS ONLY (text-teacher threshold at YelpCHI spam prevalence; no authenticity ground truth). Threshold tuned on OOF=0.65 (F1=0.4604). Text component for fusion rows uses word TF-IDF LogReg, not the char teacher."
+    },
+    {
+      "ablation": "6. Proposed: reliability-aware multimodal fusion",
+      "model": "Proposed_ReliabilityAware_Multimodal_Fusion",
+      "dataset": "YelpCHI_labelled",
+      "split": "70/15/15 stratified (val split 50/50 model-select/calibration; test held out)",
+      "label_protocol": "ground truth (YelpCHI held-out test)",
+      "accuracy": 0.8095,
+      "precision": 0.3599,
+      "recall": 0.5635,
+      "f1": 0.4393,
+      "pr_auc": 0.3914,
+      "roc_auc": 0.8127,
+      "ece": 0.0037,
+      "brier": 0.0951,
+      "notes": "Reliability-aware intermediate fusion MLP (text/rating/consistency branches; image branch masked absent on YelpCHI; c_ti/c_ir masked zero-weight). Isotonic calibration=isotonic: test ECE 0.2623->0.0037, Brier 0.1912->0.0951; calibrated threshold tuned on val_cal=0.22 (val F1=0.4461); beats best Stage-2 single-modality baseline (char TF-IDF+SVM PR-AUC=0.3419)."
+    }
+  ],
+  "missing_rows": [],
+  "calibration": {
+    "calibration_method": "isotonic",
+    "candidates_val_cal": {
+      "raw": {
+        "accuracy": 0.6714,
+        "precision": 0.2585,
+        "recall": 0.7949,
+        "f1": 0.3901,
+        "pr_auc": 0.4258,
+        "roc_auc": 0.815,
+        "ece": 0.2582,
+        "brier": 0.1887
+      },
+      "isotonic": {
+        "accuracy": 0.876,
+        "precision": 0.6014,
+        "recall": 0.1838,
+        "f1": 0.2815,
+        "pr_auc": 0.4155,
+        "roc_auc": 0.8194,
+        "ece": 0.0,
+        "brier": 0.0931
+      },
+      "platt": {
+        "accuracy": 0.8751,
+        "precision": 0.6354,
+        "recall": 0.1303,
+        "f1": 0.2163,
+        "pr_auc": 0.4258,
+        "roc_auc": 0.815,
+        "ece": 0.0056,
+        "brier": 0.0944
+      }
+    },
+    "threshold_calibrated": 0.22,
+    "threshold_raw": 0.66,
+    "val_cal_f1_calibrated": 0.4461,
+    "test_before_calibration": {
+      "accuracy": 0.8107,
+      "precision": 0.3609,
+      "recall": 0.5582,
+      "f1": 0.4384,
+      "pr_auc": 0.4154,
+      "roc_auc": 0.8147,
+      "ece": 0.2623,
+      "brier": 0.1912
+    },
+    "test_after_calibration": {
+      "accuracy": 0.8095,
+      "precision": 0.3599,
+      "recall": 0.5635,
+      "f1": 0.4393,
+      "pr_auc": 0.3914,
+      "roc_auc": 0.8127,
+      "ece": 0.0037,
+      "brier": 0.0951
+    },
+    "ece_before": 0.2623,
+    "ece_after": 0.0037,
+    "brier_before": 0.1912,
+    "brier_after": 0.0951,
+    "ece_improvement": 0.2586,
+    "brier_improvement": 0.0961,
+    "platt_coef": {
+      "a": 0.9930337385761779,
+      "b": -1.9083722267847096
+    },
+    "n_val_cal": 3539,
+    "n_test": 7077,
+    "calibrator_path": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\models\\review_calibrator.pkl"
+  },
+  "image_branch": {
+    "sample_reviews": 3000,
+    "images": 5442,
+    "proxy_label_definition": "p_char_svc >= 0.2838 (top 13.23% quantile = YelpCHI spam prevalence)",
+    "proxy_positive_rate": 0.1323,
+    "proxy_positives": 397,
+    "folds": [
+      {
+        "fold": 1,
+        "val_auc": 0.5629145508880197
+      },
+      {
+        "fold": 2,
+        "val_auc": 0.6175320100099614
+      },
+      {
+        "fold": 3,
+        "val_auc": 0.5560387764522947
+      },
+      {
+        "fold": 4,
+        "val_auc": 0.5096875
+      },
+      {
+        "fold": 5,
+        "val_auc": 0.5418509615384615
+      }
+    ],
+    "image_branch_platt": {
+      "a": 0.0953409645086521,
+      "b": -1.8187927342470755
+    },
+    "image_reliability_r_img": 0.10862490577138773,
+    "image_only_oof_metrics": {
+      "accuracy": 0.4603,
+      "precision": 0.1513,
+      "recall": 0.6675,
+      "f1": 0.2466,
+      "pr_auc": 0.1512,
+      "roc_auc": 0.5543,
+      "ece": 0.0011,
+      "brier": 0.1145
+    },
+    "proxy_ablation_rows": [
+      {
+        "model": "Image_Only_EfficientNet_B0_ProxyLabels",
+        "threshold": 0.13,
+        "val_f1": 0.2466,
+        "metrics": {
+          "accuracy": 0.4603,
+          "precision": 0.1513,
+          "recall": 0.6675,
+          "f1": 0.2466,
+          "pr_auc": 0.1512,
+          "roc_auc": 0.5543,
+          "ece": 0.0011,
+          "brier": 0.1145
+        },
+        "description": "EfficientNet-B0 PCA64 + image quality signals MLP, weakly supervised on text-teacher pseudo-labels"
+      },
+      {
+        "model": "Text_Image_Fusion_ProxyLabels",
+        "threshold": 0.65,
+        "val_f1": 0.47,
+        "metrics": {
+          "accuracy": 0.8323,
+          "precision": 0.404,
+          "recall": 0.5617,
+          "f1": 0.47,
+          "pr_auc": 0.4311,
+          "roc_auc": 0.809,
+          "ece": 0.2593,
+          "brier": 0.1772
+        },
+        "description": "Word TF-IDF LogReg text score + image branch (5-fold CV logistic combination) on same proxy labels"
+      },
+      {
+        "model": "Text_Image_Rating_Fusion_ProxyLabels",
+        "threshold": 0.65,
+        "val_f1": 0.4604,
+        "metrics": {
+          "accuracy": 0.8297,
+          "precision": 0.3964,
+          "recall": 0.5491,
+          "f1": 0.4604,
+          "pr_auc": 0.429,
+          "roc_auc": 0.8069,
+          "ece": 0.2585,
+          "brier": 0.1776
+        },
+        "description": "Word text + image branch + rating/c_rs/c_ti/c_ir (5-fold CV logistic combination) on same proxy labels"
+      }
+    ],
+    "caveat": "No ground-truth authenticity labels exist for Amazon All_Beauty reviews. All rows in this report use pseudo-labels derived from the char TF-IDF+SVM text teacher; they are a signal-complementarity check only and must not be compared numerically with the YelpCHI ground-truth results."
+  },
+  "review_scores": {
+    "rows_input": 701528,
+    "rows_deduplicated": 694252,
+    "duplicates_removed": 7276,
+    "review_risk": {
+      "mean": 0.2077,
+      "median": 0.2115,
+      "q90": 0.3898,
+      "q95": 0.5139,
+      "q99": 0.5139,
+      "high_risk_ge_0.5": 57244,
+      "high_risk_ge_threshold": 337770,
+      "threshold": 0.22
+    },
+    "review_confidence": {
+      "mean": 0.5749,
+      "median": 0.5568,
+      "q10": 0.2108,
+      "q90": 0.9743
+    },
+    "coverage": {
+      "has_text": 693818,
+      "has_image_raw": 58983,
+      "has_processed_image": 58532,
+      "c_rs_available": 694252,
+      "c_ir_available": 58532,
+      "c_ti_available": 3000,
+      "image_branch_active": 3000
+    },
+    "top_signal_counts": {
+      "consistent_low_risk": 599033,
+      "rating_sentiment_gap": 57514,
+      "text_authenticity": 37474,
+      "image_reuse": 226,
+      "low_text_image_match": 5
+    },
+    "modality_alpha_mean": {
+      "text": 0.3023,
+      "rating": 0.3402,
+      "consistency": 0.3573,
+      "image": 0.0002
+    },
+    "calibration_method": "isotonic",
+    "model_version": "phase2-model2-v1",
+    "output_path": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\data\\processed\\review_scores.csv",
+    "notes": [
+      "Exact duplicate raw records (same composite review_key) were deduplicated before scoring; review_id is then unique.",
+      "Missing images keep has_image=false, NaN c_ti/c_ir, and confidence is reduced via evidence coverage; no missing modality is imputed as suspicious.",
+      "The image branch is active only for the 3,000-review embedded sample; c_ti/c_ir columns are carried for evidence/flags and are zero-weighted in the YelpCHI-trained fusion head."
+    ]
+  },
+  "gate": {
+    "pr_auc_improves_over_baseline": true,
+    "ece_lt_0.05": true,
+    "all_ablation_rows_logged": true,
+    "review_scores_exist": true,
+    "pass": true
+  }
+}

@@ -1,1 +1,17 @@
 2019-Oct.csv
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Phase II raw datasets & large artifacts (keep directory placeholders)
+review-authenticity/data/raw/*
+!review-authenticity/data/raw/.gitkeep
+review-authenticity/data/interim/*
+!review-authenticity/data/interim/.gitkeep
+review-authenticity/data/processed/*
+!review-authenticity/data/processed/.gitkeep
+review-authenticity/models/*
+!review-authenticity/models/.gitkeep
+brand-trust-fusion/models/*
+!brand-trust-fusion/models/.gitkeep

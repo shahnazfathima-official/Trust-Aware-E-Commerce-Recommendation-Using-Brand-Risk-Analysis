@@ -1,0 +1,913 @@
+{
+  "stage": "Stage10_DashboardUI",
+  "gate_pass": true,
+  "checks": {
+    "frontend_build_succeeds": true,
+    "mock_registry_present": true,
+    "mock_registry_matches_backend": true,
+    "storefront_free_of_ml_terminology": true,
+    "storefront_no_admin_component_imports": true,
+    "admin_component_markers_present": true,
+    "dashboard_hardcoded_brands_removed": true,
+    "dashboard_no_score_only_colour_threshold": true,
+    "bundle_contains_badge_strings": true,
+    "additive_fields_present_in_all_cases": true,
+    "phase2_brand_has_confidence_and_components": true,
+    "provisional_relaxation_flag_present": true,
+    "phase1_brand_is_not_a_fallback": true,
+    "unknown_brand_is_explicit_zero_confidence_fallback": true,
+    "insufficient_evidence_fallback_is_zero_confidence": true,
+    "review_sample_available_payload_ok": true,
+    "review_sample_missing_is_explicit": true,
+    "telemetry_has_evidence_breakdown": true,
+    "telemetry_cards_carry_confidence": true,
+    "telemetry_recommendations_carry_confidence": true,
+    "dashboard_renders_trust_score_block": true,
+    "dashboard_renders_evidence_panel": true,
+    "dashboard_renders_review_panel": true,
+    "dashboard_no_fabricated_trust_default": true,
+    "predicate_phase2_epson_zero": true,
+    "predicate_phase2_epson_band": true,
+    "predicate_phase2_epson_unreported": true,
+    "predicate_phase2_epson_provisional": true,
+    "predicate_phase2_canon_zero": true,
+    "predicate_phase2_canon_band": true,
+    "predicate_phase2_canon_low": true,
+    "predicate_phase2_canon_unreported": true,
+    "predicate_phase2_oppo_zero": true,
+    "predicate_phase2_oppo_provisional": true,
+    "predicate_phase2_lg_provisional": true,
+    "predicate_phase2_huggies_provisional": true,
+    "predicate_phase1_canon_zero": true,
+    "predicate_phase1_canon_band": true,
+    "predicate_phase1_canon_unreported": true,
+    "predicate_phase1_canon_provisional": true,
+    "predicate_unknown_live_zero": true,
+    "predicate_unknown_live_band": true,
+    "predicate_unknown_live_unreported": true,
+    "predicate_fallback_acase_zero": true,
+    "predicate_fallback_acase_band": true
+  },
+  "failed_checks": [],
+  "build": {
+    "exit_code": 0,
+    "ok": true,
+    "tail": [
+      "transforming...",
+      "\u2713 1862 modules transformed.",
+      "rendering chunks...",
+      "computing gzip size...",
+      "dist/index.html                   0.78 kB \u2502 gzip:  0.44 kB",
+      "dist/assets/index-VRukiDTR.css   14.48 kB \u2502 gzip:  3.55 kB",
+      "dist/assets/index-PKSK974k.js   297.90 kB \u2502 gzip: 86.08 kB",
+      "\u2713 built in 482ms"
+    ]
+  },
+  "ui_checks": {
+    "checks": {
+      "predicate_phase2_epson_zero": true,
+      "predicate_phase2_epson_band": true,
+      "predicate_phase2_epson_unreported": true,
+      "predicate_phase2_epson_provisional": true,
+      "predicate_phase2_canon_zero": true,
+      "predicate_phase2_canon_band": true,
+      "predicate_phase2_canon_low": true,
+      "predicate_phase2_canon_unreported": true,
+      "predicate_phase2_oppo_zero": true,
+      "predicate_phase2_oppo_provisional": true,
+      "predicate_phase2_lg_provisional": true,
+      "predicate_phase2_huggies_provisional": true,
+      "predicate_phase1_canon_zero": true,
+      "predicate_phase1_canon_band": true,
+      "predicate_phase1_canon_unreported": true,
+      "predicate_phase1_canon_provisional": true,
+      "predicate_unknown_live_zero": true,
+      "predicate_unknown_live_band": true,
+      "predicate_unknown_live_unreported": true,
+      "predicate_fallback_acase_zero": true,
+      "predicate_fallback_acase_band": true,
+      "mock_registry_present": true,
+      "mock_registry_matches_backend": true,
+      "storefront_free_of_ml_terminology": true,
+      "storefront_no_admin_component_imports": true,
+      "admin_component_markers_present": true,
+      "dashboard_hardcoded_brands_removed": true,
+      "dashboard_no_score_only_colour_threshold": true,
+      "bundle_contains_badge_strings": true
+    },
+    "details": {
+      "decisions": {
+        "phase2_epson": {
+          "zero": false,
+          "band": "low",
+          "unreported": false,
+          "low": true,
+          "provisional": false
+        },
+        "phase2_canon": {
+          "zero": false,
+          "band": "moderate",
+          "unreported": false,
+          "low": false,
+          "provisional": false
+        },
+        "phase2_oppo": {
+          "zero": false,
+          "band": "moderate",
+          "unreported": false,
+          "low": false,
+          "provisional": true
+        },
+        "phase2_lg": {
+          "zero": false,
+          "band": "moderate",
+          "unreported": false,
+          "low": false,
+          "provisional": true
+        },
+        "phase2_huggies": {
+          "zero": false,
+          "band": "strong",
+          "unreported": false,
+          "low": false,
+          "provisional": false
+        },
+        "unknown_live": {
+          "zero": true,
+          "band": "zero",
+          "unreported": false,
+          "low": false,
+          "provisional": false
+        },
+        "fallback_acase": {
+          "zero": true,
+          "band": "zero",
+          "unreported": false,
+          "low": true,
+          "provisional": false
+        },
+        "phase1_canon": {
+          "zero": false,
+          "band": "unreported",
+          "unreported": true,
+          "low": false,
+          "provisional": false
+        }
+      },
+      "predicate_phase2_epson_zero": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_epson_band": {
+        "got": "low",
+        "want": "low"
+      },
+      "predicate_phase2_epson_unreported": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_epson_provisional": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_canon_zero": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_canon_band": {
+        "got": "moderate",
+        "want": "moderate"
+      },
+      "predicate_phase2_canon_low": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_canon_unreported": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_oppo_zero": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase2_oppo_provisional": {
+        "got": true,
+        "want": true
+      },
+      "predicate_phase2_lg_provisional": {
+        "got": true,
+        "want": true
+      },
+      "predicate_phase2_huggies_provisional": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase1_canon_zero": {
+        "got": false,
+        "want": false
+      },
+      "predicate_phase1_canon_band": {
+        "got": "unreported",
+        "want": "unreported"
+      },
+      "predicate_phase1_canon_unreported": {
+        "got": true,
+        "want": true
+      },
+      "predicate_phase1_canon_provisional": {
+        "got": false,
+        "want": false
+      },
+      "predicate_unknown_live_zero": {
+        "got": true,
+        "want": true
+      },
+      "predicate_unknown_live_band": {
+        "got": "zero",
+        "want": "zero"
+      },
+      "predicate_unknown_live_unreported": {
+        "got": false,
+        "want": false
+      },
+      "predicate_fallback_acase_zero": {
+        "got": true,
+        "want": true
+      },
+      "predicate_fallback_acase_band": {
+        "got": "zero",
+        "want": "zero"
+      },
+      "mock_registry_matches_backend": {
+        "compared": 12,
+        "stale": []
+      },
+      "mock_registry_brands": [
+        "xerox",
+        "canon",
+        "hp",
+        "epson",
+        "apple",
+        "samsung",
+        "xiaomi",
+        "simba",
+        "cubicfun",
+        "sony",
+        "electrolux",
+        "unknown"
+      ],
+      "storefront_free_of_ml_terminology": {
+        "files": 9,
+        "hits": []
+      },
+      "storefront_no_admin_component_imports": {
+        "hits": []
+      },
+      "admin_component_markers_present": {
+        "missing": []
+      },
+      "dashboard_hardcoded_brands_removed": {
+        "remaining": []
+      },
+      "bundle_contains_badge_strings": {
+        "bundle_bytes": 297819,
+        "missing": []
+      }
+    },
+    "failed_checks": [],
+    "pass": true,
+    "exit_code": 0
+  },
+  "backend_contract": {
+    "checks": {
+      "additive_fields_present_in_all_cases": true,
+      "phase2_brand_has_confidence_and_components": true,
+      "provisional_relaxation_flag_present": true,
+      "phase1_brand_is_not_a_fallback": true,
+      "unknown_brand_is_explicit_zero_confidence_fallback": true,
+      "insufficient_evidence_fallback_is_zero_confidence": true,
+      "review_sample_available_payload_ok": true,
+      "review_sample_missing_is_explicit": true,
+      "telemetry_has_evidence_breakdown": true,
+      "telemetry_cards_carry_confidence": true,
+      "telemetry_recommendations_carry_confidence": true
+    },
+    "missing_fields": {}
+  },
+  "ui_contract_static": {
+    "dashboard_renders_trust_score_block": true,
+    "dashboard_renders_evidence_panel": true,
+    "dashboard_renders_review_panel": true,
+    "dashboard_no_fabricated_trust_default": true
+  },
+  "mock_registry": {
+    "compared": 12,
+    "stale": []
+  },
+  "payloads": {
+    "liveBrands": {
+      "xerox": {
+        "brand": "xerox",
+        "trust_score": 0.9107,
+        "suspiciousness_score": 0.0893,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.2458,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.0893,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.911 (Low risk, confidence 0.25, 1/4 sources): weighted risk 0.089 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.089, reputation=n/a."
+      },
+      "canon": {
+        "brand": "canon",
+        "trust_score": 0.8074,
+        "suspiciousness_score": 0.1926,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.4342,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.1828,
+          "sentiment_risk": 0.218,
+          "behavior_risk": 0.2421,
+          "reputation_risk": 0.0
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.807 (Low risk, confidence 0.43, 4/4 sources): weighted risk 0.193 led by behavior (w=0.57); review=0.183, sentiment=0.218, behavior=0.242, reputation=0.000."
+      },
+      "hp": {
+        "brand": "hp",
+        "trust_score": 0.6679,
+        "suspiciousness_score": 0.3321,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.2499,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.3321,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.668 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.332 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.332, reputation=n/a."
+      },
+      "epson": {
+        "brand": "epson",
+        "trust_score": 0.5748,
+        "suspiciousness_score": 0.4252,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.2494,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.4252,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.575 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.425 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.425, reputation=n/a."
+      },
+      "apple": {
+        "brand": "apple",
+        "trust_score": 0.4821,
+        "suspiciousness_score": 0.5179,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.25,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.5179,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.482 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.518 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.518, reputation=n/a."
+      },
+      "samsung": {
+        "brand": "samsung",
+        "trust_score": 0.496,
+        "suspiciousness_score": 0.504,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.25,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.504,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.496 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.504 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.504, reputation=n/a."
+      },
+      "xiaomi": {
+        "brand": "xiaomi",
+        "trust_score": 0.6194,
+        "suspiciousness_score": 0.3806,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.3112,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": 0.1482,
+          "sentiment_risk": 0.5422,
+          "behavior_risk": 0.3469,
+          "reputation_risk": 0.75
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.619 (Medium risk, confidence 0.31, 4/4 sources): weighted risk 0.381 led by behavior (w=0.80); review=0.148, sentiment=0.542, behavior=0.347, reputation=0.750."
+      },
+      "simba": {
+        "brand": "simba",
+        "trust_score": 0.9391,
+        "suspiciousness_score": 0.0609,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.2316,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.0609,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.939 (Low risk, confidence 0.23, 1/4 sources): weighted risk 0.061 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.061, reputation=n/a."
+      },
+      "cubicfun": {
+        "brand": "cubicfun",
+        "trust_score": 0.9291,
+        "suspiciousness_score": 0.0709,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.2162,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.0709,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.929 (Low risk, confidence 0.22, 1/4 sources): weighted risk 0.071 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.071, reputation=n/a."
+      },
+      "sony": {
+        "brand": "sony",
+        "trust_score": 0.7271,
+        "suspiciousness_score": 0.2729,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.3066,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": 0.2474,
+          "sentiment_risk": 0.0036,
+          "behavior_risk": 0.3233,
+          "reputation_risk": 0.0
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.727 (Low risk, confidence 0.31, 4/4 sources): weighted risk 0.273 led by behavior (w=0.81); review=0.247, sentiment=0.004, behavior=0.323, reputation=0.000."
+      },
+      "electrolux": {
+        "brand": "electrolux",
+        "trust_score": 0.9065,
+        "suspiciousness_score": 0.0935,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.2496,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.0935,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.906 (Low risk, confidence 0.25, 1/4 sources): weighted risk 0.094 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.094, reputation=n/a."
+      },
+      "unknown": {
+        "brand": "unknown",
+        "trust_score": 0.5,
+        "suspiciousness_score": 0.5,
+        "risk_level": "Medium",
+        "trust_category": "Unknown Brand",
+        "penalty_multiplier": 0.75,
+        "confidence": null,
+        "evidence_coverage": null,
+        "scoring_status": "unbranded_fallback",
+        "trust_source": "fallback",
+        "low_confidence": true,
+        "components": null,
+        "phase1_risk_level": null,
+        "risk_band_changed_vs_phase1": null,
+        "risk_band_relaxation_provisional": null,
+        "interpretation": "Unbranded fallback applied (Trust=0.50, Psi=0.75) to protect customer safety."
+      },
+      "a-case": {
+        "brand": "a-case",
+        "trust_score": 0.75,
+        "suspiciousness_score": 0.25,
+        "risk_level": "Medium",
+        "trust_category": "Insufficient Evidence",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.0,
+        "evidence_coverage": 0.0,
+        "scoring_status": "insufficient_evidence_fallback",
+        "trust_source": "fallback",
+        "low_confidence": true,
+        "components": null,
+        "phase1_risk_level": null,
+        "risk_band_changed_vs_phase1": null,
+        "risk_band_relaxation_provisional": null,
+        "interpretation": "Brand has <5 recorded interactions; standard safety fallback (Trust=0.75, Psi=0.75) applied."
+      },
+      "oppo": {
+        "brand": "oppo",
+        "trust_score": 0.3825,
+        "suspiciousness_score": 0.6175,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.3574,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.1787,
+          "sentiment_risk": 0.3351,
+          "behavior_risk": 0.7892,
+          "reputation_risk": 0.125
+        },
+        "phase1_risk_level": "High",
+        "risk_band_changed_vs_phase1": true,
+        "risk_band_relaxation_provisional": true,
+        "interpretation": "Phase II trust 0.383 (Medium risk, confidence 0.36, 4/4 sources): weighted risk 0.617 led by behavior (w=0.70); review=0.179, sentiment=0.335, behavior=0.789, reputation=0.125."
+      },
+      "lg": {
+        "brand": "lg",
+        "trust_score": 0.7576,
+        "suspiciousness_score": 0.2424,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.4209,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.0,
+          "sentiment_risk": 0.0678,
+          "behavior_risk": 0.3926,
+          "reputation_risk": 0.0
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": true,
+        "risk_band_relaxation_provisional": true,
+        "interpretation": "Phase II trust 0.758 (Low risk, confidence 0.42, 4/4 sources): weighted risk 0.242 led by behavior (w=0.59); review=0.000, sentiment=0.068, behavior=0.393, reputation=0.000."
+      },
+      "huggies": {
+        "brand": "huggies",
+        "trust_score": 0.5798,
+        "suspiciousness_score": 0.4202,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.7741,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.2072,
+          "sentiment_risk": 0.3084,
+          "behavior_risk": 0.7376,
+          "reputation_risk": 0.261
+        },
+        "phase1_risk_level": "High",
+        "risk_band_changed_vs_phase1": true,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.580 (Medium risk, confidence 0.77, 4/4 sources): weighted risk 0.420 led by behavior (w=0.32); review=0.207, sentiment=0.308, behavior=0.738, reputation=0.261."
+      }
+    },
+    "cases": {
+      "phase2_epson": {
+        "brand": "epson",
+        "trust_score": 0.5748,
+        "suspiciousness_score": 0.4252,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.2494,
+        "evidence_coverage": 0.25,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": true,
+        "components": {
+          "review_risk": null,
+          "sentiment_risk": null,
+          "behavior_risk": 0.4252,
+          "reputation_risk": null
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.575 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.425 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.425, reputation=n/a."
+      },
+      "phase2_canon": {
+        "brand": "canon",
+        "trust_score": 0.8074,
+        "suspiciousness_score": 0.1926,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.4342,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.1828,
+          "sentiment_risk": 0.218,
+          "behavior_risk": 0.2421,
+          "reputation_risk": 0.0
+        },
+        "phase1_risk_level": "Low",
+        "risk_band_changed_vs_phase1": false,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.807 (Low risk, confidence 0.43, 4/4 sources): weighted risk 0.193 led by behavior (w=0.57); review=0.183, sentiment=0.218, behavior=0.242, reputation=0.000."
+      },
+      "phase2_oppo": {
+        "brand": "oppo",
+        "trust_score": 0.3825,
+        "suspiciousness_score": 0.6175,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.3574,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.1787,
+          "sentiment_risk": 0.3351,
+          "behavior_risk": 0.7892,
+          "reputation_risk": 0.125
+        },
+        "phase1_risk_level": "High",
+        "risk_band_changed_vs_phase1": true,
+        "risk_band_relaxation_provisional": true,
+        "interpretation": "Phase II trust 0.383 (Medium risk, confidence 0.36, 4/4 sources): weighted risk 0.617 led by behavior (w=0.70); review=0.179, sentiment=0.335, behavior=0.789, reputation=0.125."
+      },
+      "phase2_lg": {
+        "brand": "lg",
+        "trust_score": 0.7576,
+        "suspiciousness_score": 0.2424,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": 0.4209,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.0,
+          "sentiment_risk": 0.0678,
+          "behavior_risk": 0.3926,
+          "reputation_risk": 0.0
+        },
+        "phase1_risk_level": "Medium",
+        "risk_band_changed_vs_phase1": true,
+        "risk_band_relaxation_provisional": true,
+        "interpretation": "Phase II trust 0.758 (Low risk, confidence 0.42, 4/4 sources): weighted risk 0.242 led by behavior (w=0.59); review=0.000, sentiment=0.068, behavior=0.393, reputation=0.000."
+      },
+      "phase2_huggies": {
+        "brand": "huggies",
+        "trust_score": 0.5798,
+        "suspiciousness_score": 0.4202,
+        "risk_level": "Medium",
+        "trust_category": "Medium Trust",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.7741,
+        "evidence_coverage": 1.0,
+        "scoring_status": "phase2_scored",
+        "trust_source": "phase2",
+        "low_confidence": false,
+        "components": {
+          "review_risk": 0.2072,
+          "sentiment_risk": 0.3084,
+          "behavior_risk": 0.7376,
+          "reputation_risk": 0.261
+        },
+        "phase1_risk_level": "High",
+        "risk_band_changed_vs_phase1": true,
+        "risk_band_relaxation_provisional": false,
+        "interpretation": "Phase II trust 0.580 (Medium risk, confidence 0.77, 4/4 sources): weighted risk 0.420 led by behavior (w=0.32); review=0.207, sentiment=0.308, behavior=0.738, reputation=0.261."
+      },
+      "unknown_live": {
+        "brand": "unknown",
+        "trust_score": 0.5,
+        "suspiciousness_score": 0.5,
+        "risk_level": "Medium",
+        "trust_category": "Unknown Brand",
+        "penalty_multiplier": 0.75,
+        "confidence": null,
+        "evidence_coverage": null,
+        "scoring_status": "unbranded_fallback",
+        "trust_source": "fallback",
+        "low_confidence": true,
+        "components": null,
+        "phase1_risk_level": null,
+        "risk_band_changed_vs_phase1": null,
+        "risk_band_relaxation_provisional": null,
+        "interpretation": "Unbranded fallback applied (Trust=0.50, Psi=0.75) to protect customer safety."
+      },
+      "fallback_acase": {
+        "brand": "a-case",
+        "trust_score": 0.75,
+        "suspiciousness_score": 0.25,
+        "risk_level": "Medium",
+        "trust_category": "Insufficient Evidence",
+        "penalty_multiplier": 0.75,
+        "confidence": 0.0,
+        "evidence_coverage": 0.0,
+        "scoring_status": "insufficient_evidence_fallback",
+        "trust_source": "fallback",
+        "low_confidence": true,
+        "components": null,
+        "phase1_risk_level": null,
+        "risk_band_changed_vs_phase1": null,
+        "risk_band_relaxation_provisional": null,
+        "interpretation": "Brand has <5 recorded interactions; standard safety fallback (Trust=0.75, Psi=0.75) applied."
+      },
+      "phase1_canon": {
+        "brand": "canon",
+        "trust_score": 0.7579,
+        "suspiciousness_score": 0.2421,
+        "risk_level": "Low",
+        "trust_category": "High Trust",
+        "penalty_multiplier": 1.0,
+        "confidence": null,
+        "evidence_coverage": null,
+        "scoring_status": "scored",
+        "trust_source": "phase1",
+        "low_confidence": null,
+        "components": {
+          "behavior_risk": 0.2421
+        },
+        "phase1_risk_level": null,
+        "risk_band_changed_vs_phase1": null,
+        "risk_band_relaxation_provisional": null,
+        "interpretation": "Observed seller history: behavioral trust 0.7579 with risk rating Low."
+      }
+    },
+    "reviews": {
+      "with_sample_oppo": {
+        "brand": "oppo",
+        "available": true,
+        "n_reviews_sampled": 2,
+        "n_flagged": 0,
+        "mean_review_risk": 0.1943,
+        "mean_review_confidence": 0.5809,
+        "modality": {
+          "with_image": 0,
+          "with_text": 2,
+          "text_missing": 0,
+          "image_missing": 2
+        },
+        "reviews": [
+          {
+            "review_id": "24e361df9d060da5",
+            "review_time": "2018-06-18",
+            "rating": 5.0,
+            "review_risk": 0.2637,
+            "review_confidence": 0.4497,
+            "sentiment": "positive",
+            "top_signal": "consistent_low_risk",
+            "flagged": false,
+            "has_image": false,
+            "has_text": true,
+            "amazon_product_asin": "B01IADZA8U",
+            "title_excerpt": "Five Stars",
+            "text_excerpt": "I am satisfied with this product."
+          },
+          {
+            "review_id": "5f4d7c1b6c316264",
+            "review_time": "2018-02-21",
+            "rating": 4.0,
+            "review_risk": 0.125,
+            "review_confidence": 0.7121,
+            "sentiment": "positive",
+            "top_signal": "consistent_low_risk",
+            "flagged": false,
+            "has_image": false,
+            "has_text": true,
+            "amazon_product_asin": "B01IAE0KDY",
+            "title_excerpt": "Four Stars",
+            "text_excerpt": "Good product but not cheap"
+          }
+        ]
+      },
+      "without_sample_unknown": {
+        "brand": "unknown",
+        "available": false,
+        "n_reviews_sampled": 0,
+        "n_flagged": 0,
+        "mean_review_risk": null,
+        "mean_review_confidence": null,
+        "modality": {
+          "with_image": 0,
+          "with_text": 0,
+          "text_missing": 0,
+          "image_missing": 0
+        },
+        "reviews": [],
+        "note": "No review-authenticity sample matched this brand. Missing reviews are not evidence of authenticity problems."
+      }
+    },
+    "meta": {
+      "phase1_simulation": "phase2_trust_dict cleared in memory to reproduce the Phase II-missing state"
+    }
+  },
+  "notes": {
+    "phase1_only_case": "Unreachable with real artifacts; reproduced by clearing phase2_trust_dict in memory (no file modified). Matches the Stage 9 simulation (canon -> phase1 / scored / 0.7579 / confidence None).",
+    "manual_e2e": "Verified in browser against live uvicorn + vite: live add-to-cart updates dashboard telemetry; oppo provisional badge; unknown zero-confidence badge; Phase I-only 'not reported' badge; storefront has zero ML terminology."
+  }
+}

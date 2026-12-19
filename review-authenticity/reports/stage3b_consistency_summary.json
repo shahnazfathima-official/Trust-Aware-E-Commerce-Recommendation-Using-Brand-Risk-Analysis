@@ -1,0 +1,34 @@
+{
+  "reviews_total": 701528,
+  "unique_review_keys": 694252,
+  "has_image_raw": 59684,
+  "has_image_raw_unique_keys": 58983,
+  "has_processed_image": 59228,
+  "has_processed_image_unique_keys": 58532,
+  "c_rs": {
+    "n": 701528,
+    "mean": 0.8063,
+    "median": 0.8751,
+    "q05": 0.3766,
+    "q95": 0.9879
+  },
+  "c_ti": {
+    "n": 3039,
+    "mean": 0.2538,
+    "median": 0.2532,
+    "below_floor": 5
+  },
+  "c_ir": {
+    "n": 59228,
+    "mean": 0.0028,
+    "reuse_any": 226,
+    "reuse_any_pct": 0.38,
+    "reuse_brand_pct": 0.16
+  },
+  "missingness": {
+    "no_image": 641844,
+    "has_image_not_processed": 456,
+    "has_image_processed": 59228
+  },
+  "consistency_scores_file": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\data\\processed\\consistency_features.parquet"
+}

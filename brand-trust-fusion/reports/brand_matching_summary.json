@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-17T17:07:09.687712+00:00",
+  "rees46_brands_total": 1746,
+  "amazon_brands_total": 30368,
+  "exact_auto_accepted": 169,
+  "fuzzy_suggested_for_manual_review": 96,
+  "manually_verified": 0,
+  "unmatched": 1481,
+  "rees46_products_total": 30223,
+  "rees46_products_brand_matched": 3105,
+  "rees46_products_brand_matched_pct": 10.27,
+  "rees46_events_total": 200000,
+  "rees46_events_brand_matched": 28983,
+  "rees46_events_brand_matched_pct": 14.49
+}

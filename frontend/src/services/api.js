@@ -281,7 +281,11 @@ export const SAMPLE_SESSIONS = [
 ];
 
 // ============================================================
-// MODEL 2 BRAND TRUST REGISTRY (FROM final_brand_trust_dataset.csv)
+// MODEL 2 BRAND TRUST REGISTRY
+// GENERATED from the Phase II backend (brand-trust-fusion,
+// Stage 6 frozen table) via backend.service.DATA_STORE.get_brand_trust.
+// Do not hand-edit trusting values: regenerate instead.
+// Used ONLY as an offline fallback when the backend is unreachable.
 // ============================================================
 export const BRAND_TRUST_REGISTRY = {
   xerox: {
@@ -291,16 +295,44 @@ export const BRAND_TRUST_REGISTRY = {
     risk_level: "Low",
     trust_category: "High Trust",
     penalty_multiplier: 1.0,
-    interpretation: "Behavior is highly consistent with category patterns. Zero observed anomalies."
+    confidence: 0.2458,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.0893,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Low",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.911 (Low risk, confidence 0.25, 1/4 sources): weighted risk 0.089 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.089, reputation=n/a."
   },
   canon: {
     brand: "canon",
-    trust_score: 0.7579,
-    suspiciousness_score: 0.2421,
+    trust_score: 0.8074,
+    suspiciousness_score: 0.1926,
     risk_level: "Low",
     trust_category: "High Trust",
     penalty_multiplier: 1.0,
-    interpretation: "Consistent seller history. Low anomaly ratio across observed clickstreams."
+    confidence: 0.4342,
+    evidence_coverage: 1.0,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: false,
+    components: {
+      review_risk: 0.1828,
+      sentiment_risk: 0.218,
+      behavior_risk: 0.2421,
+      reputation_risk: 0.0,
+    },
+    phase1_risk_level: "Low",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.807 (Low risk, confidence 0.43, 4/4 sources): weighted risk 0.193 led by behavior (w=0.57); review=0.183, sentiment=0.218, behavior=0.242, reputation=0.000."
   },
   hp: {
     brand: "hp",
@@ -309,7 +341,21 @@ export const BRAND_TRUST_REGISTRY = {
     risk_level: "Medium",
     trust_category: "Medium Trust",
     penalty_multiplier: 0.75,
-    interpretation: "Moderate behavioral deviation. Subject to 0.75x penalty discount multiplier."
+    confidence: 0.2499,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.3321,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Medium",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.668 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.332 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.332, reputation=n/a."
   },
   epson: {
     brand: "epson",
@@ -318,34 +364,90 @@ export const BRAND_TRUST_REGISTRY = {
     risk_level: "Medium",
     trust_category: "Medium Trust",
     penalty_multiplier: 0.75,
-    interpretation: "Moderate behavioral consistency with periodic cart abandonment spikes."
+    confidence: 0.2494,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.4252,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Medium",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.575 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.425 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.425, reputation=n/a."
   },
   apple: {
     brand: "apple",
-    trust_score: 0.9420,
-    suspiciousness_score: 0.0580,
-    risk_level: "Low",
-    trust_category: "High Trust",
-    penalty_multiplier: 1.0,
-    interpretation: "Very high consumer trust and consistent category purchasing behavior."
+    trust_score: 0.4821,
+    suspiciousness_score: 0.5179,
+    risk_level: "Medium",
+    trust_category: "Medium Trust",
+    penalty_multiplier: 0.75,
+    confidence: 0.25,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.5179,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Medium",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.482 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.518 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.518, reputation=n/a."
   },
   samsung: {
     brand: "samsung",
-    trust_score: 0.4960,
-    suspiciousness_score: 0.5040,
+    trust_score: 0.496,
+    suspiciousness_score: 0.504,
     risk_level: "Medium",
     trust_category: "Medium Trust",
     penalty_multiplier: 0.75,
-    interpretation: "High transaction volume with occasional multi-category price volatility."
+    confidence: 0.25,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.504,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Medium",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.496 (Medium risk, confidence 0.25, 1/4 sources): weighted risk 0.504 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.504, reputation=n/a."
   },
   xiaomi: {
     brand: "xiaomi",
-    trust_score: 0.6531,
-    suspiciousness_score: 0.3469,
+    trust_score: 0.6194,
+    suspiciousness_score: 0.3806,
     risk_level: "Medium",
     trust_category: "Medium Trust",
     penalty_multiplier: 0.75,
-    interpretation: "Consistent behavioral conversion across budget electronics categories."
+    confidence: 0.3112,
+    evidence_coverage: 1.0,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: 0.1482,
+      sentiment_risk: 0.5422,
+      behavior_risk: 0.3469,
+      reputation_risk: 0.75,
+    },
+    phase1_risk_level: "Medium",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.619 (Medium risk, confidence 0.31, 4/4 sources): weighted risk 0.381 led by behavior (w=0.80); review=0.148, sentiment=0.542, behavior=0.347, reputation=0.750."
   },
   simba: {
     brand: "simba",
@@ -354,7 +456,21 @@ export const BRAND_TRUST_REGISTRY = {
     risk_level: "Low",
     trust_category: "High Trust",
     penalty_multiplier: 1.0,
-    interpretation: "Verified European safety certification (EN-71) and reliable fulfillment."
+    confidence: 0.2316,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.0609,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Low",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.939 (Low risk, confidence 0.23, 1/4 sources): weighted risk 0.061 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.061, reputation=n/a."
   },
   cubicfun: {
     brand: "cubicfun",
@@ -363,16 +479,44 @@ export const BRAND_TRUST_REGISTRY = {
     risk_level: "Low",
     trust_category: "High Trust",
     penalty_multiplier: 1.0,
-    interpretation: "Consistent positive user engagements and zero reported seller anomalies."
+    confidence: 0.2162,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.0709,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Low",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.929 (Low risk, confidence 0.22, 1/4 sources): weighted risk 0.071 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.071, reputation=n/a."
   },
   sony: {
     brand: "sony",
-    trust_score: 0.8845,
-    suspiciousness_score: 0.1155,
+    trust_score: 0.7271,
+    suspiciousness_score: 0.2729,
     risk_level: "Low",
     trust_category: "High Trust",
     penalty_multiplier: 1.0,
-    interpretation: "Established brand with reliable view-to-purchase ratios."
+    confidence: 0.3066,
+    evidence_coverage: 1.0,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: 0.2474,
+      sentiment_risk: 0.0036,
+      behavior_risk: 0.3233,
+      reputation_risk: 0.0,
+    },
+    phase1_risk_level: "Low",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.727 (Low risk, confidence 0.31, 4/4 sources): weighted risk 0.273 led by behavior (w=0.81); review=0.247, sentiment=0.004, behavior=0.323, reputation=0.000."
   },
   electrolux: {
     brand: "electrolux",
@@ -381,17 +525,40 @@ export const BRAND_TRUST_REGISTRY = {
     risk_level: "Low",
     trust_category: "High Trust",
     penalty_multiplier: 1.0,
-    interpretation: "Consistently low anomaly score across home appliance categories."
+    confidence: 0.2496,
+    evidence_coverage: 0.25,
+    scoring_status: "phase2_scored",
+    trust_source: "phase2",
+    low_confidence: true,
+    components: {
+      review_risk: null,
+      sentiment_risk: null,
+      behavior_risk: 0.0935,
+      reputation_risk: null,
+    },
+    phase1_risk_level: "Low",
+    risk_band_changed_vs_phase1: false,
+    risk_band_relaxation_provisional: false,
+    interpretation: "Phase II trust 0.906 (Low risk, confidence 0.25, 1/4 sources): weighted risk 0.094 led by behavior (w=1.00); review=n/a, sentiment=n/a, behavior=0.094, reputation=n/a."
   },
   unknown: {
     brand: "unknown",
-    trust_score: 0.5000,
-    suspiciousness_score: 0.5000,
+    trust_score: 0.5,
+    suspiciousness_score: 0.5,
     risk_level: "Medium",
     trust_category: "Unknown Brand",
     penalty_multiplier: 0.75,
-    interpretation: "Unbranded fallback applied. Demoted to safeguard consumer trust."
-  }
+    confidence: null,
+    evidence_coverage: null,
+    scoring_status: "unbranded_fallback",
+    trust_source: "fallback",
+    low_confidence: true,
+    components: null,
+    phase1_risk_level: null,
+    risk_band_changed_vs_phase1: null,
+    risk_band_relaxation_provisional: null,
+    interpretation: "Unbranded fallback applied (Trust=0.50, Psi=0.75) to protect customer safety."
+  },
 };
 
 export function getBrandTrustInfo(brand) {
@@ -403,6 +570,17 @@ export function getBrandTrustInfo(brand) {
     risk_level: "Medium",
     trust_category: "Insufficient Evidence",
     penalty_multiplier: 0.75,
+    // Safety: a brand with no evidence carries zero confidence, never a
+    // silent 0.75. The dashboard must show the zero-confidence badge.
+    confidence: 0.0,
+    evidence_coverage: 0.0,
+    scoring_status: "insufficient_evidence_fallback",
+    trust_source: "fallback",
+    low_confidence: true,
+    components: null,
+    phase1_risk_level: null,
+    risk_band_changed_vs_phase1: null,
+    risk_band_relaxation_provisional: null,
     interpretation: "Brand not observed with sufficient clickstream history; standard safety fallback applied."
   };
 }
@@ -747,8 +925,60 @@ export async function getAdminSessionState(sessionId) {
       risk_level: brandInfo.risk_level,
       trust_category: brandInfo.trust_category,
       penalty_multiplier: brandInfo.penalty_multiplier,
-      interpretation: brandInfo.interpretation
+      interpretation: brandInfo.interpretation,
+      // --- Stage 9 additive Phase II fields ---
+      confidence: brandInfo.confidence,
+      evidence_coverage: brandInfo.evidence_coverage,
+      components: brandInfo.components,
+      scoring_status: brandInfo.scoring_status,
+      trust_source: brandInfo.trust_source,
+      low_confidence: brandInfo.low_confidence,
+      evidence_available: brandInfo.trust_source !== "fallback",
+      phase2: brandInfo.trust_source === "phase2",
+      phase1_risk_level: brandInfo.phase1_risk_level,
+      risk_band_changed_vs_phase1: brandInfo.risk_band_changed_vs_phase1,
+      risk_band_relaxation_provisional: brandInfo.risk_band_relaxation_provisional
     }
+  };
+}
+
+/**
+ * Get a single brand's Phase II trust detail (admin).
+ * Falls back to the embedded registry when the backend is unreachable.
+ */
+export async function getBrandTrustDetail(brand) {
+  const normalized = (brand || 'unknown').toLowerCase().trim();
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/admin/brand-trust/${encodeURIComponent(normalized)}`);
+    if (res.ok) return await res.json();
+  } catch {
+    // Fallback to embedded mock registry
+  }
+  return getBrandTrustInfo(normalized);
+}
+
+/**
+ * Get the static Model 2 review-authenticity sample for a product (admin).
+ * Returns { available: false, note: "...", reviews: [] } when the brand has
+ * no matched review sample - that state is explicit and must be rendered.
+ */
+export async function getProductReviews(productId, limit = 8) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/products/${productId}/reviews?limit=${limit}`);
+    if (res.ok) return await res.json();
+  } catch {
+    // Fallback: no offline review sample exists
+  }
+  return {
+    product_id: productId,
+    available: false,
+    n_reviews_sampled: 0,
+    n_flagged: 0,
+    mean_review_risk: null,
+    mean_review_confidence: null,
+    modality: { with_image: 0, with_text: 0, text_missing: 0, image_missing: 0 },
+    reviews: [],
+    note: "Backend unreachable - no review-authenticity sample available offline."
   };
 }
 

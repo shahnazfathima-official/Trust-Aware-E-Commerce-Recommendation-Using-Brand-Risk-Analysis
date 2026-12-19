@@ -1,0 +1,29 @@
+{
+  "image_refs": 107122,
+  "unique_image_urls": 105197,
+  "reviews_with_images_unique_ids": 58983,
+  "download_ok": 104446,
+  "download_failed": 751,
+  "download_mb": 964.2,
+  "phash_ok": 104446,
+  "phash_failed": 751,
+  "near_duplicate_pairs": 55,
+  "reviews_with_processed_image": 58532,
+  "reviews_with_any_reuse": 226,
+  "reuse_any_pct": 0.39,
+  "brand_window_reuse_pct": 0.16,
+  "mean_c_ir": 0.0028,
+  "embedding_shape": [
+    5442,
+    1280
+  ],
+  "config": {
+    "encoder": "efficientnet_b0",
+    "embedding_dim_expected": 1280,
+    "phash_hash_size": 8,
+    "hamming_threshold": 6,
+    "reuse_brand_window_days": 180,
+    "embed_sample_reviews": 3000,
+    "clip_model": "openai/clip-vit-base-patch32"
+  }
+}

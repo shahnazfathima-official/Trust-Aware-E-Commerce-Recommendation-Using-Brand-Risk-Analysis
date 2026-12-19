@@ -897,6 +897,55 @@ button {
   color: #f9fafb;
 }
 
+/* ============================================================
+   Stage 10 - Phase II trust / confidence / evidence UI
+   Admin-only. Never referenced from storefront components.
+   ============================================================ */
+
+.badge-zero-confidence {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.badge-low-confidence {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.badge-confidence {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-provisional {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+.trust-score-value {
+  letter-spacing: -0.01em;
+}
+
+.evidence-risk-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.evidence-risk-bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.review-row-expanded {
+  background: #0f172a;
+}
+
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }

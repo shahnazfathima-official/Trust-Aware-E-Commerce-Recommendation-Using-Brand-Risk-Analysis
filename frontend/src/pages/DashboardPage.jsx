@@ -2,8 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
   getAdminSessionState, 
-  getAdminRankComparison 
+  getAdminRankComparison,
+  getProductReviews
 } from '../services/api';
+import { TrustScoreBlock } from '../components/TrustBadges';
+import { CurrentBrandCard, BrandTrustCards } from '../components/BrandTrustPanel';
+import EvidenceBreakdownPanel from '../components/EvidenceBreakdownPanel';
+import ReviewAuthenticityPanel from '../components/ReviewAuthenticityPanel';
 import { 
   ShieldCheck, 
   Activity, 
@@ -23,6 +28,8 @@ export default function DashboardPage() {
   const [sessionData, setSessionData] = useState(null);
   const [comparisonData, setComparisonData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [reviewData, setReviewData] = useState(null);
+  const [reviewLoading, setReviewLoading] = useState(true);
 
   // Load telemetry and comparison whenever session or event changes
   useEffect(() => {
@@ -49,6 +56,37 @@ export default function DashboardPage() {
     return () => { isMounted = false; };
   }, [sessionId, lastEventTime]);
 
+  // Load the Model 2 review-authenticity sample for the session's top-ranked
+  // product. (`current_product` is a display title, not a product ID, so the
+  // ranked recommendation is the reliable source of a catalog product_id.)
+  const topProductId =
+    sessionData?.final_recommendations?.[0]?.product_id ??
+    comparisonData?.comparisons?.[0]?.product_id ??
+    null;
+
+  useEffect(() => {
+    let isMounted = true;
+    async function loadReviews() {
+      if (topProductId == null) {
+        setReviewData(null);
+        setReviewLoading(false);
+        return;
+      }
+      setReviewLoading(true);
+      try {
+        const data = await getProductReviews(topProductId, 8);
+        if (isMounted) setReviewData(data);
+      } catch (err) {
+        console.warn("Failed to load review sample:", err);
+        if (isMounted) setReviewData({ available: false, reviews: [], note: 'Review sample unavailable.' });
+      } finally {
+        if (isMounted) setReviewLoading(false);
+      }
+    }
+    loadReviews();
+    return () => { isMounted = false; };
+  }, [topProductId, sessionId, lastEventTime]);
+
   if (loading && !sessionData) {
     return (
       <div className="dashboard-theme" style={{ minHeight: '100vh', padding: '60px 20px', textAlign: 'center' }}>
@@ -65,12 +103,10 @@ export default function DashboardPage() {
   const pProb = m1.purchase_probability ?? 0;
   const pProbPct = (pProb * 100).toFixed(1);
 
-  const m2Current = sessionData?.model2_brand_trust || {
-    current_brand: sessionData?.current_brand || "epson",
-    trust_score: 0.75,
-    suspiciousness_score: 0.25,
-    trust_category: "High Trust"
-  };
+  // NOTE: no fabricated trust default. If the backend has not supplied a
+  // brand trust block, the UI says so rather than showing an invented 0.75.
+  const m2Current = sessionData?.model2_brand_trust || null;
+  const brandCards = sessionData?.brand_trust_cards || [];
 
   // Group events for display
   const viewedList = sessionData?.products_viewed || [];
@@ -333,79 +369,56 @@ export default function DashboardPage() {
                 <ShieldCheck size={18} color="#10b981" />
                 <span style={{ color: '#ffffff' }}>Brand Trust</span>
               </div>
+              {m2Current && (
+                <span className="badge badge-cyan" style={{ fontSize: '0.65rem' }}>
+                  {(m2Current.trust_source || 'unknown').toUpperCase()}
+                </span>
+              )}
             </div>
 
-            {/* Current Brand Highlight */}
-            <div style={{ 
-              background: '#1e293b', 
-              borderRadius: 8, 
-              padding: 16, 
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              marginBottom: 16
-            }}>
-              <div style={{ fontSize: '0.8rem', color: '#9ca3af', textTransform: 'uppercase', fontWeight: 600, marginBottom: 4 }}>
-                Current Brand
+            {m2Current ? (
+              <>
+                <CurrentBrandCard
+                  info={{
+                    ...m2Current,
+                    brand: m2Current.current_brand,
+                    suspiciousness_score: m2Current.suspiciousness_score
+                  }}
+                />
+                <BrandTrustCards cards={brandCards} limit={6} />
+              </>
+            ) : (
+              <div style={{ padding: '20px 0', color: '#94a3b8', fontSize: '0.85rem' }}>
+                No brand-trust telemetry was returned for this session. Interact with the storefront
+                to populate a session, or verify the backend is running.
               </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ffffff', textTransform: 'capitalize', marginBottom: 12 }}>
-                {m2Current.current_brand}
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, fontSize: '0.85rem' }}>
-                <div>
-                  <span style={{ color: '#9ca3af' }}>Trust Score: </span>
-                  <strong style={{ color: m2Current.trust_score >= 0.7 ? '#10b981' : '#f59e0b' }}>
-                    {m2Current.trust_score !== undefined ? m2Current.trust_score.toFixed(4) : '—'}
-                  </strong>
-                </div>
-                <div>
-                  <span style={{ color: '#9ca3af' }}>Suspiciousness: </span>
-                  <strong style={{ color: '#94a3b8' }}>
-                    {m2Current.suspiciousness_score !== undefined ? m2Current.suspiciousness_score.toFixed(4) : '—'}
-                  </strong>
-                </div>
-                <div style={{ gridColumn: 'span 2' }}>
-                  <span style={{ color: '#9ca3af' }}>Trust Category: </span>
-                  <span style={{ color: '#cbd5e1', fontWeight: 600 }}>{m2Current.trust_category || 'Standard Trust'}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Scored Brands in Candidate Pool */}
-            <div style={{ fontSize: '0.8rem', color: '#9ca3af', marginBottom: 8, fontWeight: 600, textTransform: 'uppercase' }}>
-              Candidate Brands Evaluated:
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <div style={{ background: '#1e293b', padding: 10, borderRadius: 6 }}>
-                <div className="flex justify-between">
-                  <strong style={{ color: '#ffffff' }}>Xerox</strong>
-                  <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>Low Risk</span>
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: 4 }}>Trust: 0.9107</div>
-              </div>
-              <div style={{ background: '#1e293b', padding: 10, borderRadius: 6 }}>
-                <div className="flex justify-between">
-                  <strong style={{ color: '#ffffff' }}>Canon</strong>
-                  <span className="badge badge-emerald" style={{ fontSize: '0.65rem' }}>Low Risk</span>
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: 4 }}>Trust: 0.7579</div>
-              </div>
-              <div style={{ background: '#1e293b', padding: 10, borderRadius: 6 }}>
-                <div className="flex justify-between">
-                  <strong style={{ color: '#ffffff' }}>HP</strong>
-                  <span className="badge badge-amber" style={{ fontSize: '0.65rem' }}>Medium Risk</span>
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: 4 }}>Trust: 0.6679</div>
-              </div>
-              <div style={{ background: '#1e293b', padding: 10, borderRadius: 6 }}>
-                <div className="flex justify-between">
-                  <strong style={{ color: '#ffffff' }}>Samsung</strong>
-                  <span className="badge badge-amber" style={{ fontSize: '0.65rem' }}>Medium Risk</span>
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: 4 }}>Trust: 0.7500</div>
-              </div>
-            </div>
+            )}
           </div>
         </div>
+
+        {/* ============================================================
+            SECTION 3b: TRUST EVIDENCE BREAKDOWN (Phase II, admin only)
+            ============================================================ */}
+        {m2Current && (
+          <EvidenceBreakdownPanel
+            info={{
+              ...m2Current,
+              brand: m2Current.current_brand,
+              suspiciousness_score: m2Current.suspiciousness_score
+            }}
+            evidence={m2Current.evidence}
+          />
+        )}
+
+        {/* ============================================================
+            SECTION 3c: REVIEW AUTHENTICITY SAMPLE (Model 2, admin only)
+            ============================================================ */}
+        <ReviewAuthenticityPanel
+          data={reviewData}
+          loading={reviewLoading}
+          productTitle={sessionData?.final_recommendations?.[0]?.title}
+          productId={sessionData?.final_recommendations?.[0]?.product_id}
+        />
 
         {/* ============================================================
             SECTION 4: FINAL RECOMMENDATION
@@ -426,7 +439,7 @@ export default function DashboardPage() {
                   <th>Product</th>
                   <th>Brand</th>
                   <th>Purchase Probability</th>
-                  <th>Trust</th>
+                  <th>Trust &amp; Confidence</th>
                   <th>Final Score</th>
                 </tr>
               </thead>
@@ -462,9 +475,20 @@ export default function DashboardPage() {
                         </td>
                         <td>{pProb !== undefined ? `${(pProb * 100)?.toFixed(1)}%` : '—'}</td>
                         <td>
-                          <span style={{ color: item.trust_score >= 0.7 ? '#10b981' : '#f59e0b', fontWeight: 700 }}>
-                            {item.trust_score?.toFixed(4)}
-                          </span>
+                          <TrustScoreBlock
+                            info={{
+                              trust_score: item.trust_score,
+                              confidence: item.confidence,
+                              risk_level: item.risk_level,
+                              trust_source: item.trust_source || item.scoring_status,
+                              scoring_status: item.scoring_status,
+                              evidence_coverage: item.evidence_coverage,
+                              low_confidence: item.low_confidence,
+                              phase1_risk_level: item.phase1_risk_level,
+                              risk_band_relaxation_provisional: item.risk_band_relaxation_provisional
+                            }}
+                            size="sm"
+                          />
                         </td>
                         <td style={{ fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--font-mono)' }}>
                           {item.final_score?.toFixed(4)}

@@ -1,0 +1,89 @@
+{
+  "stage": "Stage9_BackendIntegration",
+  "gate_pass": true,
+  "checks": {
+    "phase1_validation_runs": true,
+    "phase1_validation_no_regression": true,
+    "backend_smoke_pass": true,
+    "phase2_artifacts_frozen": true,
+    "phase2_penalty_derivation_consistent": true,
+    "phase2_scored_all_resolve": true,
+    "phase1_brands_still_resolve": true,
+    "trust_confidence_ranges_ok": true,
+    "fallback_rank_comparison_unchanged": true,
+    "legacy_trust_keys_preserved": true,
+    "recommendation_row_legacy_tokens_present": true
+  },
+  "failed_checks": [],
+  "phase1_validation": {
+    "exit_code": 0,
+    "total": 73,
+    "passed": 71,
+    "failed": 2,
+    "failures": [
+      {
+        "phase": "Phase 3",
+        "test": "Pipeline Exit Code",
+        "details": "[Errno 2] No such file or directory: 'D:\\\\clickstream\\\\phase 1\\\\modelsML\\\\2019-Oct.csv'"
+      },
+      {
+        "phase": "Phase 4",
+        "test": "Config Path Resolution",
+        "details": "D:\\clickstream\\phase 1\\modelsML\\2019-Oct.csv"
+      }
+    ],
+    "unexpected_failures": [],
+    "pass_count_ge_baseline": true,
+    "known_pre_existing_only": true
+  },
+  "backend_smoke": {
+    "exit_code": 0,
+    "summary": "STAGE 9 SMOKE: 44/44 passed, 0 failed",
+    "failures": [],
+    "pass": true
+  },
+  "frozen_artifacts": {
+    "phase2_trust_sha256_prefix": "6e815c457990a4cd",
+    "phase2_trust_sha_matches_frozen": true,
+    "phase2_shape": [
+      1763,
+      16
+    ],
+    "phase2_scored": 868,
+    "phase2_fallback": 895,
+    "phase1_shape": [
+      765,
+      13
+    ],
+    "penalty_matches_risk_band": true
+  },
+  "trust_resolution": {
+    "catalog_brands": 1747,
+    "catalog_brands_changed_vs_phase1": 851,
+    "catalog_brands_newly_scored_review_only": 103,
+    "fallback_brands_identical_to_phase1": 896,
+    "all_phase2_scored_resolve_as_phase2": true,
+    "all_phase1_brands_still_resolve": true,
+    "trust_confidence_ranges_ok": true
+  },
+  "fallback_rank_comparison": {
+    "fallback_brands_checked": 896,
+    "fallback_inputs_violations": [],
+    "fallback_rank_inputs_unchanged": true
+  },
+  "schema_contract": {
+    "legacy_trust_keys": [
+      "brand",
+      "interpretation",
+      "penalty_multiplier",
+      "risk_level",
+      "scoring_status",
+      "suspiciousness_score",
+      "trust_category",
+      "trust_score"
+    ],
+    "missing_legacy_keys_by_brand": {},
+    "legacy_keys_present_everywhere": true,
+    "recommendation_legacy_row_tokens_present": true
+  }
+}

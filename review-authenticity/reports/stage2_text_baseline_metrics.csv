@@ -1,0 +1,5 @@
+model,accuracy,precision,recall,f1,pr_auc,roc_auc,ece,brier,threshold,description
+tfidf_word_linear_svc_calibrated,0.6954,0.2246,0.5304,0.3156,0.2505,0.6899,0.0139,0.1088,0.15,"TF-IDF word(1,2), 50k feats, balanced LinearSVC + sigmoid calibration (cv=3)"
+tfidf_word_logreg,0.7311,0.257,0.5454,0.3494,0.2731,0.7221,0.2315,0.1691,0.47,"TF-IDF word(1,2), balanced LogisticRegression (liblinear)"
+structured_vader_logreg,0.7539,0.2308,0.3682,0.2837,0.2156,0.6642,0.3405,0.2315,0.57,"Structural + VADER + aspect features, LogReg"
+tfidf_char_linear_svc_calibrated,0.756,0.2846,0.5571,0.3768,0.3419,0.7518,0.0145,0.1024,0.17,"TF-IDF char_wb(3,5) + calibrated LinearSVC"

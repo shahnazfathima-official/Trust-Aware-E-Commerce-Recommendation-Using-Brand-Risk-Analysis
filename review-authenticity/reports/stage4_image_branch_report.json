@@ -1,0 +1,95 @@
+{
+  "sample_reviews": 3000,
+  "images": 5442,
+  "proxy_label_definition": "p_char_svc >= 0.2838 (top 13.23% quantile = YelpCHI spam prevalence)",
+  "proxy_positive_rate": 0.1323,
+  "proxy_positives": 397,
+  "folds": [
+    {
+      "fold": 1,
+      "val_auc": 0.5629145508880197
+    },
+    {
+      "fold": 2,
+      "val_auc": 0.6175320100099614
+    },
+    {
+      "fold": 3,
+      "val_auc": 0.5560387764522947
+    },
+    {
+      "fold": 4,
+      "val_auc": 0.5096875
+    },
+    {
+      "fold": 5,
+      "val_auc": 0.5418509615384615
+    }
+  ],
+  "image_branch_platt": {
+    "a": 0.0953409645086521,
+    "b": -1.8187927342470755
+  },
+  "image_reliability_r_img": 0.10862490577138773,
+  "image_only_oof_metrics": {
+    "accuracy": 0.4603,
+    "precision": 0.1513,
+    "recall": 0.6675,
+    "f1": 0.2466,
+    "pr_auc": 0.1512,
+    "roc_auc": 0.5543,
+    "ece": 0.0011,
+    "brier": 0.1145
+  },
+  "proxy_ablation_rows": [
+    {
+      "model": "Image_Only_EfficientNet_B0_ProxyLabels",
+      "threshold": 0.13,
+      "val_f1": 0.2466,
+      "metrics": {
+        "accuracy": 0.4603,
+        "precision": 0.1513,
+        "recall": 0.6675,
+        "f1": 0.2466,
+        "pr_auc": 0.1512,
+        "roc_auc": 0.5543,
+        "ece": 0.0011,
+        "brier": 0.1145
+      },
+      "description": "EfficientNet-B0 PCA64 + image quality signals MLP, weakly supervised on text-teacher pseudo-labels"
+    },
+    {
+      "model": "Text_Image_Fusion_ProxyLabels",
+      "threshold": 0.65,
+      "val_f1": 0.47,
+      "metrics": {
+        "accuracy": 0.8323,
+        "precision": 0.404,
+        "recall": 0.5617,
+        "f1": 0.47,
+        "pr_auc": 0.4311,
+        "roc_auc": 0.809,
+        "ece": 0.2593,
+        "brier": 0.1772
+      },
+      "description": "Word TF-IDF LogReg text score + image branch (5-fold CV logistic combination) on same proxy labels"
+    },
+    {
+      "model": "Text_Image_Rating_Fusion_ProxyLabels",
+      "threshold": 0.65,
+      "val_f1": 0.4604,
+      "metrics": {
+        "accuracy": 0.8297,
+        "precision": 0.3964,
+        "recall": 0.5491,
+        "f1": 0.4604,
+        "pr_auc": 0.429,
+        "roc_auc": 0.8069,
+        "ece": 0.2585,
+        "brier": 0.1776
+      },
+      "description": "Word text + image branch + rating/c_rs/c_ti/c_ir (5-fold CV logistic combination) on same proxy labels"
+    }
+  ],
+  "caveat": "No ground-truth authenticity labels exist for Amazon All_Beauty reviews. All rows in this report use pseudo-labels derived from the char TF-IDF+SVM text teacher; they are a signal-complementarity check only and must not be compared numerically with the YelpCHI ground-truth results."
+}

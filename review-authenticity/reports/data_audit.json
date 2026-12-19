@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-12-17T17:07:20.926503+00:00",
+  "target_amazon_categories": [
+    "All_Beauty"
+  ],
+  "amazon_reviews": {
+    "available": true,
+    "path": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\data\\raw\\amazon\\amazon_reviews.jsonl",
+    "total_reviews": 701528,
+    "unique_users": 631986,
+    "unique_parent_asins": 112565,
+    "rating_distribution": {
+      "1": 102080,
+      "2": 43034,
+      "3": 56307,
+      "4": 79381,
+      "5": 420726
+    },
+    "verified_purchase_count": 634969,
+    "verified_purchase_pct": 90.51,
+    "reviews_with_images": 59684,
+    "reviews_with_images_pct": 8.51,
+    "total_review_images": 107122,
+    "mean_helpful_votes": 0.924,
+    "nonempty_text_pct": 99.9,
+    "nonempty_title_pct": 100.0,
+    "min_timestamp": "2000-11-01",
+    "max_timestamp": "2023-09-09"
+  },
+  "amazon_metadata": {
+    "available": true,
+    "path": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\data\\raw\\amazon\\amazon_metadata.jsonl",
+    "total_items": 112590,
+    "unique_parent_asins": 112590,
+    "unique_brands": 30368,
+    "items_missing_brand": 11331,
+    "items_missing_brand_pct": 10.06,
+    "items_with_images": 112590,
+    "items_with_images_pct": 100.0,
+    "items_with_hi_res": 112590,
+    "items_with_hi_res_pct": 100.0,
+    "total_metadata_images": 549209,
+    "items_with_price_pct": 15.72,
+    "top_categories": [
+      [
+        "All Beauty",
+        112135
+      ],
+      [
+        "Premium Beauty",
+        455
+      ]
+    ]
+  },
+  "amazon_linkage": {
+    "available": true,
+    "reviews_total": 701528,
+    "reviews_linked_to_metadata": 701528,
+    "reviews_linked_to_metadata_pct": 100.0,
+    "reviews_with_metadata_brand": 651636,
+    "reviews_with_metadata_brand_pct": 92.89,
+    "reviews_with_metadata_image": 701528,
+    "reviews_with_metadata_image_pct": 100.0,
+    "reviews_with_review_image": 59684,
+    "reviews_with_review_image_pct": 8.51,
+    "reviews_with_any_image": 701528,
+    "reviews_with_any_image_pct": 100.0
+  },
+  "yelp": {
+    "available": true,
+    "files": {
+      "training_data.csv": {
+        "rows": 47176,
+        "columns": [
+          "id",
+          "Date",
+          "review ID",
+          "reviewer ID",
+          "product ID",
+          "rating_Helpful",
+          "rating_Thanks",
+          "rating_LoveThis",
+          "rating_OhNo",
+          "reviews",
+          "Label"
+        ],
+        "has_label_column": true,
+        "label_column": "Label",
+        "label_distribution": {
+          "N": 40933,
+          "Y": 6243
+        },
+        "text_nonempty_rows": 47176,
+        "date_range": {
+          "min": "2004-10-23 00:00:00",
+          "max": "2012-10-08 00:00:00"
+        }
+      },
+      "testing_data.csv": {
+        "rows": 20219,
+        "columns": [
+          "id",
+          "Date",
+          "review ID",
+          "reviewer ID",
+          "product ID",
+          "rating_Helpful",
+          "rating_Thanks",
+          "rating_LoveThis",
+          "rating_OhNo",
+          "reviews"
+        ],
+        "has_label_column": false,
+        "label_column": null,
+        "label_distribution": {},
+        "text_nonempty_rows": 20219,
+        "date_range": {
+          "min": "2004-10-12 00:00:00",
+          "max": "2012-09-25 00:00:00"
+        }
+      }
+    },
+    "total_rows": 67395,
+    "labeled_rows": 47176,
+    "unlabeled_rows": 20219,
+    "label_column": "Label",
+    "label_distribution": {
+      "N": 40933,
+      "Y": 6243
+    },
+    "spam_rate_pct": 13.23,
+    "rating_column": "rating_OhNo",
+    "rating_distribution": {
+      "1": 3493,
+      "2": 5003,
+      "3": 9186,
+      "4": 24314,
+      "5": 25399
+    },
+    "text_column": "reviews",
+    "text_nonempty_rows": 67395,
+    "text_nonempty_pct": 100.0,
+    "date_range": {
+      "min": "2004-10-12 00:00:00",
+      "max": "2012-10-08 00:00:00"
+    }
+  },
+  "rees46": {
+    "available": true,
+    "path": "D:\\clickstream\\phase 1\\modelsML\\recommendation\\data\\product_catalog.csv",
+    "total_products": 30223,
+    "unique_brands": 1746,
+    "top_brands": {
+      "samsung": 551,
+      "bosch": 472,
+      "xiaomi": 417,
+      "respect": 355,
+      "apple": 341,
+      "hp": 326,
+      "casio": 315,
+      "sony": 310,
+      "lucente": 272,
+      "philips": 217
+    }
+  }
+}

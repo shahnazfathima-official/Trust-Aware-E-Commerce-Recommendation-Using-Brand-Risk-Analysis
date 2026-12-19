@@ -140,6 +140,156 @@ CURATED_PRODUCTS = {
 }
 
 
+# ============================================================
+# PHASE II (STAGE 9) - CONFIDENCE-AWARE BRAND TRUST ADAPTER
+# Additive only: Phase I keys and fallback policies are preserved.
+# ============================================================
+
+PHASE2_DATA_DIR = WORKSPACE_ROOT / "brand-trust-fusion" / "data" / "processed"
+PHASE2_TRUST_PATH = PHASE2_DATA_DIR / "brand_trust_phase2.csv"
+PHASE2_REVIEW_SAMPLES_PATH = PHASE2_DATA_DIR / "review_samples.csv"
+
+# Minimum Phase II confidence required before a Phase II result is treated as
+# strong evidence. Mirrors brand-trust-fusion/src/config.MIN_CONFIDENCE_THRESHOLD.
+PHASE2_MIN_CONFIDENCE_THRESHOLD = 0.35
+
+# Confidence bar above which a Phase II *risk-band relaxation* (e.g. a Phase I
+# High brand becoming Medium, which raises the ranking penalty 0.2 -> 0.75) is
+# considered well supported rather than marginal. Below this bar the relaxation
+# is still applied (model policy is frozen) but is surfaced as provisional.
+# Rationale: Stage 8 safety principle - a trust advantage must never appear
+# without the evidence that authorises it.
+PHASE2_RELAXATION_SUPPORT_CONFIDENCE = 0.60
+
+# Risk severity ordering used for the conservative Phase I / Phase II merge.
+RISK_SEVERITY = {"Low": 0, "Medium": 1, "High": 2}
+
+
+def _normalise_brand(brand) -> str:
+    if brand is None:
+        return ""
+    try:
+        if pd.isna(brand):
+            return ""
+    except Exception:
+        pass
+    return str(brand).strip().lower()
+
+
+def _opt_round(value, digits: int = 4):
+    """Round a numeric value, preserving None / NaN as None (no silent zero-fill)."""
+    if value is None:
+        return None
+    try:
+        if pd.isna(value):
+            return None
+    except Exception:
+        pass
+    try:
+        return round(float(value), digits)
+    except (TypeError, ValueError):
+        return None
+
+
+def _category_for(risk_level: str, trust_score: float) -> str:
+    if risk_level == "High":
+        return "Low Trust"
+    if risk_level == "Low":
+        return "High Trust"
+    return "Medium Trust"
+
+
+def _severity(risk_level) -> int:
+    return RISK_SEVERITY.get(str(risk_level), 1)
+
+
+def _parse_component_json(raw) -> Optional[dict]:
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    try:
+        import json
+        parsed = json.loads(raw)
+    except Exception:
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
+def load_phase2_trust(path: Path = PHASE2_TRUST_PATH) -> dict:
+    """
+    Load the frozen Stage 6 Phase II brand trust table.
+
+    Returns a dict keyed by lowercased brand. The `component_json` column is
+    parsed once at load time so request-time lookups stay dictionary-only.
+    """
+    if not os.path.exists(path):
+        print(f"[Backend WARNING] Phase II trust table not found: {path}")
+        return {}
+
+    df = pd.read_csv(path)
+    df["brand"] = df["brand"].astype(str).str.strip().str.lower()
+
+    records = {}
+    for row in df.to_dict(orient="records"):
+        comp = _parse_component_json(row.get("component_json"))
+        records[row["brand"]] = {
+            "brand": row["brand"],
+            "trust_score": row.get("trust_score"),
+            "confidence": row.get("confidence"),
+            "risk_level": row.get("risk_level"),
+            "trust_category": row.get("trust_category"),
+            "scoring_status": row.get("scoring_status"),
+            "review_risk": row.get("review_risk"),
+            "sentiment_risk": row.get("sentiment_risk"),
+            "behavior_risk": row.get("behavior_risk"),
+            "reputation_risk": row.get("reputation_risk"),
+            "evidence_coverage": row.get("evidence_coverage"),
+            "match_confidence": row.get("match_confidence"),
+            "explanation": row.get("explanation"),
+            "components": comp,
+        }
+
+    n_scored = sum(1 for r in records.values() if r["scoring_status"] == "phase2_scored")
+    print(f"[Backend] Phase II Brand Trust loaded: {len(records):,} brands "
+          f"({n_scored:,} scored, {len(records) - n_scored:,} fallback).")
+    return records
+
+
+def load_review_samples(path: Path = PHASE2_REVIEW_SAMPLES_PATH) -> dict:
+    """
+    Load the static, bounded per-brand review sample used by the dashboard
+    review-authenticity panel. The full Model 2 output (~694k rows) is never
+    loaded by the API.
+    """
+    if not os.path.exists(path):
+        print(f"[Backend WARNING] Review sample table not found: {path}")
+        return {}
+
+    df = pd.read_csv(path)
+    df["brand"] = df["brand"].astype(str).str.strip().str.lower()
+
+    samples: Dict[str, List[dict]] = {}
+    for row in df.to_dict(orient="records"):
+        samples.setdefault(row["brand"], []).append({
+            "review_id": str(row.get("review_id", "")),
+            "review_time": str(row.get("review_time", ""))[:10],
+            "rating": None if pd.isna(row.get("rating")) else float(row["rating"]),
+            "review_risk": None if pd.isna(row.get("review_risk")) else round(float(row["review_risk"]), 4),
+            "review_confidence": None if pd.isna(row.get("review_confidence")) else round(float(row["review_confidence"]), 4),
+            "sentiment": str(row.get("sentiment_label", "")),
+            "top_signal": str(row.get("top_signal", "")),
+            "flagged": bool(int(row.get("flagged", 0) or 0)),
+            "has_image": bool(int(row.get("has_image", 0) or 0)),
+            "has_text": bool(int(row.get("has_text", 0) or 0)),
+            "amazon_product_asin": str(row.get("product_asin", "")),
+            "title_excerpt": str(row.get("title_excerpt", "") or ""),
+            "text_excerpt": str(row.get("text_excerpt", "") or ""),
+        })
+
+    print(f"[Backend] Model 2 review samples loaded: {len(df):,} reviews "
+          f"across {len(samples):,} brands.")
+    return samples
+
+
 class BackendDataStore:
     """
     Loads catalog, Model 1 models, and Model 2 brand trust tables into memory
@@ -156,6 +306,11 @@ class BackendDataStore:
         self.intent_precomputed_df = None
         self.intent_precomputed_dict = {}
 
+        # Phase II (Stage 9) additive trust + review evidence
+        self.phase2_trust_df = None
+        self.phase2_trust_dict = {}
+        self.review_samples_dict = {}
+
         # Model 1 ML Stacking Ensemble artifacts
         self.m1_lgbm = None
         self.m1_xgb = None
@@ -165,6 +320,8 @@ class BackendDataStore:
 
         self._load_catalog()
         self._load_model2_trust()
+        self._load_phase2_trust()
+        self._load_review_samples()
         self._load_model1_models()
         self._load_precomputed_intent()
 
@@ -193,6 +350,24 @@ class BackendDataStore:
             print(f"[Backend] Model 2 Brand Trust loaded: {len(self.trust_dict):,} brands.")
         except Exception as e:
             print(f"[Backend WARNING] Model 2 Trust data could not be loaded: {e}")
+
+    def _load_phase2_trust(self):
+        try:
+            self.phase2_trust_dict = load_phase2_trust()
+            if self.phase2_trust_dict:
+                self.phase2_trust_df = pd.DataFrame(
+                    list(self.phase2_trust_dict.values())
+                )
+        except Exception as e:
+            print(f"[Backend WARNING] Phase II trust data could not be loaded: {e}")
+            self.phase2_trust_dict = {}
+
+    def _load_review_samples(self):
+        try:
+            self.review_samples_dict = load_review_samples()
+        except Exception as e:
+            print(f"[Backend WARNING] Review samples could not be loaded: {e}")
+            self.review_samples_dict = {}
 
     def _load_model1_models(self):
         models_dir = WORKSPACE_ROOT / "user-intent" / "models"
@@ -271,8 +446,23 @@ class BackendDataStore:
         }
 
     def get_brand_trust(self, brand: str) -> dict:
-        """Lookup Model 2 brand trust metrics with official thesis fallbacks."""
-        b_clean = (brand or "unknown").lower().strip()
+        """
+        Lookup brand trust metrics.
+
+        Resolution order (Stage 9, additive):
+          1. Phase II confidence-aware fusion  (brand_trust_phase2.csv, phase2_scored)
+          2. Phase I behavioural trust          (unchanged Phase I behaviour)
+          3. Existing safety fallbacks          (unknown / insufficient evidence)
+
+        Every Phase I key is preserved with the same meaning and range. New keys
+        (`confidence`, `evidence_coverage`, `components`, `explanation`,
+        `trust_source`, `low_confidence`, `phase2`) are additive.
+
+        Safety rule carried over from the Stage 8 robustness study: a Phase II
+        *fallback* row (zero confidence, trust 0.75) never overrides a Phase I
+        scored value, so losing evidence can never raise a brand's trust.
+        """
+        b_clean = _normalise_brand(brand)
         if b_clean == "unknown" or b_clean == "":
             return {
                 "brand": "unknown",
@@ -282,7 +472,105 @@ class BackendDataStore:
                 "trust_category": "Unknown Brand",
                 "penalty_multiplier": 0.75,
                 "scoring_status": "unbranded_fallback",
-                "interpretation": "Unbranded fallback applied (Trust=0.50, Psi=0.75) to protect customer safety."
+                "interpretation": "Unbranded fallback applied (Trust=0.50, Psi=0.75) to protect customer safety.",
+                # --- Stage 9 additive fields ---
+                "confidence": None,
+                "evidence_coverage": None,
+                "components": None,
+                "explanation": "No brand identity available for this item.",
+                "trust_source": "fallback",
+                "low_confidence": True,
+                "evidence_available": False,
+                "phase2": False,
+            }
+
+        phase2 = self.phase2_trust_dict.get(b_clean)
+        if phase2 and phase2.get("scoring_status") == "phase2_scored":
+            t_score = float(phase2.get("trust_score") or 0.0)
+            conf = float(phase2.get("confidence") or 0.0)
+            r_level = str(phase2.get("risk_level") or _category_for("Medium", t_score))
+            # Keep the discrete penalty derived from the risk band (single source of truth)
+            psi = RISK_PENALTIES.get(r_level, 0.75)
+            comp = phase2.get("components") or {}
+            signals = comp.get("signals", {}) or {}
+            reliability = comp.get("reliability", {}) or {}
+            weights = comp.get("weights", {}) or {}
+            counts = comp.get("counts", {}) or {}
+
+            # Audit trail: when Phase I also scored this brand, surface its band.
+            # Phase II can legitimately rehabilitate a brand (review evidence shows
+            # the behavioural signal was misleading), but that shift must never be
+            # silent - the dashboard can compare the two bands directly.
+            p1_row = self.trust_dict.get(b_clean)
+            p1_risk = str(p1_row.get("risk_level")) if p1_row else None
+            p1_trust = _opt_round(p1_row.get("trust_score")) if p1_row else None
+            band_changed = bool(p1_risk and p1_risk != r_level)
+            band_relaxed = bool(band_changed and _severity(r_level) < _severity(p1_risk))
+            # A relaxation of the risk band multiplies the ranking penalty upward
+            # (High 0.2 -> Medium 0.75 is a 3.75x amplification). Only treat that as
+            # well supported when the fusion confidence clears a "majority evidence"
+            # bar, not merely the 0.35 admission minimum. This mirrors the Stage 8
+            # safety principle: a trust advantage must never appear unsupported.
+            marginal_relaxation = bool(
+                band_relaxed and conf < PHASE2_RELAXATION_SUPPORT_CONFIDENCE
+            )
+            if band_changed:
+                direction = "downgraded" if band_relaxed else "upgraded"
+                risk_reason = (
+                    f"Phase II risk band {r_level} ({direction} vs Phase I {p1_risk}): "
+                    f"confidence {conf:.2f} across {comp.get('group', 'n/a')} evidence."
+                )
+                if marginal_relaxation:
+                    risk_reason += (
+                        f" WARNING: this relaxation is only marginally supported "
+                        f"(confidence {conf:.2f} < {PHASE2_RELAXATION_SUPPORT_CONFIDENCE:.2f}); "
+                        f"treat the lower risk band as provisional."
+                    )
+            else:
+                risk_reason = f"Phase II and Phase I agree on the {r_level} risk band."
+
+            return {
+                "brand": b_clean,
+                "trust_score": round(t_score, 4),
+                "suspiciousness_score": round(1.0 - t_score, 4),
+                "risk_level": r_level,
+                "trust_category": str(phase2.get("trust_category") or _category_for(r_level, t_score)),
+                "penalty_multiplier": psi,
+                "scoring_status": "phase2_scored",
+                "interpretation": str(phase2.get("explanation") or ""),
+                # --- Stage 9 additive fields ---
+                "confidence": round(conf, 4),
+                "evidence_coverage": round(float(phase2.get("evidence_coverage") or 0.0), 4),
+                "components": {
+                    "review_risk": _opt_round(phase2.get("review_risk")),
+                    "sentiment_risk": _opt_round(phase2.get("sentiment_risk")),
+                    "behavior_risk": _opt_round(phase2.get("behavior_risk")),
+                    "reputation_risk": _opt_round(phase2.get("reputation_risk")),
+                },
+                "explanation": str(phase2.get("explanation") or ""),
+                "trust_source": "phase2",
+                "low_confidence": bool(conf < PHASE2_MIN_CONFIDENCE_THRESHOLD),
+                "evidence_available": bool(any((comp.get("available", {}) or {}).values())),
+                "phase2": True,
+                # Additive audit fields (no key removed, no Phase I value hidden)
+                "phase1_risk_level": p1_risk,
+                "phase1_trust_score": p1_trust,
+                "risk_band_changed_vs_phase1": band_changed,
+                "risk_band_relaxed_vs_phase1": band_relaxed,
+                "risk_band_relaxation_provisional": marginal_relaxation,
+                "risk_band_note": risk_reason,
+                # Evidence provenance (why the score is what it is)
+                "evidence": {
+                    "group": comp.get("group"),
+                    "match_status": comp.get("match_status"),
+                    "available_sources": [k for k, v in (comp.get("available", {}) or {}).items() if v],
+                    "signals": {k: _opt_round(v) for k, v in signals.items()},
+                    "reliability": {k: _opt_round(v) for k, v in reliability.items()},
+                    "weights": {k: _opt_round(v) for k, v in weights.items()},
+                    "counts": counts,
+                    "dominant_source": comp.get("dominant_source"),
+                    "confidence_formula": comp.get("confidence_formula"),
+                },
             }
 
         if b_clean in self.trust_dict:
@@ -300,10 +588,20 @@ class BackendDataStore:
                 "trust_category": cat,
                 "penalty_multiplier": psi,
                 "scoring_status": "scored",
-                "interpretation": f"Observed seller history: behavioral trust {t_score:.4f} with risk rating {r_level}."
+                "interpretation": f"Observed seller history: behavioral trust {t_score:.4f} with risk rating {r_level}.",
+                # --- Stage 9 additive fields (Phase I has no confidence estimate) ---
+                "confidence": None,
+                "evidence_coverage": None,
+                "components": {"behavior_risk": round(1.0 - t_score, 4)},
+                "explanation": "Phase I behavioural trust only; review and image evidence not available for this brand.",
+                "trust_source": "phase1",
+                "low_confidence": None,
+                "evidence_available": True,
+                "phase2": False,
             }
 
-        # Known name but unscored in Model 2 dataset
+        # Known name but unscored in both Phase II and Phase I
+        phase2_fallback = bool(phase2) and phase2.get("scoring_status") == "fallback"
         return {
             "brand": b_clean,
             "trust_score": 0.7500,
@@ -312,8 +610,66 @@ class BackendDataStore:
             "trust_category": "Insufficient Evidence",
             "penalty_multiplier": 0.75,
             "scoring_status": "insufficient_evidence_fallback",
-            "interpretation": "Brand has <5 recorded interactions; standard safety fallback (Trust=0.75, Psi=0.75) applied."
+            "interpretation": "Brand has <5 recorded interactions; standard safety fallback (Trust=0.75, Psi=0.75) applied.",
+            # --- Stage 9 additive fields ---
+            "confidence": 0.0 if phase2_fallback else None,
+            "evidence_coverage": 0.0 if phase2_fallback else None,
+            "components": None,
+            "explanation": (phase2.get("explanation") if phase2_fallback else None)
+                           or "No behavioural or review evidence matched this brand; conservative default applied.",
+            "trust_source": "fallback",
+            "low_confidence": True,
+            "evidence_available": False,
+            "phase2": False,
+            # Additive provenance: distinguishes "Phase II attempted but had no
+            # evidence" from "brand never seen by Phase II" without changing the
+            # fallback status contract.
+            "phase2_status": (phase2.get("scoring_status") if phase2_fallback else None),
+            "phase2_match_status": (
+                (phase2.get("components") or {}).get("match_status") if phase2_fallback else None
+            ),
         }
+
+    # ------------------------------------------------------------
+    # Phase II review-level evidence (dashboard authenticity panel)
+    # ------------------------------------------------------------
+    def get_brand_reviews(self, brand: str, limit: int = 8) -> dict:
+        """Return the static Model 2 review sample for a brand (no live inference)."""
+        b_clean = _normalise_brand(brand)
+        rows = self.review_samples_dict.get(b_clean, [])
+        if not rows:
+            return {
+                "brand": b_clean,
+                "available": False,
+                "n_reviews_sampled": 0,
+                "n_flagged": 0,
+                "mean_review_risk": None,
+                "mean_review_confidence": None,
+                "modality": {"with_image": 0, "with_text": 0, "text_missing": 0, "image_missing": 0},
+                "reviews": [],
+                "note": "No review-authenticity sample matched this brand."
+                        " Missing reviews are not evidence of authenticity problems.",
+            }
+
+        selected = rows[: max(1, int(limit))]
+        risks = [r["review_risk"] for r in rows if r["review_risk"] is not None]
+        confs = [r["review_confidence"] for r in rows if r["review_confidence"] is not None]
+        return {
+            "brand": b_clean,
+            "available": True,
+            "n_reviews_sampled": len(rows),
+            "n_flagged": int(sum(1 for r in rows if r["flagged"])),
+            "mean_review_risk": round(float(np.mean(risks)), 4) if risks else None,
+            "mean_review_confidence": round(float(np.mean(confs)), 4) if confs else None,
+            "modality": {
+                "with_image": int(sum(1 for r in rows if r["has_image"])),
+                "with_text": int(sum(1 for r in rows if r["has_text"])),
+                "text_missing": int(sum(1 for r in rows if not r["has_text"])),
+                "image_missing": int(sum(1 for r in rows if not r["has_image"])),
+            },
+            "reviews": selected,
+        }
+
 
 
 # Global in-memory data store instance
@@ -841,6 +1197,7 @@ def get_dashboard_telemetry(session_id: str) -> dict:
         pid = int(row["product_id"])
         b_name = str(row["brand"])
         r_level = str(row["risk_level"])
+        b_info = DATA_STORE.get_brand_trust(b_name)
         final_recommendations_list.append({
             "rank": int(row["rank"]),
             "product_id": pid,
@@ -852,7 +1209,16 @@ def get_dashboard_telemetry(session_id: str) -> dict:
             "risk_level": r_level,
             "penalty_multiplier": RISK_PENALTIES.get(r_level, 0.75),
             "base_relevance": round(float(row["base_relevance_score"]), 2),
-            "final_score": round(float(row["trust_aware_score"]), 4)
+            "final_score": round(float(row["trust_aware_score"]), 4),
+            # --- Stage 9 additive Phase II fields (display-only) ---
+            "confidence": b_info.get("confidence"),
+            "evidence_coverage": b_info.get("evidence_coverage"),
+            "scoring_status": b_info.get("scoring_status"),
+            "trust_source": b_info.get("trust_source"),
+            "low_confidence": b_info.get("low_confidence"),
+            "phase1_risk_level": b_info.get("phase1_risk_level"),
+            "risk_band_changed_vs_phase1": b_info.get("risk_band_changed_vs_phase1"),
+            "risk_band_relaxation_provisional": b_info.get("risk_band_relaxation_provisional"),
         })
 
     # Before vs. Final comparisons
@@ -904,8 +1270,50 @@ def get_dashboard_telemetry(session_id: str) -> dict:
         "risk_level": curr_brand_info["risk_level"],
         "trust_category": curr_brand_info["trust_category"],
         "penalty_multiplier": curr_brand_info["penalty_multiplier"],
-        "interpretation": curr_brand_info["interpretation"]
+        "interpretation": curr_brand_info["interpretation"],
+        # --- Stage 9 additive Phase II fields ---
+        "confidence": curr_brand_info.get("confidence"),
+        "evidence_coverage": curr_brand_info.get("evidence_coverage"),
+        "components": curr_brand_info.get("components"),
+        "scoring_status": curr_brand_info.get("scoring_status"),
+        "trust_source": curr_brand_info.get("trust_source"),
+        "low_confidence": curr_brand_info.get("low_confidence"),
+        "evidence_available": curr_brand_info.get("evidence_available"),
+        "phase2": curr_brand_info.get("phase2", False),
+        "phase1_risk_level": curr_brand_info.get("phase1_risk_level"),
+        "risk_band_changed_vs_phase1": curr_brand_info.get("risk_band_changed_vs_phase1"),
+        "risk_band_relaxation_provisional": curr_brand_info.get("risk_band_relaxation_provisional"),
+        "risk_band_note": curr_brand_info.get("risk_band_note"),
+        # Stage 10: full evidence provenance for the dashboard breakdown panel
+        "evidence": curr_brand_info.get("evidence"),
     }
+
+    # Additive: per-brand trust evidence cards for every distinct candidate brand
+    brand_cards = []
+    seen_card = set()
+    for b in ranked_final["brand"].astype(str).tolist():
+        key = b.strip().lower()
+        if key in seen_card:
+            continue
+        seen_card.add(key)
+        info = DATA_STORE.get_brand_trust(key)
+        brand_cards.append({
+            "brand": key,
+            "trust_score": info["trust_score"],
+            "confidence": info.get("confidence"),
+            "risk_level": info["risk_level"],
+            "trust_category": info["trust_category"],
+            "penalty_multiplier": info["penalty_multiplier"],
+            "scoring_status": info.get("scoring_status"),
+            "trust_source": info.get("trust_source"),
+            "evidence_coverage": info.get("evidence_coverage"),
+            "low_confidence": info.get("low_confidence"),
+            "components": info.get("components"),
+            "phase1_risk_level": info.get("phase1_risk_level"),
+            "risk_band_changed_vs_phase1": info.get("risk_band_changed_vs_phase1"),
+            "risk_band_relaxation_provisional": info.get("risk_band_relaxation_provisional"),
+        })
+    brand_cards.sort(key=lambda c: (-(c["trust_score"] or 0.0), c["brand"]))
 
     return {
         # Top-level session telemetry for direct consumption by DashboardPage.jsx
@@ -929,6 +1337,9 @@ def get_dashboard_telemetry(session_id: str) -> dict:
         # Model 2 Brand Trust (both aliases)
         "model2_brand_trust": m2_dict,
         "brand_trust": m2_dict,
+
+        # Stage 9 additive: brand evidence cards for the admin dashboard
+        "brand_trust_cards": brand_cards,
 
         # Recommendations & Comparisons
         "final_recommendations": final_recommendations_list,

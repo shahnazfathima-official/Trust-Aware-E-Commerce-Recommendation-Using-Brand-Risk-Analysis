@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from backend.service import (
     DATA_STORE,
     SESSION_MANAGER,
+    PHASE2_MIN_CONFIDENCE_THRESHOLD,
     generate_recommendations_for_session,
     get_dashboard_telemetry
 )
@@ -49,14 +50,37 @@ class EventLogRequest(BaseModel):
 
 @app.get("/api/health", tags=["Health"])
 def health_check():
+    phase2_loaded = bool(getattr(DATA_STORE, "phase2_trust_dict", None))
+    phase2_scored = 0
+    if phase2_loaded:
+        phase2_scored = sum(
+            1 for r in DATA_STORE.phase2_trust_dict.values()
+            if r.get("scoring_status") == "phase2_scored"
+        )
+    review_samples_loaded = bool(getattr(DATA_STORE, "review_samples_dict", None))
     return {
         "status": "ok",
         "models": {
             "model1_user_intent": DATA_STORE.m1_loaded,
             "model2_brand_trust": DATA_STORE.trust_df is not None,
             "product_catalog": DATA_STORE.catalog_df is not None,
-            "recommendation_engine": True
-        }
+            "recommendation_engine": True,
+            # --- Stage 9 additive Phase II flags ---
+            "model1_phase2": phase2_loaded,
+            "model2_multimodal": review_samples_loaded,
+        },
+        "phase2": {
+            "trust_table_loaded": phase2_loaded,
+            "trust_table_brands": len(DATA_STORE.phase2_trust_dict) if phase2_loaded else 0,
+            "trust_table_scored_brands": phase2_scored,
+            "review_samples_loaded": review_samples_loaded,
+            "review_sample_brands": len(DATA_STORE.review_samples_dict) if review_samples_loaded else 0,
+            "review_sample_reviews": sum(
+                len(v) for v in DATA_STORE.review_samples_dict.values()
+            ) if review_samples_loaded else 0,
+            "min_confidence_threshold": PHASE2_MIN_CONFIDENCE_THRESHOLD,
+            "trust_resolution_order": ["phase2", "phase1", "fallback"],
+        },
     }
 
 
@@ -314,3 +338,81 @@ def get_admin_metrics():
             }
         ]
     }
+
+
+# ============================================================
+# STAGE 9 - PHASE II ADDITIVE ENDPOINTS
+# (confidence-aware brand trust + review authenticity evidence)
+# ============================================================
+
+@app.get("/api/admin/brand-trust/{brand}", tags=["Phase II"])
+def get_brand_trust_detail(brand: str = Path(..., description="Brand name (case-insensitive)")):
+    """
+    Phase II confidence-aware brand trust lookup.
+
+    Resolution: Phase II scored -> Phase I behavioural -> existing fallback.
+    Phase I keys keep their original meaning; `confidence`, `evidence_coverage`,
+    `components` and `explanation` are additive.
+    """
+    if not brand or not brand.strip():
+        raise HTTPException(status_code=400, detail="Brand must not be empty")
+
+    info = DATA_STORE.get_brand_trust(brand)
+    if not info or info.get("scoring_status") is None:
+        raise HTTPException(status_code=404, detail=f"Brand '{brand}' could not be resolved")
+
+    low_conf_note = None
+    if info.get("scoring_status") == "phase2_scored" and info.get("low_confidence"):
+        low_conf_note = (
+            f"Low confidence ({info.get('confidence')}) - treat this trust score as weak evidence."
+        )
+    elif info.get("trust_source") == "fallback":
+        low_conf_note = (
+            "Insufficient evidence: this is a conservative safety default (trust 0.75), "
+            "not a validated trust estimate."
+        )
+
+    return {
+        **info,
+        "display_note": low_conf_note,
+        "interpretation_guidance": (
+            "Always present confidence alongside trust. A high trust score with low confidence "
+            "must not be shown as a strong recommendation signal."
+        ),
+    }
+
+
+@app.get("/api/products/{product_id}/reviews", tags=["Phase II"])
+def get_product_reviews(
+    product_id: int = Path(..., description="Catalog product ID"),
+    limit: int = Query(8, ge=1, le=20, description="Maximum reviews returned")
+):
+    """
+    Returns a static Model 2 review-authenticity sample for the product's brand.
+
+    Served from a precomputed CSV (no live inference). Each review carries
+    authenticity risk, confidence, the dominant flagged signal, and explicit
+    modality-presence flags - a missing modality is reported as missing, never
+    as suspicious.
+    """
+    if DATA_STORE.catalog_dict is None or product_id not in DATA_STORE.catalog_dict:
+        raise HTTPException(status_code=404, detail=f"Product #{product_id} not found in catalog")
+
+    brand = str(DATA_STORE.catalog_dict[product_id].get("brand", "unknown"))
+    payload = DATA_STORE.get_brand_reviews(brand, limit=limit)
+    return {
+        "product_id": int(product_id),
+        "brand": payload["brand"],
+        **{k: v for k, v in payload.items() if k != "brand"},
+    }
+
+
+@app.get("/api/admin/review-evidence/{brand}", tags=["Phase II"])
+def get_brand_review_evidence(
+    brand: str = Path(..., description="Brand name (case-insensitive)"),
+    limit: int = Query(8, ge=1, le=20)
+):
+    """Review-authenticity sample for a brand (dashboard authenticity panel)."""
+    payload = DATA_STORE.get_brand_reviews(brand, limit=limit)
+    return payload
+

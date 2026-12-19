@@ -25,6 +25,7 @@
     - 5-Minute Pitch
     - Module-by-Module Viva Questions & Answers
 15. [Exact Code References & Function Lookup](#15-exact-code-references--function-lookup)
+16. [Phase II Extension — Confidence-Aware Multimodal Brand Trust](#16-phase-ii-extension)
 
 ---
 
@@ -981,3 +982,187 @@ Use this lookup table to quickly locate key logic during a live demonstration or
 | **Customer Store Page & Shelf** | [`frontend/src/pages/StorePage.jsx`](file:///d:/FYP/implementation/frontend/src/pages/StorePage.jsx) | `StorePage` component |
 | **Admin Dashboard UI & Tables** | [`frontend/src/pages/DashboardPage.jsx`](file:///d:/FYP/implementation/frontend/src/pages/DashboardPage.jsx) | `DashboardPage` component |
 | **Split-Screen Evaluation Harness** | [`frontend/src/pages/SplitViewPage.jsx`](file:///d:/FYP/implementation/frontend/src/pages/SplitViewPage.jsx) | `SplitViewPage` component |
+---
+
+## 16. PHASE II EXTENSION
+
+**Confidence-Aware Multimodal Brand Trust Assessment for E-Commerce Using Review Authenticity and Behavioural Evidence Fusion**
+
+This section documents the Phase II extension added on top of the Phase I trust-aware recommender. Phase I model code (`user-intent/`, `behavioral-analysis/`, `recommendation/ranking.py`, `recommendation/trust_integrator.py`, `recommendation/config.py`, `recommendation/candidate_generator.py`, `recommendation/evaluation.py`) was **not modified**; integration happens at the trust-lookup seam and through additive backend/API/UI fields. The Phase II plan and stage specifications are in [`PHASE2_IMPLEMENTATION_PLAN.md`](PHASE2_IMPLEMENTATION_PLAN.md) and [`PHASE2_STAGES.md`](PHASE2_STAGES.md).
+
+### 16.1 Scope and completion status
+
+| Stage | Scope | Status | Primary evidence |
+|---|---|---|---|
+| 0 | Project structure, configs, experiment log | Complete | `review-authenticity/`, `brand-trust-fusion/`, `phase2_eval/` |
+| 1 | Data audit, label policy, brand matching | Complete | `review-authenticity/reports/data_audit.md`, `brand-trust-fusion/data/processed/brand_matching.csv` |
+| 2 | Text sentiment + authenticity baseline | Complete | `review-authenticity/reports/stage2_text_baseline.md` |
+| 3A/3B | Image features, pHash/reuse, cross-modal consistency | Complete | `review-authenticity/reports/stage3a_image_summary.md`, `stage3b_consistency_summary.md` |
+| 4 | Multimodal fusion + calibration (Model 2) | Complete | `review-authenticity/reports/stage4_summary.md` (Experiment 1) |
+| 5 | Brand-level review evidence aggregation | Complete | `brand-trust-fusion/reports/stage5_aggregation_report.md` |
+| 6 | Confidence-aware formula fusion (Model 1) | Complete | `brand-trust-fusion/reports/stage6_formula_fusion_report.md` |
+| 7 | Learned fusion + brand ablation | Complete | `brand-trust-fusion/reports/stage7_ablation_report.md` (Experiment 2) |
+| 8 | Missing-data robustness | Complete | `brand-trust-fusion/reports/robustness_report.md` (Experiment 3) |
+| 9 | Additive backend integration | Complete | `phase2_eval/reports/stage9_integration_report.md` (11/11 gate) |
+| 10 | Admin dashboard trust/confidence/evidence UI | Complete | `phase2_eval/reports/stage10_ui_report.md` (45/45 gate) |
+| 11 | Experiment 4, thesis tables/figures, final docs/regression | Complete | `phase2_eval/reports/experiment4_report.md`, `final_verification_checklist.md`, `stage11_gate.json` |
+
+Frozen Phase II deployment table: `brand-trust-fusion/data/processed/brand_trust_phase2.csv` — **1,763 brands x 16 columns**, 868 `phase2_scored` / 895 `fallback`, SHA-256 prefix `6e815c457990a4cd` (unchanged from Stage 6).
+
+### 16.2 Phase II architecture and data flow
+
+```text
+Amazon Reviews 2023 (All_Beauty) + YelpCHI labelled proxy data
+        |
+        v
+Model 2 - Multimodal Review Authenticity (Stage 2-4)
+  text sentiment + char TF-IDF/SVM + MiniLM BERT + EfficientNet-B0 image branch
+  + rating-sentiment / text-image / image-reuse consistency
+  -> reliability-aware fusion + isotonic calibration
+  -> review-authenticity/data/processed/review_scores.csv
+        |
+        v
+Stage 5 - Brand Review Evidence Aggregation
+  exact brand matching only (169 accepted; 96 fuzzy withheld; 1,481 unmatched)
+  confidence-weighted review risk + sentiment/rating statistics
+  -> brand-trust-fusion/data/processed/brand_review_evidence.csv
+        |
+        v
+Model 1 - Confidence-Aware Brand Trust Fusion (Stages 6-7)
+  signals R=review_risk, 1-S=sentiment risk, B=behaviour risk, 1-P=reputation risk
+  reliability C_m = N_m/(N_m+k_m) * Q_m
+  weights w_i proportional to C_i (z = [0,0,0,0])
+  trust = 1 - sum_i w_i * risk_i ; confidence = mean(C_i) ; coverage = available/4
+  -> brand-trust-fusion/data/processed/brand_trust_phase2.csv (frozen 16 cols)
+        |
+        v (additive trust-lookup seam)
+Backend 3-tier resolution (Stage 9)
+  Phase II phase2_scored -> Phase I scored -> explicit safety fallback
+  legacy keys preserved; confidence/evidence/audit fields added
+        |
+        v
+Unchanged Phase I ranking formula + React storefront (no ML jargon)
+Admin dashboard (Stage 10): trust + confidence badges, evidence breakdown,
+review authenticity sample, Phase I-only / fallback / provisional states
+        |
+        v
+Stage 11: Experiment 4 replay, thesis tables/figures, documentation, regression gate
+```
+
+### 16.3 Model 2 - Multimodal review authenticity (Stage 4)
+
+- **Label protocol:** YelpCHI `training_data.csv` supplies the supervised authenticity proxy labels under a fixed 70/15/15 stratified split (seed 42). Amazon Reviews 2023 `All_Beauty` has **no authenticity labels**; `verified_purchase` is **never** used as a label. The image branch is weakly supervised on a deterministic 3,000-review Amazon image sample using text-teacher pseudo-labels (top 13.23% quantile = YelpCHI spam prevalence). No product or brand labels are used as labels.
+- **Features:** char TF-IDF + linear SVM text baseline; frozen MiniLM BERT embeddings; EfficientNet-B0 image embeddings with pHash/reuse signals; rating-sentiment consistency, text-image consistency, and modality-presence masks. Missing images/text are masked off and never treated as suspicious.
+- **Calibration:** isotonic regression on the YelpCHI validation calibration half; test ECE 0.2623 -> **0.0037**, Brier 0.1912 -> **0.0951**.
+- **Output contract:** `review_scores.csv` (694,252 deduplicated reviews, 16 columns): `review_id, product_id, brand_norm, review_time, rating, review_risk, review_confidence, sentiment_score, sentiment_label, c_ti, c_rs, c_ir, has_image, has_text, top_signal, model_version`.
+- **Coverage reality:** `c_rs=694,252`, `c_ir=58,532`, `c_ti=3,000`; EfficientNet image branch is active on only 3,000 reviews (tiny image coverage in the raw data).
+
+Experiment 1 summary (full table: `review-authenticity/reports/stage4_summary.md` / `phase2_eval/reports/experiment1_ablation.csv`):
+
+| Model | Label protocol | Accuracy | Precision | Recall | F1 | PR-AUC | ROC-AUC | ECE | Brier |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF + SVM (best single-modality text) | YelpCHI ground-truth proxy labels | 0.7560 | 0.2846 | 0.5571 | 0.3768 | 0.3419 | 0.7518 | 0.0145 | 0.1024 |
+| BERT-only (MiniLM frozen) | YelpCHI ground-truth proxy labels | 0.6832 | 0.2285 | 0.5859 | 0.3287 | 0.2450 | 0.6875 | 0.3150 | 0.2197 |
+| Image-only (EfficientNet-B0) | Amazon 3k sample, text-teacher proxy pseudo-labels | 0.4603 | 0.1513 | 0.6675 | 0.2466 | 0.1512 | 0.5543 | 0.0011 | 0.1145 |
+| Text + image fusion | Amazon 3k sample, proxy pseudo-labels | 0.8323 | 0.4040 | 0.5617 | 0.4700 | 0.4311 | 0.8090 | 0.2593 | 0.1772 |
+| Text + image + rating/consistency | Amazon 3k sample, proxy pseudo-labels | 0.8297 | 0.3964 | 0.5491 | 0.4604 | 0.4290 | 0.8069 | 0.2585 | 0.1776 |
+| **Proposed reliability-aware multimodal fusion** | YelpCHI ground-truth proxy labels (image masked on YelpCHI) | **0.8095** | **0.3599** | **0.5635** | **0.4393** | **0.3914** | **0.8127** | **0.0037** | **0.0951** |
+
+The proposed fusion beats the best single-modality baseline on PR-AUC (0.3914 vs 0.3419) and reaches ECE < 0.05 on the YelpCHI ground-truth proxy test. Yes/No Amazon proxy rows (3-5) are a signal-complementarity check only and are **not numerically comparable** to YelpCHI rows.
+
+### 16.4 Brand evidence, Model 1 fusion, and robustness (Stages 5-8)
+
+**Brand matching and evidence (Stage 5).** Of 1,746 REES46 brands, **169** are exact matches auto-accepted into fusion; **96** fuzzy suggestions are flagged `manual_review_required` and withheld; **1,481** are unmatched and not fused. The 169 matched brands link **11,828 / 694,252 review scores (1.70%)**. Unmatched brands carry `NaN` metrics and zero evidence counts — never silently imputed. Brand review risk is confidence-weighted aggregation `R_b = sum(q_i * r_i) / sum(q_i)`.
+
+**Formula fusion (Stage 6).** Risks are `[review_risk, 1 - sentiment_positivity, behavior_risk, 1 - reputation_positivity]`; reliability `C_m = N_m/(N_m + k_m) * Q_m` with smoothing `k = {review:10, sentiment:10, behavior:5, reputation:10}`; weights `w_i = C_i / sum_j C_j` (`z = [0,0,0,0]`); `trust = 1 - sum_i w_i * risk_i`; `confidence = mean(C_review, C_sentiment, C_behavior, C_reputation)`; `evidence_coverage = available_sources / 4`. Risk bands: trust > 0.67 -> Low (penalty 1.00); trust <= 0.33 -> High (penalty 0.20); else Medium (penalty 0.75). Fallback: trust 0.75, confidence 0.0, Medium, `Insufficient Evidence` (unknown stays 0.50 in the backend). The model policy is frozen in `brand-trust-fusion/models/formula_fusion_params.json`.
+
+**Experiment 2 (Stage 7, `stage7_ablation_report.md`).** Primary 66-brand overlap (with both Phase I behavioural and matched review evidence; proxy target = Phase I elevated behavioural risk, 6 positives): Formula v1 reaches agreement Accuracy 0.9848, Precision 1.0000, Recall 0.8333, F1 0.9091, PR-AUC 0.9167, ROC-AUC 0.9833, ECE 0.1747, Brier 0.0624, Spearman vs Phase I trust 0.6712. Learned LightGBM reaches near-perfect agreement (1.0000) **by construction/circularity** (target is thresholded Phase I behavioural risk and behavioural risk is a required feature); its isotonic OOF scores collapse near 0/1 (96.08% degenerate), so it is rejected in favour of the transparent formula. **No independent brand-level trust ground truth exists**; Experiment 2 is an agreement benchmark, not independent validation.
+
+**Experiment 3 (Stage 8, `robustness_report.md`).** Masks: 20% images, 30% text, 40% review records, behavioural events halved, 25% behaviour source removed, combined stress. Results: confidence never increases for any brand (0/1,763); on like-for-like common-scored brands, minimum Spearman trust correlation vs full data is **0.9702**; calibration remains acceptable (ECE 0.1276-0.1426 on 765 Phase I brands vs baseline 0.1280); zero overconfident brands. **Recorded caveat:** the constant 0.75 fallback can raise a risky brand's displayed trust when its source disappears (28/175 newly fallback under behaviour removal; 34/190 combined); this is only safe because confidence collapses to 0 and the UI renders the explicit zero-confidence fallback badge. Fallback trust is a display default, not a validated estimate.
+
+### 16.5 Phase II data contracts (all additive)
+
+| Artifact | Location | Key fields / notes |
+|---|---|---|
+| Review scores | `review-authenticity/data/processed/review_scores.csv` | 694,252 rows; 16 columns listed in 16.3 |
+| Brand matching | `brand-trust-fusion/data/processed/brand_matching.csv` | `rees46_brand, amazon_brand, match_method, match_confidence, verified_manual` |
+| Brand review evidence | `brand-trust-fusion/data/processed/brand_review_evidence.csv` | 1,746 REES46 brands; `match_status`; counts/risks/sentiment/rating/quality; unmatched metrics NaN |
+| Frozen brand trust | `brand-trust-fusion/data/processed/brand_trust_phase2.csv` | 1,763 rows; frozen 16 columns: `brand, trust_score, confidence, risk_level, penalty_multiplier, suspiciousness_score, trust_category, scoring_status, review_risk, sentiment_risk, behavior_risk, reputation_risk, evidence_coverage, match_confidence, explanation, component_json` |
+| Static review sample | `brand-trust-fusion/data/processed/review_samples.csv` | 858 reviews / 167 brands (<=8 per brand; 49 flagged; 41 with images) for dashboard demo |
+| Experiment log | `phase2_eval/reports/experiment_log.csv` | 41 rows; Experiments 1-4 + integration/dashboard verification |
+
+Backend adapter (`backend/service.py`) preserves every legacy trust key and adds: `confidence`, `evidence_coverage`, `components`, `explanation`, `trust_source`, `low_confidence`, `evidence_available`, `phase2`, Phase I audit fields (`phase1_risk_level`, `risk_band_changed_vs_phase1`, `risk_band_relaxed_vs_phase1`, `risk_band_relaxation_provisional`, `risk_band_note`), and `evidence` provenance on session telemetry. Resolution precedence: `phase2_scored` -> Phase I `scored` -> fallback. Fallback values are byte-identical to Phase I (unknown 0.50 / Medium / 0.75; insufficient evidence 0.75 / Medium / 0.75). `penalty_multiplier` is always derived from `risk_level` via `RISK_PENALTIES`.
+
+Additive API surfaces (`backend/main.py`): `GET /api/admin/brand-trust/{brand}`, `GET /api/products/{product_id}/reviews` (brand-keyed static sample, explicit `available: false` when no sample), `GET /api/admin/review-evidence/{brand}`, additive `/api/health` flags (`model1_phase2`, `model2_multimodal`, `phase2` block), additive `/api/admin/session-state` fields/cards. The `/api/recommendations` row shape remains compatible (legacy keys intact).
+
+Frontend contract (`frontend/src/services/`): `api.js` offline mock registry regenerated from live backend payloads (12 brands, 0 stale entries); `trustLogic.js` centralises pure badge predicates (`isZeroConfidence`, `isConfidenceUnavailable`, `isLowConfidence`, `isProvisionalRelaxation`, `confidenceBand`); admin components `TrustBadges.jsx`, `EvidenceBreakdownPanel.jsx`, `ReviewAuthenticityPanel.jsx`, `BrandTrustPanel.jsx`. Storefront pages contain **zero ML terminology** and import no admin trust component (Stage 10 gate check).
+
+### 16.6 Stage 9-10 integration findings
+
+- Stage 9 risk-band audit across the 765 Phase I brands: **3 relaxations, 0 tightenings** — `lg` Medium -> Low (trust 0.6064 -> 0.7576, confidence 0.4209), `huggies` High -> Medium (0.2624 -> 0.5798, confidence 0.7741, 68 reviews), `oppo` High -> Medium (0.2108 -> 0.3825, confidence 0.3574, 2 reviews). `oppo` and `lg` are flagged **provisional** (confidence >= 0.35 admission minimum but < 0.60 relaxation support threshold); `huggies` is well supported. The frozen model policy was left unchanged and the hazard exposed additively; the dashboard renders a mandatory provisional-risk-relaxation badge for `oppo`/`lg`.
+- Mandatory dashboard states: confidence always visually separate from and beside `trust_score`; explicit **zero-confidence fallback** badge for fixed fallback trust 0.75 / 0.50; **Provisional relaxation** badge where applicable; Phase I-only payloads show **Confidence not reported** (not zero-confidence); missing modalities/evidence shown as "not available"; no fabricated decomposition for unknown brands.
+- All 765 Phase I brands are re-scored as `phase2_scored` in the frozen table; the Phase I-only `trust_source == "phase1"` branch is reachable only if the Phase II table is missing (verified in memory in Stage 10).
+- Stage 9 smoke: 44/44 checks; Phase I validation suite: 71/73 with the 2 pre-existing failures (`Phase 3 Pipeline Exit Code`, `Phase 4 Config Path Resolution`) caused by the absent gitignored `2019-Oct.csv`. Stage 10 UI gate: 45/45 checks; `npm run build` passes.
+
+### 16.7 Experiment 4 - Recommendation performance (Stage 11)
+
+**Protocol.** The frozen Phase I benchmark candidate pool (`recommendation/data/recommendation_candidates.csv`: 1,000 sessions, 29,566 candidate rows, 738 brands) is replayed through the unchanged ranking formula (`alpha=1`, `beta=1`, `Psi={Low:1.00, Medium:0.75, High:0.20}`, Top-10 = 10,000 slots). No Phase I model code or artifact is modified. Relevance ground truth is `is_ground_truth_target` (cart/purchase in session, else last viewed product). `Recall@10` follows the Phase I hit-based convention. Phase I baseline NDCG@10 is reproduced exactly: **0.607796** (plan reference 0.6078), with 0 top-10 row mismatches versus the saved Phase I top-10 artifact.
+
+Variants: V1 Phase I baseline; V2 Phase I + review-based trust (equal-weight available behaviour + sentiment + reputation risks, excluding multimodal `review_risk`); V3 Phase I + multimodal authenticity (equal-weight all four available risks, adding `review_risk`); V4 full confidence-aware brand trust (frozen Stage 6 reliability-weighted formula, deployment model). V2/V3 are evaluation-only ablations; missing modalities are skipped, never imputed as suspicious.
+
+| Variant | NDCG@10 | Recall@10 | Precision@10 | RiskExposure@10 (%) | RiskReduction@10 (%) | Phase I-anchored exposure (%) | Mean trust@10 | Mean risk@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| V1 Phase I baseline | 0.6078 | 0.9410 | 0.0956 | 0.00 | 100.00 | 0.00 | 0.6991 | 0.3009 |
+| V2 Phase I + review-based trust | 0.6150 | 0.9490 | 0.0964 | 0.00 | 100.00 | 0.38 | 0.6902 | 0.3098 |
+| V3 Phase I + multimodal review authenticity | 0.6158 | 0.9480 | 0.0963 | 0.00 | 100.00 | 1.77 | 0.6948 | 0.3052 |
+| V4 Phase I + full confidence-aware brand trust | 0.6143 | 0.9500 | 0.0965 | 0.00 | 100.00 | 0.33 | 0.6966 | 0.3034 |
+
+**Relevance and risk are reported separately.** All three Phase II variants give a small relevance improvement over Phase I baseline (+0.0065 NDCG for V4, +0.009 HitRate), but V4 is not the best NDCG variant (V3 is +0.0016 higher); differences are small on 1,000 sessions and do not justify claiming that more complexity monotonically improves relevance. Own-label High-risk exposure@10 is 0.00% for all variants; `RiskReduction@10 = 100%` is measured against the untrusted Purchase-Only reference (7.18% exposure) because the Phase I Trust-Aware baseline already has 0.00% own-label exposure and no headroom. Phase I-anchored exposure is non-zero for V2/V3/V4 (0.38% / 1.77% / 0.33%): 38 / 177 / 33 of 10,000 Top-10 slots are brands labelled High under Phase I that Phase II relaxes (primarily `oppo`, plus `huggies`). No Phase II-labelled High-risk brand enters Top-10. Mean risk@10 does not improve vs Phase I (-0.83% change for V4), so the relevance gain is not a latent-risk reduction. Full results, figures, brand-level audit and limitations: `phase2_eval/reports/experiment4_report.md`, `experiment4_report.json`, `experiment4_table.csv`, `experiment4_relevance.png`, `experiment4_risk_exposure.png`, `experiment4_trust_distribution.png`.
+
+### 16.8 All four experiments at a glance
+
+| Experiment | Question | Headline result | Full evidence |
+|---|---|---|---|
+| 1 - Review authenticity | Does reliability-aware multimodal fusion beat single modality? | YelpCHI held-out: PR-AUC 0.3914 vs best text baseline 0.3419; calibrated ECE 0.0037 (<0.05); image/Amazon proxy rows reported separately | `review-authenticity/reports/stage4_summary.md` |
+| 2 - Brand trust fusion | Does confidence-aware fusion agree with the Phase I risk proxy, and does formula vs learned hold? | Formula v1: F1 0.9091, PR-AUC 0.9167 on 66-brand overlap; learned LightGBM near-perfect due to circular proxy target leakage -> formula selected | `brand-trust-fusion/reports/stage7_ablation_report.md` |
+| 3 - Missing-data robustness | Does confidence degrade without overconfidence and does ranking remain stable? | 0 confidence increases; min Spearman 0.9702 common-scored; 0 overconfident brands; ECE 0.1276-0.1426; constant fallback caveat recorded | `brand-trust-fusion/reports/robustness_report.md` |
+| 4 - Recommendation performance | How do relevance and risk change across four trust variants? | Baseline NDCG@10 0.6078 reproduced; V4 NDCG@10 0.6143 (+0.0065), Recall 0.9500, Precision 0.0965; own-label High-risk exposure 0.00%; small Phase I-anchored exposure from relaxations; relevance/risk reported separately | `phase2_eval/reports/experiment4_report.md` |
+
+### 16.9 Limitations (explicit and non-negotiable for interpretation)
+
+1. **Proxy labels, not ground truth.** Amazon All_Beauty has no authenticity labels. YelpCHI `training_data.csv` is the supervised proxy label source. `verified_purchase` is never used as an authenticity label. The image branch uses weak text-teacher pseudo-labels on 3,000 Amazon reviews; image/fusion proxy metrics are not comparable to YelpCHI ground truth.
+2. **Coverage and brand matching.** Only 169 / 1,746 REES46 brands are exact-matched to Amazon review evidence (11,828 / 694,252 review scores = 1.70%); 96 fuzzy suggestions await manual review and 1,481 brands are unmatched and not fused. In the recommendation candidate pool only 77 / 738 brands have any matched review evidence (47 four-source, 30 review-only; 442 behaviour-only, 218 fallback, 1 unknown). Most brands therefore inherit Phase I behaviour-only trust with low confidence; missing modalities are masked, not treated as suspicious.
+3. **Dataset mismatch.** Model 2 is trained/evaluated on YelpCHI (review text, no images) and Amazon Reviews 2023 All_Beauty (images, no authenticity labels), whereas Phase I recommendation evaluation uses the REES46 clickstream sample. Brand universes, domains and time periods differ; generalisation to other categories or live traffic is not established.
+4. **Cached benchmark replay.** `2019-Oct.csv` is absent (gitignored), so Experiment 4 replays the frozen 1,000-session Phase I candidate pool rather than regenerating candidates. Relevance targets are session-level cart/purchase/last-view proxies; Recall@10 follows Phase I's hit-based convention, not full-recall accounting. There is a single benchmark split and no significance testing.
+5. **No independent brand-trust ground truth.** Experiment 2 uses Phase I elevated behavioural risk as an agreement proxy; variants that include Phase I behaviour are not independent validation, and the learned fusion's near-perfect agreement is circular target leakage. Calibration (ECE/Brier) is measured against this proxy.
+6. **Risk-band relaxation and metric saturation.** Phase II relaxes `lg`, `huggies`, `oppo` (0 tightenings); `oppo` and `lg` relaxations are provisional under the confidence support rule (<0.60), and `oppo` is authorised by only 2 matched reviews at confidence 0.3574 (just above 0.35 admission). RiskExposure@10 uses own-label High risk and saturates at 0%; Phase I-anchored exposure (0.38% / 1.77% / 0.33% for V2/V3/V4) and mean risk@10 are reported to make this transparent. RiskReduction@10 is relative to the untrusted Purchase-Only reference, not evidence of incremental reduction over Phase I.
+7. **Fallback safety depends on confidence display.** The constant 0.75 fallback can raise displayed trust for a risky brand when its source disappears (Stage 8 caveat); it is safe only because confidence is 0 and the UI renders the explicit zero-confidence fallback badge. Fallback trust is a display default, not a validated trust estimate. The dashboard's mandatory badges must remain in place for any deployment.
+8. **Evaluation-only ablations.** V2/V3 equal-weight fusion is not a deployed model. The deployed model is frozen `Formula_ConfidenceAware_Fusion_v1` (V4). Confidence affects ranking only through source-reliability weights during fusion; it is not an additional ranking multiplier. No hyperparameter was tuned on Experiment 4 results.
+
+### 16.10 Reproducibility and final verification checklist
+
+Key commands from the repository root:
+
+```powershell
+# Run Stage 11 Experiment 4 evaluation and regenerate reports/figures
+python -X utf8 phase2_eval/src/eval_recommendation.py
+python -X utf8 phase2_eval/src/log_stage11.py
+
+# Run the full Stage 11 gate (evaluation, Phase I suite, Phase II smoke, UI build, docs checks)
+python -X utf8 phase2_eval/src/stage11_gate.py
+
+# Individual smoke checks
+python -X utf8 recommendation/tests/run_full_validation_suite.py
+python -X utf8 phase2_eval/src/stage9_backend_smoke.py
+python -X utf8 phase2_eval/src/stage10_gate.py
+```
+
+Final regression baseline: Phase I validation suite **71/73** (the same 2 pre-existing failures due to absent `2019-Oct.csv`: `Phase 3 Pipeline Exit Code`, `Phase 4 Config Path Resolution`); Stage 9 backend smoke **44/44**; Stage 10 UI gate **45/45** with `npm run build` exit 0; Stage 11 gate result and full check list: `phase2_eval/reports/stage11_gate.json` and `phase2_eval/reports/final_verification_checklist.md`. Frozen Phase II table hash remains `6e815c457990a4cd`; no Phase I model code modified.
+
+### 16.11 Documentation cross-references
+
+- Implementation plan: [`PHASE2_IMPLEMENTATION_PLAN.md`](PHASE2_IMPLEMENTATION_PLAN.md)
+- Stage guide: [`PHASE2_STAGES.md`](PHASE2_STAGES.md)
+- Root project README: [`README.md`](README.md)
+- Phase II reports: [`review-authenticity/reports/stage4_summary.md`](review-authenticity/reports/stage4_summary.md), [`brand-trust-fusion/reports/stage5_aggregation_report.md`](brand-trust-fusion/reports/stage5_aggregation_report.md), [`brand-trust-fusion/reports/stage6_formula_fusion_report.md`](brand-trust-fusion/reports/stage6_formula_fusion_report.md), [`brand-trust-fusion/reports/stage7_ablation_report.md`](brand-trust-fusion/reports/stage7_ablation_report.md), [`brand-trust-fusion/reports/robustness_report.md`](brand-trust-fusion/reports/robustness_report.md), [`phase2_eval/reports/stage9_integration_report.md`](phase2_eval/reports/stage9_integration_report.md), [`phase2_eval/reports/stage10_ui_report.md`](phase2_eval/reports/stage10_ui_report.md), [`phase2_eval/reports/experiment4_report.md`](phase2_eval/reports/experiment4_report.md)
+- History log: [`phase2_eval/reports/experiment_log.csv`](phase2_eval/reports/experiment_log.csv)

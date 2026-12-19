@@ -1,0 +1,76 @@
+{
+  "ReviewerGrouped": {
+    "split": "70/15/15 reviewer-grouped (train=33201, val=7019, test=6956)",
+    "train": 33201,
+    "val": 7019,
+    "test": 6956,
+    "spam_rate": {
+      "train": 0.1302,
+      "val": 0.1386,
+      "test": 0.1363
+    },
+    "results": [
+      {
+        "model": "TFIDF_Char_LinearSVC_ReviewerGrouped",
+        "threshold": 0.17,
+        "accuracy": 0.7535,
+        "precision": 0.2866,
+        "recall": 0.5432,
+        "f1": 0.3752,
+        "pr_auc": 0.335,
+        "roc_auc": 0.7506,
+        "ece": 0.0153,
+        "brier": 0.1054
+      },
+      {
+        "model": "TFIDF_Word_LogisticRegression_ReviewerGrouped",
+        "threshold": 0.43,
+        "accuracy": 0.6908,
+        "precision": 0.2467,
+        "recall": 0.6181,
+        "f1": 0.3527,
+        "pr_auc": 0.2748,
+        "roc_auc": 0.7178,
+        "ece": 0.2274,
+        "brier": 0.1708
+      }
+    ]
+  },
+  "ProductGrouped": {
+    "split": "70/15/15 product-grouped (train=33758, val=5708, test=7710)",
+    "train": 33758,
+    "val": 5708,
+    "test": 7710,
+    "spam_rate": {
+      "train": 0.1349,
+      "val": 0.141,
+      "test": 0.1147
+    },
+    "results": [
+      {
+        "model": "TFIDF_Char_LinearSVC_ProductGrouped",
+        "threshold": 0.19,
+        "accuracy": 0.7991,
+        "precision": 0.284,
+        "recall": 0.4943,
+        "f1": 0.3607,
+        "pr_auc": 0.3331,
+        "roc_auc": 0.761,
+        "ece": 0.0222,
+        "brier": 0.0903
+      },
+      {
+        "model": "TFIDF_Word_LogisticRegression_ProductGrouped",
+        "threshold": 0.48,
+        "accuracy": 0.7425,
+        "precision": 0.2257,
+        "recall": 0.5124,
+        "f1": 0.3134,
+        "pr_auc": 0.2424,
+        "roc_auc": 0.7157,
+        "ece": 0.2477,
+        "brier": 0.1676
+      }
+    ]
+  }
+}

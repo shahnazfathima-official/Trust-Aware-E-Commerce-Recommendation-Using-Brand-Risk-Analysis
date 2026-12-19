@@ -1,0 +1,441 @@
+{
+  "stage": "Stage11_RecEvaluation",
+  "experiment": "Experiment4_RecommendationPerformance",
+  "generated_by": "phase2_eval/src/eval_recommendation.py",
+  "protocol": {
+    "candidate_pool": "recommendation/data/recommendation_candidates.csv (frozen Phase I cache)",
+    "sessions": 1000,
+    "candidate_rows": 29566,
+    "candidate_brands": 738,
+    "train_or_retrain": "none; evaluation-only replay of frozen artifacts",
+    "ranking_formula": "base_relevance * (1 + alpha * purchase_probability) * trust_score^beta * Psi(risk_level)",
+    "alpha": 1.0,
+    "beta": 1.0,
+    "risk_penalties": {
+      "Low": 1.0,
+      "Medium": 0.75,
+      "High": 0.2
+    },
+    "top_k": 10,
+    "topk_slots": 10000,
+    "relevance_ground_truth": "candidate_pool.is_ground_truth_target (cart/purchase in session, else last viewed product); binary relevance per candidate",
+    "evaluation_functions": "recommendation.evaluation.evaluate_topk_session_metrics (unchanged Phase I implementation; Recall@10 is the Phase I session hit-based convention)",
+    "confidence_role": "Reliability weights enter the Stage 6 fusion formula (C_i proportional weights). The reported confidence column is not an additional ranking multiplier.",
+    "variants": [
+      {
+        "id": "V1_PhaseI_Baseline",
+        "short": "V1 Phase I",
+        "name": "Phase I baseline",
+        "uses_behavior": true,
+        "uses_sentiment_reputation": false,
+        "uses_multimodal_review_risk": false,
+        "confidence_aware_weights": false,
+        "description": "Phase I trust-aware ranking using the cached Phase I brand trust table (behavioural Isolation Forest trust + Phase I fallbacks)."
+      },
+      {
+        "id": "V2_PhaseI_Plus_ReviewTrust",
+        "short": "V2 +ReviewTrust",
+        "name": "Phase I + review-based trust",
+        "uses_behavior": true,
+        "uses_sentiment_reputation": true,
+        "uses_multimodal_review_risk": false,
+        "confidence_aware_weights": false,
+        "description": "Evaluation ablation: equal-weight average of available behaviour, review-sentiment and rating-reputation risk signals (review-derived trust; excludes multimodal review authenticity). Trust = 1 - mean available risk."
+      },
+      {
+        "id": "V3_PhaseI_Plus_MultimodalAuthenticity",
+        "short": "V3 +Multimodal",
+        "name": "Phase I + multimodal review authenticity",
+        "uses_behavior": true,
+        "uses_sentiment_reputation": true,
+        "uses_multimodal_review_risk": true,
+        "confidence_aware_weights": false,
+        "description": "Evaluation ablation: equal-weight average of all four available risk signals, adding Model 2 multimodal review authenticity (review_risk) to V2. No reliability weighting."
+      },
+      {
+        "id": "V4_Full_ConfidenceAware",
+        "short": "V4 Full CA",
+        "name": "Phase I + full confidence-aware brand trust",
+        "uses_behavior": true,
+        "uses_sentiment_reputation": true,
+        "uses_multimodal_review_risk": true,
+        "confidence_aware_weights": true,
+        "description": "Frozen Stage 6 Formula_ConfidenceAware_Fusion_v1 trust scores and risk bands (reliability-proportional source weights over all available sources; explicit zero-confidence fallbacks). Confidence is used inside fusion weights and reported for interpretation; it is not an extra ranking multiplier."
+      }
+    ],
+    "limitations": [
+      "No authenticity ground truth exists for Amazon All_Beauty; YelpCHI is the supervised label source (ground-truth proxy labels) and verified_purchase was never used as a label.",
+      "Amazon image-branch supervision uses proxy pseudo-labels from a text teacher on a 3,000-review sample; image/fusion proxy metrics are not comparable to YelpCHI ground truth.",
+      "Brand linkage covers only 169 exact matches out of 1,746 REES46 brands (96 fuzzy suggestions withheld from fusion, 1,481 unmatched); only 77 of 738 candidate brands have any matched review evidence (47 four-source, 30 review-only).",
+      "Dataset mismatch: Model 2 review evidence comes from YelpCHI + Amazon All_Beauty, while recommendation evaluation uses the REES46 clickstream candidate pool; cross-dataset brand and population mismatch limits generalisation claims.",
+      "Single frozen 1,000-session candidate-pool replay; 2019-Oct.csv is absent, so the candidate pool cannot be regenerated here. Relevance targets are session-level cart/purchase/last-view proxies, and Recall@10 follows the Phase I hit-based convention.",
+      "Phase II brand trust has no independent brand-level trust ground truth; Experiment 2 is an agreement benchmark against Phase I behavioural risk (proxy target), not validation.",
+      "RiskExposure@10 uses own-label High risk and is sensitive to risk-band relaxation; Phase I-anchored exposure and mean risk@10 are therefore reported alongside it.",
+      "V2/V3 are evaluation-only equal-weight ablations, not deployed models; the deployed model remains frozen Formula_ConfidenceAware_Fusion_v1 (V4)."
+    ]
+  },
+  "baseline_verification": {
+    "saved_phase1_topk_matches": true,
+    "saved_phase1_topk_mismatches": 0,
+    "baseline_NDCG@10_recomputed": 0.6077958563883006,
+    "baseline_NDCG@10_saved_phase1": 0.6077958563883006,
+    "baseline_NDCG@10_plan_reference": 0.6077958563883006,
+    "baseline_NDCG@10_matches_saved": true,
+    "baseline_NDCG@10_matches_plan": true,
+    "baseline_Recall@10_recomputed": 0.941,
+    "baseline_Recall@10_saved_phase1": 0.941,
+    "baseline_Precision@10_recomputed": 0.09559999999999999,
+    "baseline_Precision@10_saved_phase1": 0.0955999999999999,
+    "baseline_HighRiskExposure@10_recomputed": 0.0,
+    "baseline_HighRiskExposure@10_saved_phase1": 0.0,
+    "baseline_rows": 10000
+  },
+  "results": [
+    {
+      "id": "V1_PhaseI_Baseline",
+      "short": "V1 Phase I",
+      "name": "Phase I baseline",
+      "description": "Phase I trust-aware ranking using the cached Phase I brand trust table (behavioural Isolation Forest trust + Phase I fallbacks).",
+      "uses_behavior": true,
+      "uses_sentiment_reputation": false,
+      "uses_multimodal_review_risk": false,
+      "confidence_aware_weights": false,
+      "n_sessions": 1000,
+      "n_slots": 10000,
+      "NDCG@10": 0.607795856388301,
+      "Recall@10": 0.941,
+      "Precision@10": 0.0956,
+      "HitRate@10": 0.941,
+      "RiskExposure@10": 0.0,
+      "RiskReduction@10": 100.0,
+      "PhaseIAnchoredRiskExposure@10": 0.0,
+      "AnchoredRiskReduction@10": 100.0,
+      "PhaseIAnchoredLowRiskShare@10": 50.449999999999996,
+      "ElevatedRiskExposure@10": 49.55,
+      "AverageTrust@10": 0.699109353342725,
+      "MeanRisk@10": 0.300890646657275,
+      "MeanConfidence@10": null,
+      "NDCG@10_delta_vs_PhaseI": 0.0,
+      "Recall@10_delta_vs_PhaseI": 0.0,
+      "Precision@10_delta_vs_PhaseI": 0.0,
+      "MeanRiskReduction_vs_PhaseI@10": 0.0,
+      "LowTrustExposureRate@10": 0.0,
+      "high_risk_brand_slots": 0,
+      "phase1_anchored_high_risk_brand_slots": 0,
+      "top10_brands": {
+        "samsung": 1510,
+        "xiaomi": 959,
+        "apple": 698,
+        "unknown": 647,
+        "haier": 429,
+        "thermex": 417,
+        "electrolux": 246,
+        "teploross": 213,
+        "dauscher": 133,
+        "acer": 126
+      }
+    },
+    {
+      "id": "V2_PhaseI_Plus_ReviewTrust",
+      "short": "V2 +ReviewTrust",
+      "name": "Phase I + review-based trust",
+      "description": "Evaluation ablation: equal-weight average of available behaviour, review-sentiment and rating-reputation risk signals (review-derived trust; excludes multimodal review authenticity). Trust = 1 - mean available risk.",
+      "uses_behavior": true,
+      "uses_sentiment_reputation": true,
+      "uses_multimodal_review_risk": false,
+      "confidence_aware_weights": false,
+      "n_sessions": 1000,
+      "n_slots": 10000,
+      "NDCG@10": 0.614971542979334,
+      "Recall@10": 0.949,
+      "Precision@10": 0.0964,
+      "HitRate@10": 0.949,
+      "RiskExposure@10": 0.0,
+      "RiskReduction@10": 100.0,
+      "PhaseIAnchoredRiskExposure@10": 0.38,
+      "AnchoredRiskReduction@10": 94.70752089136491,
+      "PhaseIAnchoredLowRiskShare@10": 49.44,
+      "ElevatedRiskExposure@10": 48.53,
+      "AverageTrust@10": 0.690243313333334,
+      "MeanRisk@10": 0.309756686666667,
+      "MeanConfidence@10": null,
+      "NDCG@10_delta_vs_PhaseI": 0.007175686591033,
+      "Recall@10_delta_vs_PhaseI": 0.008,
+      "Precision@10_delta_vs_PhaseI": 0.0008,
+      "MeanRiskReduction_vs_PhaseI@10": -2.946598742064153,
+      "LowTrustExposureRate@10": 0.0,
+      "high_risk_brand_slots": 0,
+      "phase1_anchored_high_risk_brand_slots": 38,
+      "top10_brands": {
+        "samsung": 1638,
+        "apple": 985,
+        "unknown": 649,
+        "haier": 428,
+        "thermex": 417,
+        "huawei": 352,
+        "electrolux": 246,
+        "xiaomi": 230,
+        "teploross": 214,
+        "lg": 167
+      }
+    },
+    {
+      "id": "V3_PhaseI_Plus_MultimodalAuthenticity",
+      "short": "V3 +Multimodal",
+      "name": "Phase I + multimodal review authenticity",
+      "description": "Evaluation ablation: equal-weight average of all four available risk signals, adding Model 2 multimodal review authenticity (review_risk) to V2. No reliability weighting.",
+      "uses_behavior": true,
+      "uses_sentiment_reputation": true,
+      "uses_multimodal_review_risk": true,
+      "confidence_aware_weights": false,
+      "n_sessions": 1000,
+      "n_slots": 10000,
+      "NDCG@10": 0.6158085258275,
+      "Recall@10": 0.948,
+      "Precision@10": 0.0963,
+      "HitRate@10": 0.948,
+      "RiskExposure@10": 0.0,
+      "RiskReduction@10": 100.0,
+      "PhaseIAnchoredRiskExposure@10": 1.77,
+      "AnchoredRiskReduction@10": 75.34818941504177,
+      "PhaseIAnchoredLowRiskShare@10": 49.04,
+      "ElevatedRiskExposure@10": 48.449999999999996,
+      "AverageTrust@10": 0.694842344166667,
+      "MeanRisk@10": 0.305157655833333,
+      "MeanConfidence@10": null,
+      "NDCG@10_delta_vs_PhaseI": 0.0080126694392,
+      "Recall@10_delta_vs_PhaseI": 0.007,
+      "Precision@10_delta_vs_PhaseI": 0.0007,
+      "MeanRiskReduction_vs_PhaseI@10": -1.418126227406091,
+      "LowTrustExposureRate@10": 0.0,
+      "high_risk_brand_slots": 0,
+      "phase1_anchored_high_risk_brand_slots": 177,
+      "top10_brands": {
+        "samsung": 1603,
+        "apple": 798,
+        "unknown": 643,
+        "xiaomi": 512,
+        "haier": 427,
+        "thermex": 417,
+        "electrolux": 246,
+        "teploross": 212,
+        "lg": 205,
+        "oppo": 171
+      }
+    },
+    {
+      "id": "V4_Full_ConfidenceAware",
+      "short": "V4 Full CA",
+      "name": "Phase I + full confidence-aware brand trust",
+      "description": "Frozen Stage 6 Formula_ConfidenceAware_Fusion_v1 trust scores and risk bands (reliability-proportional source weights over all available sources; explicit zero-confidence fallbacks). Confidence is used inside fusion weights and reported for interpretation; it is not an extra ranking multiplier.",
+      "uses_behavior": true,
+      "uses_sentiment_reputation": true,
+      "uses_multimodal_review_risk": true,
+      "confidence_aware_weights": true,
+      "n_sessions": 1000,
+      "n_slots": 10000,
+      "NDCG@10": 0.614254335780765,
+      "Recall@10": 0.95,
+      "Precision@10": 0.0965,
+      "HitRate@10": 0.95,
+      "RiskExposure@10": 0.0,
+      "RiskReduction@10": 100.0,
+      "PhaseIAnchoredRiskExposure@10": 0.33,
+      "AnchoredRiskReduction@10": 95.40389972144847,
+      "PhaseIAnchoredLowRiskShare@10": 50.06,
+      "ElevatedRiskExposure@10": 48.370000000000005,
+      "AverageTrust@10": 0.69662254,
+      "MeanRisk@10": 0.30337746,
+      "MeanConfidence@10": 0.23734226,
+      "NDCG@10_delta_vs_PhaseI": 0.006458479392465,
+      "Recall@10_delta_vs_PhaseI": 0.009,
+      "Precision@10_delta_vs_PhaseI": 0.0009,
+      "MeanRiskReduction_vs_PhaseI@10": -0.826484096582051,
+      "LowTrustExposureRate@10": 0.0,
+      "high_risk_brand_slots": 0,
+      "phase1_anchored_high_risk_brand_slots": 33,
+      "top10_brands": {
+        "samsung": 1555,
+        "xiaomi": 890,
+        "apple": 691,
+        "unknown": 643,
+        "haier": 430,
+        "thermex": 417,
+        "electrolux": 246,
+        "teploross": 214,
+        "dauscher": 133,
+        "acer": 124
+      }
+    }
+  ],
+  "evidence_coverage": {
+    "candidate_sessions": 1000,
+    "candidate_rows": 29566,
+    "candidate_unique_brands": 738,
+    "candidate_phase1_scored_brands": 489,
+    "candidate_phase2_scored_brands": 519,
+    "candidate_phase2_fallback_brands": 218,
+    "candidate_unknown_brand": 1,
+    "candidate_group_counts": {
+      "behavior_only": 442,
+      "fallback": 218,
+      "behavior_and_review": 47,
+      "review_only": 30,
+      "unknown": 1
+    },
+    "candidate_brands_with_review_evidence": 77,
+    "candidate_brands_full_four_source_evidence": 47,
+    "candidate_brands_review_only": 30,
+    "candidate_brands_behavior_only": 442,
+    "stage5_brand_matching": {
+      "rees46_brands": 1746,
+      "matched": 169,
+      "manual_review_required": 96,
+      "unmatched": 1481,
+      "matching_rows": 1746
+    },
+    "review_sample_coverage_note": "Review evidence covers a small minority of candidate brands; missing review modalities are masked/explicitly excluded, never imputed as suspicious."
+  },
+  "risk_audit": {
+    "purchase_only_reference": {
+      "NDCG@10": 0.5348594286428543,
+      "Recall@10": 0.921,
+      "Precision@10": 0.09370000000000002,
+      "RiskExposure@10": 7.180000000000001,
+      "PhaseIAnchoredRiskExposure@10": 7.180000000000001
+    },
+    "phase1_baseline_mean_risk@10": 0.3008906466572747,
+    "phase1_baseline_own_label_exposure": 0.0,
+    "risk_exposure_definition": "Percentage of top-10 slots whose brand is High risk under the variant's own risk band. Phase I-anchored exposure fixes Phase I risk labels as the reference so risk-band relaxations cannot hide exposure.",
+    "risk_reduction_definition": "RiskReduction@10 = relative reduction in own-label High-risk exposure vs the untrusted Purchase-Only reference (7.18% High-risk exposure). The Phase I Trust-Aware baseline already has 0.00% own-label exposure, so there is no headroom vs that baseline; anchored exposure and mean risk are reported separately.",
+    "relaxed_brand_audit": [
+      {
+        "brand": "lg",
+        "phase1_risk_level": "Medium",
+        "phase2_risk_level": "Low",
+        "phase2_trust": 0.7576,
+        "phase2_confidence": 0.4209,
+        "phase2_review_count": 3,
+        "top10_exposure_by_variant": [
+          {
+            "variant_id": "V1_PhaseI_Baseline",
+            "slots": 67,
+            "mean_rank": 4.582089552238806,
+            "variant_trust": 0.6073947378412008,
+            "variant_risk_level": "Medium"
+          },
+          {
+            "variant_id": "V2_PhaseI_Plus_ReviewTrust",
+            "slots": 167,
+            "mean_rank": 5.3053892215568865,
+            "variant_trust": 0.8465333333333334,
+            "variant_risk_level": "Low"
+          },
+          {
+            "variant_id": "V3_PhaseI_Plus_MultimodalAuthenticity",
+            "slots": 205,
+            "mean_rank": 5.04390243902439,
+            "variant_trust": 0.8849,
+            "variant_risk_level": "Low"
+          },
+          {
+            "variant_id": "V4_Full_ConfidenceAware",
+            "slots": 108,
+            "mean_rank": 5.435185185185185,
+            "variant_trust": 0.7576,
+            "variant_risk_level": "Low"
+          }
+        ]
+      },
+      {
+        "brand": "huggies",
+        "phase1_risk_level": "High",
+        "phase2_risk_level": "Medium",
+        "phase2_trust": 0.5798,
+        "phase2_confidence": 0.7741,
+        "phase2_review_count": 68,
+        "top10_exposure_by_variant": [
+          {
+            "variant_id": "V2_PhaseI_Plus_ReviewTrust",
+            "slots": 6,
+            "mean_rank": 2.6666666666666665,
+            "variant_trust": 0.5643333333333334,
+            "variant_risk_level": "Medium"
+          },
+          {
+            "variant_id": "V3_PhaseI_Plus_MultimodalAuthenticity",
+            "slots": 6,
+            "mean_rank": 2.6666666666666665,
+            "variant_trust": 0.62145,
+            "variant_risk_level": "Medium"
+          },
+          {
+            "variant_id": "V4_Full_ConfidenceAware",
+            "slots": 6,
+            "mean_rank": 2.8333333333333335,
+            "variant_trust": 0.5798,
+            "variant_risk_level": "Medium"
+          }
+        ]
+      },
+      {
+        "brand": "oppo",
+        "phase1_risk_level": "High",
+        "phase2_risk_level": "Medium",
+        "phase2_trust": 0.3825,
+        "phase2_confidence": 0.3574,
+        "phase2_review_count": 2,
+        "top10_exposure_by_variant": [
+          {
+            "variant_id": "V2_PhaseI_Plus_ReviewTrust",
+            "slots": 32,
+            "mean_rank": 2.8125,
+            "variant_trust": 0.5835666666666666,
+            "variant_risk_level": "Medium"
+          },
+          {
+            "variant_id": "V3_PhaseI_Plus_MultimodalAuthenticity",
+            "slots": 171,
+            "mean_rank": 8.064327485380117,
+            "variant_trust": 0.643,
+            "variant_risk_level": "Medium"
+          },
+          {
+            "variant_id": "V4_Full_ConfidenceAware",
+            "slots": 27,
+            "mean_rank": 4.925925925925926,
+            "variant_trust": 0.3825,
+            "variant_risk_level": "Medium"
+          }
+        ]
+      }
+    ],
+    "top10_phase1_anchored_high_brands": {
+      "V1_PhaseI_Baseline": {},
+      "V2_PhaseI_Plus_ReviewTrust": {
+        "oppo": 32,
+        "huggies": 6
+      },
+      "V3_PhaseI_Plus_MultimodalAuthenticity": {
+        "oppo": 171,
+        "huggies": 6
+      },
+      "V4_Full_ConfidenceAware": {
+        "oppo": 27,
+        "huggies": 6
+      }
+    }
+  },
+  "artifacts": {
+    "table_csv": "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_table.csv",
+    "report_md": "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_report.md",
+    "report_json": "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_report.json",
+    "variant_brand_scores_csv": "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_variant_brand_scores.csv",
+    "topk_exposure_csv": "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_topk_exposure.csv",
+    "figures": [
+      "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_relevance.png",
+      "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_risk_exposure.png",
+      "D:\\clickstream\\phase 1\\modelsML\\phase2_eval\\reports\\experiment4_trust_distribution.png"
+    ]
+  }
+}

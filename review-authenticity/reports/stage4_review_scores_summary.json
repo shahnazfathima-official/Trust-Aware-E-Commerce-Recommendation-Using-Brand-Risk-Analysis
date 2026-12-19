@@ -1,0 +1,51 @@
+{
+  "rows_input": 701528,
+  "rows_deduplicated": 694252,
+  "duplicates_removed": 7276,
+  "review_risk": {
+    "mean": 0.2077,
+    "median": 0.2115,
+    "q90": 0.3898,
+    "q95": 0.5139,
+    "q99": 0.5139,
+    "high_risk_ge_0.5": 57244,
+    "high_risk_ge_threshold": 337770,
+    "threshold": 0.22
+  },
+  "review_confidence": {
+    "mean": 0.5749,
+    "median": 0.5568,
+    "q10": 0.2108,
+    "q90": 0.9743
+  },
+  "coverage": {
+    "has_text": 693818,
+    "has_image_raw": 58983,
+    "has_processed_image": 58532,
+    "c_rs_available": 694252,
+    "c_ir_available": 58532,
+    "c_ti_available": 3000,
+    "image_branch_active": 3000
+  },
+  "top_signal_counts": {
+    "consistent_low_risk": 599033,
+    "rating_sentiment_gap": 57514,
+    "text_authenticity": 37474,
+    "image_reuse": 226,
+    "low_text_image_match": 5
+  },
+  "modality_alpha_mean": {
+    "text": 0.3023,
+    "rating": 0.3402,
+    "consistency": 0.3573,
+    "image": 0.0002
+  },
+  "calibration_method": "isotonic",
+  "model_version": "phase2-model2-v1",
+  "output_path": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\data\\processed\\review_scores.csv",
+  "notes": [
+    "Exact duplicate raw records (same composite review_key) were deduplicated before scoring; review_id is then unique.",
+    "Missing images keep has_image=false, NaN c_ti/c_ir, and confidence is reduced via evidence coverage; no missing modality is imputed as suspicious.",
+    "The image branch is active only for the 3,000-review embedded sample; c_ti/c_ir columns are carried for evidence/flags and are zero-weighted in the YelpCHI-trained fusion head."
+  ]
+}

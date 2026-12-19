@@ -1,0 +1,61 @@
+{
+  "split": {
+    "train": 33022,
+    "val": 7077,
+    "test": 7077
+  },
+  "results": [
+    {
+      "model": "tfidf_word_linear_svc_calibrated",
+      "accuracy": 0.6954,
+      "precision": 0.2246,
+      "recall": 0.5304,
+      "f1": 0.3156,
+      "pr_auc": 0.2505,
+      "roc_auc": 0.6899,
+      "ece": 0.0139,
+      "brier": 0.1088,
+      "threshold": 0.15,
+      "description": "TF-IDF word(1,2), 50k feats, balanced LinearSVC + sigmoid calibration (cv=3)"
+    },
+    {
+      "model": "tfidf_word_logreg",
+      "accuracy": 0.7311,
+      "precision": 0.257,
+      "recall": 0.5454,
+      "f1": 0.3494,
+      "pr_auc": 0.2731,
+      "roc_auc": 0.7221,
+      "ece": 0.2315,
+      "brier": 0.1691,
+      "threshold": 0.47,
+      "description": "TF-IDF word(1,2), balanced LogisticRegression (liblinear)"
+    },
+    {
+      "model": "structured_vader_logreg",
+      "accuracy": 0.7539,
+      "precision": 0.2308,
+      "recall": 0.3682,
+      "f1": 0.2837,
+      "pr_auc": 0.2156,
+      "roc_auc": 0.6642,
+      "ece": 0.3405,
+      "brier": 0.2315,
+      "threshold": 0.57,
+      "description": "Structural + VADER + aspect features, LogReg"
+    },
+    {
+      "model": "tfidf_char_linear_svc_calibrated",
+      "accuracy": 0.756,
+      "precision": 0.2846,
+      "recall": 0.5571,
+      "f1": 0.3768,
+      "pr_auc": 0.3419,
+      "roc_auc": 0.7518,
+      "ece": 0.0145,
+      "brier": 0.1024,
+      "threshold": 0.17,
+      "description": "TF-IDF char_wb(3,5) + calibrated LinearSVC"
+    }
+  ]
+}

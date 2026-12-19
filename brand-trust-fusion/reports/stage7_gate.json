@@ -1,0 +1,20 @@
+{
+  "experiment2_row_count": 7,
+  "experiment2_models_complete": true,
+  "experiment2_eval_n": 66,
+  "experiment2_positives": 6,
+  "formula_row_present": true,
+  "learned_row_present": true,
+  "learned_oof_overlap_complete": true,
+  "formula_vs_learned_comparison_complete": true,
+  "selection_documented": true,
+  "brand_trust_phase2_schema_frozen": true,
+  "brand_trust_phase2_row_count": 1763,
+  "brand_trust_phase2_unique_brands": true,
+  "brand_trust_phase2_unchanged_by_stage7": true,
+  "experiment_log_updated": true,
+  "plots_generated": 7,
+  "plots_exist": true,
+  "gate_pass": true,
+  "failed_checks": []
+}

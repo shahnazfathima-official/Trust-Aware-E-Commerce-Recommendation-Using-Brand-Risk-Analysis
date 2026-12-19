@@ -1,0 +1,221 @@
+{
+  "stage": "Stage11_RecEvaluationAndDocs",
+  "generated_at_utc": "2026-12-19T07:00:19Z",
+  "gate_pass": true,
+  "checks": {
+    "experiment4_artifacts_exist": true,
+    "experiment4_table_schema_complete": true,
+    "experiment4_four_variants_complete": true,
+    "experiment4_metrics_finite_and_in_range": "True",
+    "experiment4_json_csv_consistent": true,
+    "experiment4_baseline_reproduced": true,
+    "experiment4_baseline_table_matches_phase1": true,
+    "experiment4_ablation_definitions_distinct": true,
+    "experiment4_relevance_and_risk_separate": true,
+    "experiment4_report_mentions_variants_limitations": true,
+    "experiment4_figures_readable": true,
+    "experiment4_audit_tables_present": true,
+    "experiment1_report_and_table_present": true,
+    "experiment2_report_and_table_present": true,
+    "experiment3_report_and_table_present": true,
+    "experiment4_report_and_table_present": true,
+    "experiment_log_present": true,
+    "all_four_experiments_in_log": true,
+    "experiment_log_no_duplicate_keys": true,
+    "experiment4_four_variants_logged": true,
+    "experiment1_reviewauthenticity_metrics_documented": true,
+    "experiment2_brandtrust_metrics_documented": true,
+    "experiment3_missingdatarobustness_metrics_documented": true,
+    "experiment4_recommendationperformance_metrics_documented": true,
+    "limitations_proxy_labels_stated": true,
+    "limitations_coverage_stated": true,
+    "limitations_dataset_mismatch_stated": true,
+    "limitations_verified_purchase_not_label": true,
+    "technical_doc_phase2_section_present": true,
+    "technical_doc_architecture_section": true,
+    "technical_doc_data_contracts_section": true,
+    "technical_doc_results_section": true,
+    "technical_doc_limitations_section": true,
+    "technical_doc_all_four_experiments": true,
+    "technical_doc_limitations_terms": true,
+    "technical_doc_crossrefs_plan_stages_readme": true,
+    "root_readme_present": true,
+    "root_readme_crossrefs_docs": true,
+    "root_readme_mentions_key_limitations": true,
+    "plan_crossrefs_techdoc_readme_stages": true,
+    "stages_crossrefs_techdoc_readme_plan": true,
+    "stages_stage11_evidence_linked": true,
+    "phase2_trust_table_frozen_hash": true,
+    "phase2_trust_table_shape_and_counts": true,
+    "phase2_trust_penalty_matches_band": true,
+    "phase1_protected_code_unchanged": true,
+    "phase1_protected_dirs_no_untracked_code": true,
+    "phase1_validation_runs": true,
+    "phase1_validation_at_baseline": true,
+    "phase1_validation_only_known_failures": true,
+    "backend_smoke_runs": true,
+    "backend_smoke_all_pass": true,
+    "stage10_ui_gate_pass": true
+  },
+  "failed_checks": [],
+  "checks_passed": 53,
+  "checks_total": 53,
+  "details": {
+    "experiment4": {
+      "files_exist": true,
+      "n_rows": 4,
+      "variant_ids": [
+        "V1_PhaseI_Baseline",
+        "V2_PhaseI_Plus_ReviewTrust",
+        "V3_PhaseI_Plus_MultimodalAuthenticity",
+        "V4_Full_ConfidenceAware"
+      ],
+      "missing_md_terms": [],
+      "figures": {
+        "experiment4_relevance.png": {
+          "exists": true,
+          "bytes": 199793,
+          "dimensions": [
+            4500,
+            1380
+          ],
+          "ok": true
+        },
+        "experiment4_risk_exposure.png": {
+          "exists": true,
+          "bytes": 152189,
+          "dimensions": [
+            3600,
+            1380
+          ],
+          "ok": true
+        },
+        "experiment4_trust_distribution.png": {
+          "exists": true,
+          "bytes": 165016,
+          "dimensions": [
+            3600,
+            1380
+          ],
+          "ok": true
+        }
+      },
+      "baseline_verification": {
+        "saved_phase1_topk_matches": true,
+        "saved_phase1_topk_mismatches": 0,
+        "baseline_NDCG@10_recomputed": 0.6077958563883006,
+        "baseline_NDCG@10_saved_phase1": 0.6077958563883006,
+        "baseline_NDCG@10_plan_reference": 0.6077958563883006,
+        "baseline_NDCG@10_matches_saved": true,
+        "baseline_NDCG@10_matches_plan": true,
+        "baseline_Recall@10_recomputed": 0.941,
+        "baseline_Recall@10_saved_phase1": 0.941,
+        "baseline_Precision@10_recomputed": 0.09559999999999999,
+        "baseline_Precision@10_saved_phase1": 0.0955999999999999,
+        "baseline_HighRiskExposure@10_recomputed": 0.0,
+        "baseline_HighRiskExposure@10_saved_phase1": 0.0,
+        "baseline_rows": 10000
+      }
+    },
+    "all_experiments": {
+      "experiment1": {
+        "report": "review-authenticity/reports/stage4_summary.md",
+        "report_bytes": 4004,
+        "table": "phase2_eval/reports/experiment1_ablation.csv",
+        "table_bytes": 3439
+      },
+      "experiment2": {
+        "report": "brand-trust-fusion/reports/stage7_ablation_report.md",
+        "report_bytes": 9587,
+        "table": "brand-trust-fusion/reports/stage7_experiment2_table.csv",
+        "table_bytes": 2899
+      },
+      "experiment3": {
+        "report": "brand-trust-fusion/reports/robustness_report.md",
+        "report_bytes": 12287,
+        "table": "brand-trust-fusion/reports/robustness_experiment3_table.csv",
+        "table_bytes": 4668
+      },
+      "experiment4": {
+        "report": "phase2_eval/reports/experiment4_report.md",
+        "report_bytes": 12379,
+        "table": "phase2_eval/reports/experiment4_table.csv",
+        "table_bytes": 3301
+      },
+      "experiment_log_rows": 41,
+      "experiment_counts": {
+        "Experiment1_ReviewAuthenticity": 13,
+        "Experiment2_BrandTrust": 11,
+        "Experiment3_MissingDataRobustness": 7,
+        "Integration_BackendTrustResolution": 4,
+        "Experiment4_RecommendationPerformance": 4,
+        "Integration_DashboardTrustUI": 2
+      },
+      "missing_experiments": []
+    },
+    "documentation": {
+      "tech_doc_bytes": 87120,
+      "readme_bytes": 8008,
+      "plan_bytes": 17762,
+      "stages_bytes": 17132
+    },
+    "frozen_protected": {
+      "phase2_trust_sha256_prefix": "6e815c457990a4cd",
+      "phase2_shape": [
+        1763,
+        16
+      ],
+      "phase2_scored": 868,
+      "phase2_fallback": 895,
+      "changed_protected_files": [],
+      "untracked_protected_files": []
+    },
+    "phase1_validation": {
+      "exit_code": 0,
+      "total": 73,
+      "passed": 71,
+      "failed": 2,
+      "failures": [
+        {
+          "phase": "Phase 3",
+          "test": "Pipeline Exit Code",
+          "key": "Phase 3 Pipeline Exit Code",
+          "details": "[Errno 2] No such file or directory: 'D:\\\\clickstream\\\\phase 1\\\\modelsML\\\\2019-Oct.csv'"
+        },
+        {
+          "phase": "Phase 4",
+          "test": "Config Path Resolution",
+          "key": "Phase 4 Config Path Resolution",
+          "details": "D:\\clickstream\\phase 1\\modelsML\\2019-Oct.csv"
+        }
+      ],
+      "stdout_tail": [
+        "",
+        "===========================================================================",
+        "TEST SUITE EXECUTION COMPLETED",
+        "Total Checks: 73 | Passed: 71 | Failed: 2 | Warnings: 0",
+        "Total Duration: 4.93s",
+        "==========================================================================="
+      ]
+    },
+    "backend_smoke": {
+      "exit_code": 0,
+      "summary": "STAGE 9 SMOKE: 44/44 passed, 0 failed",
+      "passed": 44,
+      "total": 44,
+      "failed": 0,
+      "failures": []
+    },
+    "stage10_ui_gate": {
+      "exit_code": 0,
+      "gate_pass": true,
+      "checks_passed": 45,
+      "checks_total": 45,
+      "failed_checks": []
+    }
+  },
+  "git": {
+    "head_before_commit": "5b1b91e",
+    "expected_tag": "phase2-complete"
+  }
+}

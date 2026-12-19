@@ -1,0 +1,71 @@
+{
+  "calibration_method": "isotonic",
+  "candidates_val_cal": {
+    "raw": {
+      "accuracy": 0.6714,
+      "precision": 0.2585,
+      "recall": 0.7949,
+      "f1": 0.3901,
+      "pr_auc": 0.4258,
+      "roc_auc": 0.815,
+      "ece": 0.2582,
+      "brier": 0.1887
+    },
+    "isotonic": {
+      "accuracy": 0.876,
+      "precision": 0.6014,
+      "recall": 0.1838,
+      "f1": 0.2815,
+      "pr_auc": 0.4155,
+      "roc_auc": 0.8194,
+      "ece": 0.0,
+      "brier": 0.0931
+    },
+    "platt": {
+      "accuracy": 0.8751,
+      "precision": 0.6354,
+      "recall": 0.1303,
+      "f1": 0.2163,
+      "pr_auc": 0.4258,
+      "roc_auc": 0.815,
+      "ece": 0.0056,
+      "brier": 0.0944
+    }
+  },
+  "threshold_calibrated": 0.22,
+  "threshold_raw": 0.66,
+  "val_cal_f1_calibrated": 0.4461,
+  "test_before_calibration": {
+    "accuracy": 0.8107,
+    "precision": 0.3609,
+    "recall": 0.5582,
+    "f1": 0.4384,
+    "pr_auc": 0.4154,
+    "roc_auc": 0.8147,
+    "ece": 0.2623,
+    "brier": 0.1912
+  },
+  "test_after_calibration": {
+    "accuracy": 0.8095,
+    "precision": 0.3599,
+    "recall": 0.5635,
+    "f1": 0.4393,
+    "pr_auc": 0.3914,
+    "roc_auc": 0.8127,
+    "ece": 0.0037,
+    "brier": 0.0951
+  },
+  "ece_before": 0.2623,
+  "ece_after": 0.0037,
+  "brier_before": 0.1912,
+  "brier_after": 0.0951,
+  "ece_improvement": 0.2586,
+  "brier_improvement": 0.0961,
+  "platt_coef": {
+    "a": 0.9930337385761779,
+    "b": -1.9083722267847096
+  },
+  "n_val_cal": 3539,
+  "n_test": 7077,
+  "calibrator_path": "D:\\clickstream\\phase 1\\modelsML\\review-authenticity\\models\\review_calibrator.pkl"
+}

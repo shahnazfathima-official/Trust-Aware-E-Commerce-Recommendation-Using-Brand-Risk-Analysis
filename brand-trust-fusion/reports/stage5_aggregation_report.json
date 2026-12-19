@@ -1,0 +1,213 @@
+{
+  "output_path": "D:\\clickstream\\phase 1\\modelsML\\brand-trust-fusion\\data\\processed\\brand_review_evidence.csv",
+  "rows": 1746,
+  "columns": [
+    "brand_norm",
+    "amazon_brand",
+    "match_confidence",
+    "n_reviews",
+    "n_with_image",
+    "review_risk_avg",
+    "review_risk_weighted",
+    "pct_high_risk_reviews",
+    "pos_ratio",
+    "neg_ratio",
+    "neu_ratio",
+    "avg_sentiment",
+    "rating_mean",
+    "rating_var",
+    "pct_1star",
+    "pct_5star",
+    "review_burst_score",
+    "review_similarity_avg",
+    "verified_purchase_ratio",
+    "reviewer_concentration",
+    "evidence_quality_q",
+    "data_completeness",
+    "match_method",
+    "match_status",
+    "verified_manual"
+  ],
+  "additive_flag_columns": [
+    "match_method",
+    "match_status",
+    "verified_manual"
+  ],
+  "matched_brand_count": 169,
+  "match_status_counts": {
+    "unmatched": 1481,
+    "matched": 169,
+    "manual_review_required": 96
+  },
+  "match_method_counts": {
+    "unmatched": 1481,
+    "exact": 169,
+    "fuzzy_suggested": 96
+  },
+  "high_risk_threshold": 0.6,
+  "burst_window_days": 7,
+  "definitions": {
+    "review_risk_avg": "simple mean of Stage 4 calibrated review_risk over matched reviews",
+    "review_risk_weighted": "sum(review_confidence * review_risk) / sum(review_confidence) (NaN if total confidence is 0)",
+    "pct_high_risk_reviews": "share of matched reviews with calibrated review_risk >= 0.6",
+    "review_burst_score": "max share of reviews in any trailing 7-day window (NaN for n<2 or missing times)",
+    "review_similarity_avg": "mean off-diagonal TF-IDF (1-2 gram) cosine similarity between reviews of the same brand (NaN for n<2)",
+    "reviewer_concentration": "largest single-reviewer share of the brand's reviews",
+    "evidence_quality_q": "mean Stage 4 review_confidence of contributing reviews (0.0 for no accepted reviews)",
+    "data_completeness": "mean of 4 availability blocks: reviews present, risk/sentiment/rating non-null, behaviour features non-null, image evidence present (0.0 for no accepted reviews)",
+    "match_status": "matched = exact auto-accepted or manually verified; manual_review_required = fuzzy suggestion awaiting verification; unmatched = no accepted link"
+  },
+  "matched_distributions": {
+    "review_risk_avg": {
+      "mean": 0.2087,
+      "median": 0.206,
+      "q10": 0.0958,
+      "q90": 0.3312,
+      "min": 0.0,
+      "max": 0.5139
+    },
+    "review_risk_weighted": {
+      "mean": 0.1501,
+      "median": 0.1376,
+      "q10": 0.0425,
+      "q90": 0.2643
+    },
+    "pct_high_risk_reviews": {
+      "mean": 0.0041,
+      "brands_gt_0": 25
+    },
+    "n_reviews": {
+      "median": 6.0,
+      "min": 1,
+      "max": 2939,
+      "q90": 140.2000000000001
+    },
+    "pct_brands_with_image": 38.46,
+    "pct_brands_with_multiple_reviews": 81.66,
+    "pct_brands_reviewer_concentration_ge_0.5_and_ge5_reviews": 0.0
+  },
+  "validation": {
+    "one_row_per_rees46_brand": true,
+    "matched_brand_count": 169,
+    "exact_auto_accepted": 169,
+    "manual_verified_matched": 0,
+    "fuzzy_manual_review_flagged": 96,
+    "unmatched_flagged": 1481,
+    "all_matched_have_reviews": true,
+    "unmatched_zero_reviews": true,
+    "unmatched_metrics_nan": true,
+    "unmatched_quality_zero": true,
+    "unknown_brand_not_joined": true,
+    "matched_reviews_sum": 11828,
+    "scores_matched_reviews": 11828,
+    "matched_reviews_complete": true,
+    "duplicate_brand_rows": 0,
+    "weighted_risk_nan_brands": 2,
+    "similarity_nan_brands": 31,
+    "burst_nan_brands": 31,
+    "pass": true
+  },
+  "matched_vs_unmatched": {
+    "matched": {
+      "n_brands": 169,
+      "n_reviews_total": 11828,
+      "brands_with_reviews": 169,
+      "brands_with_image": 65,
+      "mean_reviews_per_brand": 69.988,
+      "evidence_quality_q_mean": 0.5687,
+      "data_completeness_mean": 0.8003
+    },
+    "manual_review_required": {
+      "n_brands": 96,
+      "n_reviews_total": 0,
+      "brands_with_reviews": 0,
+      "brands_with_image": 0,
+      "mean_reviews_per_brand": 0.0,
+      "evidence_quality_q_mean": 0.0,
+      "data_completeness_mean": 0.0
+    },
+    "unmatched": {
+      "n_brands": 1481,
+      "n_reviews_total": 0,
+      "brands_with_reviews": 0,
+      "brands_with_image": 0,
+      "mean_reviews_per_brand": 0.0,
+      "evidence_quality_q_mean": 0.0,
+      "data_completeness_mean": 0.0
+    }
+  },
+  "top5_brands_by_weighted_risk": [
+    {
+      "brand_norm": "mantra",
+      "amazon_brand": "MANTRA",
+      "n_reviews": 1,
+      "review_risk_weighted": 0.5139,
+      "evidence_quality_q": 0.0265
+    },
+    {
+      "brand_norm": "pampers",
+      "amazon_brand": "Pampers",
+      "n_reviews": 5,
+      "review_risk_weighted": 0.4854,
+      "evidence_quality_q": 0.4078
+    },
+    {
+      "brand_norm": "avalon",
+      "amazon_brand": "Avalon Products",
+      "n_reviews": 2,
+      "review_risk_weighted": 0.389,
+      "evidence_quality_q": 0.2159
+    },
+    {
+      "brand_norm": "inhouse",
+      "amazon_brand": "Inhouse",
+      "n_reviews": 1,
+      "review_risk_weighted": 0.3882,
+      "evidence_quality_q": 0.2175
+    },
+    {
+      "brand_norm": "lanvin",
+      "amazon_brand": "LANVIN",
+      "n_reviews": 1,
+      "review_risk_weighted": 0.3882,
+      "evidence_quality_q": 0.2108
+    }
+  ],
+  "bottom5_brands_by_weighted_risk": [
+    {
+      "brand_norm": "nissan",
+      "amazon_brand": "Nissan",
+      "n_reviews": 1,
+      "review_risk_weighted": 0.0,
+      "evidence_quality_q": 0.959
+    },
+    {
+      "brand_norm": "nakamichi",
+      "amazon_brand": "Nakamichi",
+      "n_reviews": 1,
+      "review_risk_weighted": 0.0,
+      "evidence_quality_q": 0.9825
+    },
+    {
+      "brand_norm": "viking",
+      "amazon_brand": "Viking",
+      "n_reviews": 1,
+      "review_risk_weighted": 0.0,
+      "evidence_quality_q": 0.9825
+    },
+    {
+      "brand_norm": "ambition",
+      "amazon_brand": "Ambition",
+      "n_reviews": 1,
+      "review_risk_weighted": NaN,
+      "evidence_quality_q": 0.0
+    },
+    {
+      "brand_norm": "elan",
+      "amazon_brand": "ELAN",
+      "n_reviews": 1,
+      "review_risk_weighted": NaN,
+      "evidence_quality_q": 0.0
+    }
+  ]
+}

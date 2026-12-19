@@ -1,0 +1,384 @@
+{
+  "output_path": "D:\\clickstream\\phase 1\\modelsML\\brand-trust-fusion\\data\\processed\\brand_trust_phase2.csv",
+  "model_version": "phase2-model1-v1",
+  "rows": 1763,
+  "scoring_status_counts": {
+    "fallback": 895,
+    "phase2_scored": 868
+  },
+  "risk_level_counts": {
+    "Medium": 954,
+    "Low": 802,
+    "High": 7
+  },
+  "scored_risk_level_counts": {
+    "Low": 802,
+    "Medium": 59,
+    "High": 7
+  },
+  "fallback_risk_level_counts": {
+    "Medium": 895
+  },
+  "trust_distribution_all": {
+    "n": 1763,
+    "mean": 0.7969,
+    "median": 0.75,
+    "q10": 0.75,
+    "q90": 0.9419,
+    "min": 0.1664,
+    "max": 0.9919
+  },
+  "trust_distribution_scored": {
+    "n": 868,
+    "mean": 0.8452,
+    "median": 0.8798,
+    "q10": 0.6925,
+    "q90": 0.9573,
+    "min": 0.1664,
+    "max": 0.9919
+  },
+  "confidence_distribution_all": {
+    "n": 1763,
+    "mean": 0.1315,
+    "median": 0.0,
+    "q10": 0.0,
+    "q90": 0.2494,
+    "min": 0.0,
+    "max": 0.9275
+  },
+  "confidence_distribution_scored": {
+    "n": 868,
+    "mean": 0.2672,
+    "median": 0.2443,
+    "q10": 0.2109,
+    "q90": 0.3821,
+    "min": 0.0455,
+    "max": 0.9275
+  },
+  "evidence_coverage_distribution_scored": {
+    "n": 868,
+    "mean": 0.3664,
+    "median": 0.25,
+    "q10": 0.25,
+    "q90": 0.75,
+    "min": 0.25,
+    "max": 1.0
+  },
+  "group_summary": {
+    "behavior_and_review": {
+      "n_brands": 66,
+      "trust": {
+        "n": 66,
+        "mean": 0.8108,
+        "median": 0.8315,
+        "q10": 0.7168,
+        "q90": 0.9052,
+        "min": 0.3825,
+        "max": 0.9581
+      },
+      "confidence": {
+        "n": 66,
+        "mean": 0.5025,
+        "median": 0.4304,
+        "q10": 0.3033,
+        "q90": 0.8111,
+        "min": 0.2727,
+        "max": 0.9275
+      },
+      "evidence_coverage": {
+        "n": 66,
+        "mean": 1.0,
+        "median": 1.0,
+        "q10": 1.0,
+        "q90": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "mean_review_risk": 0.1702,
+      "mean_sentiment_risk": 0.2421,
+      "mean_behavior_risk": 0.1768,
+      "mean_reputation_risk": 0.2233,
+      "risk_level_counts": {
+        "Low": 61,
+        "Medium": 5
+      },
+      "low_confidence_pct": 27.27
+    },
+    "behavior_only": {
+      "n_brands": 699,
+      "trust": {
+        "n": 699,
+        "mean": 0.8566,
+        "median": 0.8979,
+        "q10": 0.6969,
+        "q90": 0.9616,
+        "min": 0.1664,
+        "max": 0.9919
+      },
+      "confidence": {
+        "n": 699,
+        "mean": 0.2372,
+        "median": 0.2429,
+        "q10": 0.216,
+        "q90": 0.2493,
+        "min": 0.2,
+        "max": 0.25
+      },
+      "evidence_coverage": {
+        "n": 699,
+        "mean": 0.25,
+        "median": 0.25,
+        "q10": 0.25,
+        "q90": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "mean_review_risk": null,
+      "mean_sentiment_risk": null,
+      "mean_behavior_risk": 0.1434,
+      "mean_reputation_risk": null,
+      "risk_level_counts": {
+        "Low": 650,
+        "Medium": 45,
+        "High": 4
+      },
+      "low_confidence_pct": 100.0
+    },
+    "fallback": {
+      "n_brands": 895,
+      "trust": {
+        "n": 895,
+        "mean": 0.75,
+        "median": 0.75,
+        "q10": 0.75,
+        "q90": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "confidence": {
+        "n": 895,
+        "mean": 0.0,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "evidence_coverage": {
+        "n": 895,
+        "mean": 0.0,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mean_review_risk": null,
+      "mean_sentiment_risk": null,
+      "mean_behavior_risk": null,
+      "mean_reputation_risk": null,
+      "risk_level_counts": {
+        "Medium": 895
+      },
+      "low_confidence_pct": 100.0
+    },
+    "review_only": {
+      "n_brands": 103,
+      "trust": {
+        "n": 103,
+        "mean": 0.7904,
+        "median": 0.8299,
+        "q10": 0.6492,
+        "q90": 0.9292,
+        "min": 0.25,
+        "max": 0.9609
+      },
+      "confidence": {
+        "n": 103,
+        "mean": 0.32,
+        "median": 0.2876,
+        "q10": 0.0609,
+        "q90": 0.599,
+        "min": 0.0455,
+        "max": 0.6695
+      },
+      "evidence_coverage": {
+        "n": 103,
+        "mean": 0.75,
+        "median": 0.75,
+        "q10": 0.75,
+        "q90": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "mean_review_risk": 0.144,
+      "mean_sentiment_risk": 0.2367,
+      "mean_behavior_risk": null,
+      "mean_reputation_risk": 0.2223,
+      "risk_level_counts": {
+        "Low": 91,
+        "Medium": 9,
+        "High": 3
+      },
+      "low_confidence_pct": 56.31
+    }
+  },
+  "signal_distributions_scored": {
+    "review_risk": {
+      "n": 169,
+      "mean": 0.1542,
+      "median": 0.1379,
+      "q10": 0.0437,
+      "q90": 0.2754,
+      "min": 0.0,
+      "max": 0.5139
+    },
+    "sentiment_risk": {
+      "n": 169,
+      "mean": 0.2388,
+      "median": 0.2214,
+      "q10": 0.0691,
+      "q90": 0.4597,
+      "min": 0.0036,
+      "max": 0.8548
+    },
+    "behavior_risk": {
+      "n": 765,
+      "mean": 0.1463,
+      "median": 0.1033,
+      "q10": 0.0391,
+      "q90": 0.305,
+      "min": 0.0081,
+      "max": 0.8336
+    },
+    "reputation_risk": {
+      "n": 169,
+      "mean": 0.2227,
+      "median": 0.1841,
+      "q10": 0.0,
+      "q90": 0.5,
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "experiment2_stage6_rows": [
+    {
+      "accuracy": 0.1061,
+      "precision": 0.0794,
+      "recall": 0.8333,
+      "f1": 0.1449,
+      "pr_auc": 0.0799,
+      "roc_auc": 0.3972,
+      "ece": 0.7009,
+      "brier": 0.6099,
+      "model": "Rating_Only_BrandScore",
+      "spearman_vs_phase1_trust": 0.1399,
+      "mean_evidence_coverage": 0.25,
+      "mean_confidence": null,
+      "mean_trust": 0.2233,
+      "median_trust": 0.1729
+    },
+    {
+      "accuracy": 0.7727,
+      "precision": 0.1538,
+      "recall": 0.3333,
+      "f1": 0.2105,
+      "pr_auc": 0.1837,
+      "roc_auc": 0.6778,
+      "ece": 0.1605,
+      "brier": 0.1242,
+      "model": "Sentiment_Only_BrandScore",
+      "spearman_vs_phase1_trust": -0.0176,
+      "mean_evidence_coverage": 0.25,
+      "mean_confidence": null,
+      "mean_trust": 0.7579,
+      "median_trust": 0.7757
+    },
+    {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "ece": 0.1436,
+      "brier": 0.0416,
+      "model": "Phase1_Behavioural_Trust",
+      "spearman_vs_phase1_trust": 1.0,
+      "mean_evidence_coverage": 0.25,
+      "mean_confidence": null,
+      "mean_trust": 0.8232,
+      "median_trust": 0.8728
+    },
+    {
+      "accuracy": 0.9848,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091,
+      "pr_auc": 0.9167,
+      "roc_auc": 0.9833,
+      "ece": 0.1747,
+      "brier": 0.0624,
+      "model": "Formula_ConfidenceAware_Fusion_v1",
+      "spearman_vs_phase1_trust": 0.6712,
+      "mean_evidence_coverage": 1.0,
+      "mean_confidence": 0.5025,
+      "mean_trust": 0.8108,
+      "median_trust": 0.8315
+    }
+  ],
+  "experiment2_protocol": {
+    "eval_subset": "66 brands with both Phase I behavioral record and matched Stage-5 review evidence",
+    "target": "Phase I elevated behavioral risk (Phase I risk_level Medium/High = trust <= 0.67), 6 positives",
+    "threshold": 0.32999999999999996,
+    "caveat": "No independent Phase II brand-trust ground truth exists. This is agreement with Phase I behavioral risk; behavioral/formula variants include Phase I signal, so it is not an independent validation."
+  },
+  "formula_params_path": "D:\\clickstream\\phase 1\\modelsML\\brand-trust-fusion\\models\\formula_fusion_params.json",
+  "validation": {
+    "schema_exact": true,
+    "row_count": 1763,
+    "unique_brands": true,
+    "phase1_brands_covered": 765,
+    "matched_review_brands_covered": 169,
+    "all_phase1_brands_present": true,
+    "scoring_status_counts": {
+      "fallback": 895,
+      "phase2_scored": 868
+    },
+    "phase2_scored_count": 868,
+    "fallback_count": 895,
+    "scored_equals_expected_union": true,
+    "trust_in_0_1": true,
+    "confidence_in_0_1": true,
+    "no_missing_core_fields": true,
+    "trust_confidence_distinct": true,
+    "trust_confidence_corr": 0.3455,
+    "risk_level_counts": {
+      "Medium": 954,
+      "Low": 802,
+      "High": 7
+    },
+    "trust_category_counts": {
+      "Insufficient Evidence": 895,
+      "High Trust": 802,
+      "Medium Trust": 59,
+      "Low Trust": 7
+    },
+    "penalty_matches_risk_level": true,
+    "risk_thresholds_consistent": true,
+    "suspiciousness_equals_1_minus_trust": true,
+    "component_json_parses": true,
+    "confidence_full_evidence": 0.5025,
+    "confidence_behavior_only": 0.2372,
+    "confidence_review_only": 0.32,
+    "confidence_fallback": 0.0,
+    "confidence_drops_for_low_evidence": true,
+    "fallback_preserved": true,
+    "fallback_core_signals_nan": true,
+    "behavior_only_trust_matches_phase1_max_abs_diff": 5e-05,
+    "behavior_only_trust_preserved": true,
+    "gate_pass": true,
+    "failed_checks": []
+  },
+  "elapsed_s": 2.1
+}

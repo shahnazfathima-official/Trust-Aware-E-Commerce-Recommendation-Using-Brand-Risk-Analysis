@@ -1,0 +1,25 @@
+{
+  "image_branch": {
+    "image_reliability_r_img": 0.10862490577138773,
+    "image_only_oof_metrics": {
+      "accuracy": 0.4603,
+      "precision": 0.1513,
+      "recall": 0.6675,
+      "f1": 0.2466,
+      "pr_auc": 0.1512,
+      "roc_auc": 0.5543,
+      "ece": 0.0011,
+      "brier": 0.1145
+    },
+    "proxy_ablation_models": [
+      "Image_Only_EfficientNet_B0_ProxyLabels",
+      "Text_Image_Fusion_ProxyLabels",
+      "Text_Image_Rating_Fusion_ProxyLabels"
+    ]
+  },
+  "fusion": {
+    "best_epoch": 9,
+    "val_select_pr_auc": 0.38817537197564
+  },
+  "elapsed_s": 29.7
+}

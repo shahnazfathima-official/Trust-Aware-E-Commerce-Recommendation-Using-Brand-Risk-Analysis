@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,f1,pr_auc,roc_auc,ece,brier,spearman_vs_phase1_trust,spearman_risk_vs_phase1_suspiciousness,mean_evidence_coverage,mean_trust,median_trust,n_eval,n_positive,threshold
+Phase1_Behavioural_Trust,1.0,1.0,1.0,1.0,1.0,1.0,0.1254,0.0375,1.0,1.0,0.25,0.8537,0.8967,765,55,0.33
+Formula_ConfidenceAware_Fusion_v1,0.9987,1.0,0.9818,0.9908,0.9899,0.9983,0.128,0.0393,0.9701,0.9701,0.3147,0.8526,0.8893,765,55,0.33
+Learned_LightGBM_Fusion_v1,0.9974,0.9818,0.9818,0.9818,0.9993,0.9999,0.0046,0.0022,0.4715,0.4715,0.3147,0.9276,1.0,765,55,0.33
