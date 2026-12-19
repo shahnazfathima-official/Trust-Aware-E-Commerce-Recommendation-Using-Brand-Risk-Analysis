@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="saw">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d5deea"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="520" cy="80" r="105" fill="#93c5fd" opacity="0.20"/>
+  <circle cx="85" cy="370" r="95" fill="#a7f3d0" opacity="0.22"/>
+  <ellipse cx="300" cy="382" rx="175" ry="17" fill="#0f172a" opacity="0.10"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 235 L455 235 L410 335 L185 335 Z" fill="url(#metal)" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="205" y1="335" x2="195" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="229" y1="335" x2="219" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="253" y1="335" x2="243" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="277" y1="335" x2="267" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="301" y1="335" x2="291" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="325" y1="335" x2="315" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="349" y1="335" x2="339" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="373" y1="335" x2="363" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="397" y1="335" x2="387" y2="362" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M185 235 L145 180 C195 145 270 160 300 195 L275 235 Z" fill="url(#sky)" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="232" cy="205" r="12" fill="url(#dark)" stroke="#1e293b" stroke-width="5"/>
+    <path d="M265 255 L390 255" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="lamp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d5deea"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="520" cy="80" r="105" fill="#93c5fd" opacity="0.20"/>
+  <circle cx="85" cy="370" r="95" fill="#a7f3d0" opacity="0.22"/>
+  <ellipse cx="300" cy="382" rx="175" ry="17" fill="#0f172a" opacity="0.10"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="235,105 365,105 410,215 190,215" fill="url(#gold)" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="280" y="215" width="40" height="120" rx="10" fill="#64748b" stroke="#1e293b" stroke-width="5"/>
+    <ellipse cx="300" cy="345" rx="95" ry="20" fill="url(#dark)" stroke="#1e293b" stroke-width="5"/>
+    <line x1="300" y1="105" x2="300" y2="88" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+    <line x1="209.89327512821092" y1="206.90659200138492" x2="185.31871379954114" y2="189.69929891085354" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="253.51199120852309" y1="170.3061434259685" x2="240.83344335630213" y2="143.11690981486896" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="300.0" y1="160.0" x2="300.0" y2="130.0" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="346.48800879147694" y1="170.30614342596851" x2="359.16655664369796" y2="143.11690981486902" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="390.1067248717891" y1="206.9065920013849" x2="414.6812862004588" y2="189.69929891085349" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <ellipse cx="300" cy="240" rx="80" ry="18" fill="#fef3c7" stroke="none" stroke-width="0" opacity="0.55"/>
+  </g>
+</svg>

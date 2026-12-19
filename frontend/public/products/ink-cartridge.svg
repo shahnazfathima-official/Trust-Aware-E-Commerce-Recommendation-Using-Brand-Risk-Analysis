@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="ink cartridge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d5deea"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="520" cy="80" r="105" fill="#93c5fd" opacity="0.20"/>
+  <circle cx="85" cy="370" r="95" fill="#a7f3d0" opacity="0.22"/>
+  <ellipse cx="300" cy="382" rx="175" ry="17" fill="#0f172a" opacity="0.10"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="200" y="165" width="200" height="185" rx="22" fill="url(#dark)" stroke="#1e293b" stroke-width="5"/>
+    <rect x="180" y="195" width="45" height="95" rx="12" fill="#334155" stroke="#1e293b" stroke-width="5"/>
+    <rect x="215" y="195" width="170" height="105" rx="12" fill="#111827" stroke="#1e293b" stroke-width="5"/>
+    <rect x="235" y="220" width="130" height="16" rx="6" fill="#334155" stroke="none" stroke-width="0"/>
+    <circle cx="250" cy="305" r="14" fill="#f87171" stroke="none" stroke-width="0"/>
+    <circle cx="285" cy="305" r="14" fill="#60a5fa" stroke="none" stroke-width="0"/>
+    <circle cx="320" cy="305" r="14" fill="#fbbf24" stroke="none" stroke-width="0"/>
+    <rect x="230" y="140" width="140" height="38" rx="12" fill="url(#metal)" stroke="#1e293b" stroke-width="5"/>
+    <rect x="252" y="120" width="96" height="26" rx="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="5"/>
+  </g>
+</svg>

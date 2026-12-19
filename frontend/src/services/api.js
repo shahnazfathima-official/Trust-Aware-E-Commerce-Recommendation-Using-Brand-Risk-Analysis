@@ -22,7 +22,7 @@ export const MOCK_PRODUCTS = [
     price: 149.99,
     rating: 4.7,
     reviews_count: 142,
-    image_url: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/printer.svg",
     popularity_score: 0.85,
     specs: {
       "Brand": "Epson",
@@ -41,7 +41,7 @@ export const MOCK_PRODUCTS = [
     price: 139.99,
     rating: 4.8,
     reviews_count: 98,
-    image_url: "https://images.unsplash.com/photo-1589330694653-dad6d3240a2b?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/printer.svg",
     popularity_score: 0.78,
     specs: {
       "Brand": "Xerox",
@@ -60,7 +60,7 @@ export const MOCK_PRODUCTS = [
     price: 129.99,
     rating: 4.6,
     reviews_count: 115,
-    image_url: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/printer.svg",
     popularity_score: 0.82,
     specs: {
       "Brand": "Canon",
@@ -78,7 +78,7 @@ export const MOCK_PRODUCTS = [
     price: 179.99,
     rating: 4.3,
     reviews_count: 73,
-    image_url: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/printer.svg",
     popularity_score: 0.91,
     specs: {
       "Brand": "HP",
@@ -96,7 +96,7 @@ export const MOCK_PRODUCTS = [
     price: 219.99,
     rating: 4.5,
     reviews_count: 320,
-    image_url: "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/smartphone.svg",
     popularity_score: 0.99,
     specs: {
       "Brand": "Samsung",
@@ -114,7 +114,7 @@ export const MOCK_PRODUCTS = [
     price: 169.99,
     rating: 4.7,
     reviews_count: 284,
-    image_url: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/smartphone.svg",
     popularity_score: 0.95,
     specs: {
       "Brand": "Xiaomi",
@@ -132,7 +132,7 @@ export const MOCK_PRODUCTS = [
     price: 699.00,
     rating: 4.9,
     reviews_count: 512,
-    image_url: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/smartphone.svg",
     popularity_score: 0.98,
     specs: {
       "Brand": "Apple",
@@ -150,7 +150,7 @@ export const MOCK_PRODUCTS = [
     price: 24.99,
     rating: 4.4,
     reviews_count: 89,
-    image_url: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/earbuds.svg",
     popularity_score: 0.65,
     specs: {
       "Brand": "Xiaomi",
@@ -167,7 +167,7 @@ export const MOCK_PRODUCTS = [
     price: 279.99,
     rating: 4.9,
     reviews_count: 215,
-    image_url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/headphones.svg",
     popularity_score: 0.88,
     specs: {
       "Brand": "Sony",
@@ -185,7 +185,7 @@ export const MOCK_PRODUCTS = [
     price: 102.94,
     rating: 4.5,
     reviews_count: 64,
-    image_url: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/water-heater.svg",
     popularity_score: 0.42,
     specs: {
       "Brand": "Electrolux",
@@ -203,7 +203,7 @@ export const MOCK_PRODUCTS = [
     price: 34.99,
     rating: 4.8,
     reviews_count: 76,
-    image_url: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/wooden-activity-toy.svg",
     popularity_score: 0.35,
     specs: {
       "Brand": "Simba",
@@ -221,7 +221,7 @@ export const MOCK_PRODUCTS = [
     price: 24.99,
     rating: 4.9,
     reviews_count: 94,
-    image_url: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/puzzle.svg",
     popularity_score: 0.45,
     specs: {
       "Brand": "CubicFun",
@@ -238,7 +238,7 @@ export const MOCK_PRODUCTS = [
     price: 14.99,
     rating: 3.8,
     reviews_count: 19,
-    image_url: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format&fit=crop&q=80",
+    image_url: "/products/plush-bunny.svg",
     popularity_score: 0.60,
     specs: {
       "Brand": "Generic / Unknown",
@@ -616,7 +616,7 @@ function getOrCreateMockSession(sessionId) {
             brand: "epson",
             price: 149.99,
             quantity: 1,
-            image_url: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&auto=format&fit=crop&q=80"
+            image_url: "/products/printer.svg"
           }
         ],
         purchased_products: [],

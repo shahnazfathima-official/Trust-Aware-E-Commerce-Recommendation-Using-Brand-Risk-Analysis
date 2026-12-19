@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="clock">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d5deea"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <circle cx="520" cy="80" r="105" fill="#93c5fd" opacity="0.20"/>
+  <circle cx="85" cy="370" r="95" fill="#a7f3d0" opacity="0.22"/>
+  <ellipse cx="300" cy="382" rx="175" ry="17" fill="#0f172a" opacity="0.10"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="220" r="130" fill="url(#metal)" stroke="#1e293b" stroke-width="10"/>
+    <circle cx="300" cy="220" r="100" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+    <line x1="382.0" y1="220.0" x2="392.0" y2="220.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="371.014083110324" y1="261.0" x2="379.6743371481684" y2="266.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="341.0" y1="291.01408311032395" x2="346.0" y2="299.6743371481683" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="300.0" y1="302.0" x2="300.0" y2="312.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="259.0" y1="291.014083110324" x2="254.00000000000003" y2="299.6743371481684" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="228.98591688967602" y1="261.0" x2="220.32566285183162" y2="266.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="218.0" y1="220.0" x2="208.0" y2="220.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="228.98591688967605" y1="179.0" x2="220.32566285183165" y2="174.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="258.99999999999994" y1="148.98591688967605" x2="253.99999999999994" y2="140.32566285183168" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="300.0" y1="138.0" x2="300.0" y2="128.0" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="341.0" y1="148.98591688967605" x2="346.0" y2="140.32566285183165" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="371.01408311032395" y1="178.99999999999997" x2="379.6743371481683" y2="173.99999999999994" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="300" y1="220" x2="300" y2="155" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+    <line x1="300" y1="220" x2="355" y2="248" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="300" cy="220" r="10" fill="#ef4444" stroke="none" stroke-width="0"/>
+    <circle cx="232" cy="115" r="26" fill="url(#metal)" stroke="#1e293b" stroke-width="5"/>
+    <circle cx="368" cy="115" r="26" fill="url(#metal)" stroke="#1e293b" stroke-width="5"/>
+    <line x1="188" y1="330" x2="162" y2="368" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+    <line x1="412" y1="330" x2="438" y2="368" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

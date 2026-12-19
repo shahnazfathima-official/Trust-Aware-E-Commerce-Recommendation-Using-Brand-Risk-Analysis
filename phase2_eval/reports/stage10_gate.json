@@ -57,10 +57,10 @@
       "\u2713 1862 modules transformed.",
       "rendering chunks...",
       "computing gzip size...",
-      "dist/index.html                   0.78 kB \u2502 gzip:  0.44 kB",
+      "dist/index.html                   0.78 kB \u2502 gzip:  0.43 kB",
       "dist/assets/index-VRukiDTR.css   14.48 kB \u2502 gzip:  3.55 kB",
-      "dist/assets/index-PKSK974k.js   297.90 kB \u2502 gzip: 86.08 kB",
-      "\u2713 built in 482ms"
+      "dist/assets/index-CGdCd_aj.js   296.95 kB \u2502 gzip: 85.76 kB",
+      "\u2713 built in 1.23s"
     ]
   },
   "ui_checks": {
@@ -270,7 +270,7 @@
         "remaining": []
       },
       "bundle_contains_badge_strings": {
-        "bundle_bytes": 297819,
+        "bundle_bytes": 296866,
         "missing": []
       }
     },

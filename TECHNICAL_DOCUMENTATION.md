@@ -522,7 +522,7 @@ The backend is built with FastAPI and runs on `http://127.0.0.1:8000`. It includ
   * **Response**: Paginated JSON object with `total`, `page`, `limit`, and `products` array.
 * **`GET /api/products/{product_id}`**
   * **Parameters**: `product_id` (path int).
-  * **Response**: Detailed product record enriched with realistic title, price, brand, rating, reviews count, and high-resolution Unsplash image URL.
+  * **Response**: Detailed product record enriched with realistic title, price, brand, rating, reviews count, and a local, category-matched product illustration served from `frontend/public/products/*.svg`.
 * **`GET /api/categories`**
   * **Response**: Array of top categories with active product counts.
 * **`GET /api/search`**
@@ -567,7 +567,7 @@ The backend is built with FastAPI and runs on `http://127.0.0.1:8000`. It includ
           "price": 139.99,
           "rating": 4.8,
           "reviews_count": 98,
-          "image_url": "https://images.unsplash.com/photo-1589330694653..."
+          "image_url": "/products/printer.svg"
         }
       ]
     }
