@@ -522,7 +522,8 @@ The backend is built with FastAPI and runs on `http://127.0.0.1:8000`. It includ
   * **Response**: Paginated JSON object with `total`, `page`, `limit`, and `products` array.
 * **`GET /api/products/{product_id}`**
   * **Parameters**: `product_id` (path int).
-  * **Response**: Detailed product record enriched with realistic title, price, brand, rating, reviews count, and a local, category-matched product illustration served from `frontend/public/products/*.svg`.
+  * **Response**: Detailed product record enriched with realistic title, price, brand, rating, reviews count, and a local product photo served from `frontend/public/products/photos/*.jpg`.
+  * **Product images**: The storefront resolves images in three tiers so the picture always matches the displayed product name: (1) curated exact brand/model photos keyed by `product_id` (e.g. Epson EcoTank L3150, Electrolux EWH 50 Royal, Ariston water heaters); (2) real brand-category product photos keyed by `brand|category_code` for the featured catalog brands (e.g. Meizu smartphone, Ariston water heater); (3) the bundled category SVG illustration under `frontend/public/products/*.svg` only when a brand/model has no cached photo (e.g. unbranded `Apex` placeholders). All photos are downloaded once by `scripts/fetch_product_photos.py`, normalised to 560x560 white-padded JPEGs and bundled locally so the demo works offline; provenance (source page/domain/image URL and retrieval date) is recorded in `frontend/public/products/photos/manifest.json`. Photos remain the property of their respective retailers/manufacturers and are included for educational FYP demonstration only.
 * **`GET /api/categories`**
   * **Response**: Array of top categories with active product counts.
 * **`GET /api/search`**
@@ -567,7 +568,7 @@ The backend is built with FastAPI and runs on `http://127.0.0.1:8000`. It includ
           "price": 139.99,
           "rating": 4.8,
           "reviews_count": 98,
-          "image_url": "/products/printer.svg"
+          "image_url": "/products/photos/product-1500208.jpg"
         }
       ]
     }

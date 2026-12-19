@@ -90,6 +90,20 @@ npm install
 npm run dev
 ```
 
+### Product imagery
+
+The storefront shows real product photos bundled locally, so the demo works offline:
+
+- `frontend/public/products/photos/product-<id>.jpg` - curated exact brand/model photos (e.g. Epson EcoTank L3150, Electrolux EWH 50 Royal, Sony WH-1000XM4).
+- `frontend/public/products/photos/<brand>--<category>.jpg` - brand+category product photos for the featured catalog brands (e.g. `meizu--smartphone.jpg`, `ariston--water-heater.jpg`).
+- `frontend/public/products/*.svg` - category illustrations used only when a brand/model has no cached photo (unbranded `Apex` placeholders).
+
+`frontend/public/products/photos/manifest.json` records the source page, source domain and retrieval date for every photo. Photos belong to their respective retailers/manufacturers and are included for educational FYP demonstration. To refresh or extend the set:
+
+```powershell
+python -X utf8 scripts/fetch_product_photos.py --mode all
+```
+
 ## Validation and gates
 
 ```powershell

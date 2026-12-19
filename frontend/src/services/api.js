@@ -22,7 +22,7 @@ export const MOCK_PRODUCTS = [
     price: 149.99,
     rating: 4.7,
     reviews_count: 142,
-    image_url: "/products/printer.svg",
+    image_url: "/products/photos/product-1500227.jpg",
     popularity_score: 0.85,
     specs: {
       "Brand": "Epson",
@@ -41,14 +41,14 @@ export const MOCK_PRODUCTS = [
     price: 139.99,
     rating: 4.8,
     reviews_count: 98,
-    image_url: "/products/printer.svg",
+    image_url: "/products/photos/product-1500208.jpg",
     popularity_score: 0.78,
     specs: {
       "Brand": "Xerox",
-      "Model": "B210 DNI",
+      "Model": "B210",
       "Technology": "Laser",
       "Duty Cycle": "Up to 30,000 pages/month",
-      "Duplex": "Automatic Two-Sided"
+      "Functions": "Print Only"
     }
   },
   {
@@ -60,7 +60,7 @@ export const MOCK_PRODUCTS = [
     price: 129.99,
     rating: 4.6,
     reviews_count: 115,
-    image_url: "/products/printer.svg",
+    image_url: "/products/photos/product-1500075.jpg",
     popularity_score: 0.82,
     specs: {
       "Brand": "Canon",
@@ -78,7 +78,7 @@ export const MOCK_PRODUCTS = [
     price: 179.99,
     rating: 4.3,
     reviews_count: 73,
-    image_url: "/products/printer.svg",
+    image_url: "/products/photos/product-1500447.jpg",
     popularity_score: 0.91,
     specs: {
       "Brand": "HP",
@@ -96,7 +96,7 @@ export const MOCK_PRODUCTS = [
     price: 219.99,
     rating: 4.5,
     reviews_count: 320,
-    image_url: "/products/smartphone.svg",
+    image_url: "/products/photos/product-1004856.jpg",
     popularity_score: 0.99,
     specs: {
       "Brand": "Samsung",
@@ -107,14 +107,14 @@ export const MOCK_PRODUCTS = [
   },
   {
     product_id: 1004794,
-    title: "Xiaomi Redmi Note 8 64GB Quad-Camera Smartphone",
+    title: "Xiaomi Redmi Note 8 Quad-Camera Smartphone",
     category_code: "electronics.smartphone",
     category_name: "Smartphones",
     brand: "xiaomi",
     price: 169.99,
     rating: 4.7,
     reviews_count: 284,
-    image_url: "/products/smartphone.svg",
+    image_url: "/products/photos/product-1004794.jpg",
     popularity_score: 0.95,
     specs: {
       "Brand": "Xiaomi",
@@ -125,14 +125,14 @@ export const MOCK_PRODUCTS = [
   },
   {
     product_id: 1005161,
-    title: "Apple iPhone 11 64GB Dual Camera - Space Gray",
+    title: "Apple iPhone 11 64GB Dual Camera - White",
     category_code: "electronics.smartphone",
     category_name: "Smartphones",
     brand: "apple",
     price: 699.00,
     rating: 4.9,
     reviews_count: 512,
-    image_url: "/products/smartphone.svg",
+    image_url: "/products/photos/product-1005161.jpg",
     popularity_score: 0.98,
     specs: {
       "Brand": "Apple",
@@ -143,19 +143,20 @@ export const MOCK_PRODUCTS = [
   },
   {
     product_id: 4804295,
-    title: "Xiaomi Mi True Wireless Noise Cancelling Earbuds",
+    title: "Xiaomi Mi True Wireless Earphones 2 Pro (ANC)",
     category_code: "electronics.audio.headphone",
     category_name: "Audio & Headphones",
     brand: "xiaomi",
     price: 24.99,
     rating: 4.4,
     reviews_count: 89,
-    image_url: "/products/earbuds.svg",
+    image_url: "/products/photos/product-4804295.jpg",
     popularity_score: 0.65,
     specs: {
       "Brand": "Xiaomi",
-      "Battery Life": "12 hours with charging case",
-      "Bluetooth": "5.0 Low Latency"
+      "Model": "Mi True Wireless Earphones 2 Pro",
+      "Noise Cancellation": "Active Noise Cancellation (ANC)",
+      "Bluetooth": "Bluetooth 5.0"
     }
   },
   {
@@ -167,7 +168,7 @@ export const MOCK_PRODUCTS = [
     price: 279.99,
     rating: 4.9,
     reviews_count: 215,
-    image_url: "/products/headphones.svg",
+    image_url: "/products/photos/product-4804058.jpg",
     popularity_score: 0.88,
     specs: {
       "Brand": "Sony",
@@ -178,17 +179,18 @@ export const MOCK_PRODUCTS = [
   },
   {
     product_id: 3900535,
-    title: "Electrolux EcoHeat Electric Storage Water Heater 50L",
+    title: "Electrolux EWH 50 Royal Electric Storage Water Heater 50L",
     category_code: "appliances.environment.water_heater",
     category_name: "Home Appliances",
     brand: "electrolux",
     price: 102.94,
     rating: 4.5,
     reviews_count: 64,
-    image_url: "/products/water-heater.svg",
+    image_url: "/products/photos/product-3900535.jpg",
     popularity_score: 0.42,
     specs: {
       "Brand": "Electrolux",
+      "Model": "EWH 50 Royal",
       "Capacity": "50 Litres",
       "Power Rating": "2000 Watts",
       "Tank Material": "Enamel Coated Steel"
@@ -196,17 +198,17 @@ export const MOCK_PRODUCTS = [
   },
   {
     product_id: 10201407,
-    title: "Simba Toys Educational Wooden Activity Center",
+    title: "Simba Toys Eichhorn Wooden Activity Cube",
     category_code: "kids.toys",
     category_name: "Kids & Toys",
     brand: "simba",
     price: 34.99,
     rating: 4.8,
     reviews_count: 76,
-    image_url: "/products/wooden-activity-toy.svg",
+    image_url: "/products/photos/product-10201407.jpg",
     popularity_score: 0.35,
     specs: {
-      "Brand": "Simba",
+      "Brand": "Simba / Eichhorn",
       "Material": "Natural Sustainable Beech Wood",
       "Age Range": "18 months and up",
       "Safety": "EN-71 Certified Non-Toxic"
@@ -214,14 +216,14 @@ export const MOCK_PRODUCTS = [
   },
   {
     product_id: 8900818,
-    title: "CubicFun 3D Architectural Puzzle Landmark Edition",
+    title: "CubicFun 3D Puzzle St. Basil's Cathedral Landmark Edition",
     category_code: "kids.toys",
     category_name: "Kids & Toys",
     brand: "cubicfun",
     price: 24.99,
     rating: 4.9,
     reviews_count: 94,
-    image_url: "/products/puzzle.svg",
+    image_url: "/products/photos/product-8900818.jpg",
     popularity_score: 0.45,
     specs: {
       "Brand": "CubicFun",
@@ -238,7 +240,7 @@ export const MOCK_PRODUCTS = [
     price: 14.99,
     rating: 3.8,
     reviews_count: 19,
-    image_url: "/products/plush-bunny.svg",
+    image_url: "/products/photos/product-10201542.jpg",
     popularity_score: 0.60,
     specs: {
       "Brand": "Generic / Unknown",
@@ -616,7 +618,7 @@ function getOrCreateMockSession(sessionId) {
             brand: "epson",
             price: 149.99,
             quantity: 1,
-            image_url: "/products/printer.svg"
+            image_url: "/products/photos/product-1500227.jpg"
           }
         ],
         purchased_products: [],
